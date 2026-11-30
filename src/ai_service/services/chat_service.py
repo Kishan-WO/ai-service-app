@@ -193,6 +193,8 @@ async def chat_stream(
     model: str,
     session_factory: async_sessionmaker[AsyncSession],
     log_context: dict[str, object] | None = None,
+    start_data: dict[str, object] | None = None,  # more fields for the `start` event
+    done_data: dict[str, object] | None = None,  # more fields for the `done` event,
 ) -> AsyncIterator[str]:
     """Relay the model's answer as SSE events, collect it, and save it when the stream ends.
 
@@ -227,6 +229,7 @@ async def chat_stream(
         yield sse_event(
             "start",
             {
+                **(start_data or {}),
                 "conversation_id": str(conversation_id),
                 "user_message_id": user_message_id,
                 "model": model,
@@ -252,6 +255,7 @@ async def chat_stream(
         yield sse_event(
             "done",
             {
+                **(done_data or {}),
                 "message_id": message_id,
                 "stop_reason": finish.stop_reason if finish else None,
                 "input_tokens": finish.input_tokens if finish else None,
