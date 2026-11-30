@@ -13,6 +13,11 @@ export default defineConfig({
         target: process.env.VITE_API_TARGET || 'http://localhost:8000',
         changeOrigin: true,
       },
+      // the health check is not under /api/v1
+      '/health': {
+        target: process.env.VITE_API_TARGET || 'http://localhost:8000',
+        changeOrigin: true,
+      },
     },
   },
 })

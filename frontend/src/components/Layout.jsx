@@ -5,10 +5,14 @@ import Icon from './Icon.jsx'
 
 const LINKS = [
   { to: '/chat', label: 'Chat', icon: 'chat' },
+  { to: '/ask', label: 'Ask', icon: 'ask' },
+  { to: '/search', label: 'Search', icon: 'search' },
   { to: '/documents', label: 'Documents', icon: 'docs' },
+  { to: '/ingest', label: 'Ingest', icon: 'upload' },
   { to: '/summarise', label: 'Summarise', icon: 'summarise' },
   { to: '/extract', label: 'Extract', icon: 'extract' },
   { to: '/route', label: 'Router', icon: 'route' },
+  { to: '/system', label: 'System', icon: 'system' },
 ]
 
 const THEME_LABEL = { system: 'Theme: system', light: 'Theme: light', dark: 'Theme: dark' }

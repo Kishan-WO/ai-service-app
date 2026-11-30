@@ -115,20 +115,52 @@ export const summarise = (documentIds, backend, concurrency) =>
     json: { document_ids: documentIds, backend, concurrency },
   })
 
-// ---------- chat: Server-Sent Events over a POST
-// EventSource cannot send a POST body or an Authorization header, so the stream is read from
-// fetch() and split into events by hand. Events: start, token, done, error (see chat_service.py).
-export async function streamChat({ message, conversationId, backend, signal, on }) {
+// ---------- search
+export const search = (query, limit, threshold) =>
+  request('/search', {
+    method: 'POST',
+    json: { query, limit, ...(threshold === null ? {} : { threshold }) },
+  })
+
+// ---------- ingestion: the API only queues a job; a worker does the work
+export function ingestFile(file, { title, source } = {}) {
+  const form = new FormData()
+  form.append('file', file)
+  if (title) form.append('title', title)
+  if (source) form.append('source', source)
+  return request('/ingest', { method: 'POST', form })
+}
+export function ingestUrl(url) {
+  const form = new FormData()
+  form.append('url', url)
+  return request('/ingest', { method: 'POST', form })
+}
+export const getIngestJob = (id, signal) => request(`/ingest/${id}`, { signal })
+
+// ---------- health (outside /api/v1, so the dev server and nginx forward /health too)
+export async function getHealth() {
   let res
   try {
-    res = await fetch(`${BASE}/chat`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${getToken()}` },
-      body: JSON.stringify({
-        message,
-        backend,
-        ...(conversationId ? { conversation_id: conversationId } : {}),
-      }),
+    res = await fetch('/health')
+  } catch (err) {
+    throw networkError(err)
+  }
+  if (!res.ok) throw await toApiError(res)
+  return res.json()
+}
+
+// ---------- Server-Sent Events
+// EventSource cannot send a POST body or an Authorization header, so a stream is read from
+// fetch() and split into events by hand. `on` maps an event name to its handler.
+async function openStream(path, { json, signal, on }) {
+  const headers = { Authorization: `Bearer ${getToken()}` }
+  if (json !== undefined) headers['Content-Type'] = 'application/json'
+  let res
+  try {
+    res = await fetch(`${BASE}${path}`, {
+      method: json === undefined ? 'GET' : 'POST',
+      headers,
+      body: json === undefined ? undefined : JSON.stringify(json),
       signal,
     })
   } catch (err) {
@@ -163,3 +195,23 @@ export async function streamChat({ message, conversationId, backend, signal, on 
   }
   if (buffer.trim()) dispatch(buffer)
 }
+
+// /chat: start, token, done, error (see chat_service.py)
+export const streamChat = ({ message, conversationId, backend, signal, on }) =>
+  openStream('/chat', {
+    json: { message, backend, ...(conversationId ? { conversation_id: conversationId } : {}) },
+    signal,
+    on,
+  })
+
+// /ask: the same events. start also has search_query; done has citations and invalid_citations.
+export const streamAsk = ({ question, conversationId, backend, limit, signal, on }) =>
+  openStream('/ask', {
+    json: { question, backend, limit, ...(conversationId ? { conversation_id: conversationId } : {}) },
+    signal,
+    on,
+  })
+
+// /stream/demo: token (index, text), then done (words). No model is called.
+export const streamDemo = ({ delayMs, signal, on }) =>
+  openStream(`/stream/demo?delay_ms=${delayMs}`, { signal, on })

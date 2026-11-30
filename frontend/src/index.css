@@ -435,4 +435,12 @@ button.primary .spinner .dot { border-color: rgba(255, 255, 255, 0.35); border-t
 
 .upload .row { margin-top: 0; }
 
+/* ---------- ask, search, ingest ---------- */
+.sources { list-style: none; margin: 0.75rem 0 0.5rem; padding: 0; border-top: 1px solid var(--border); }
+.sources li { display: flex; align-items: center; gap: 0.7rem; padding: 0.5rem 0; border-bottom: 1px solid var(--border); }
+.sources .grow { min-width: 0; overflow-wrap: anywhere; }
+.row.end { justify-content: flex-end; }
+input.short { width: 6.5rem; }
+.wrap { overflow-wrap: anywhere; min-width: 0; }
+
 .action-row { margin-top: 1rem; padding-top: 0.9rem; border-top: 1px solid var(--border); }
