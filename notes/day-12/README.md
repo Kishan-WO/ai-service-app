@@ -639,6 +639,109 @@ The numbers are the same as in step 1.
 
 **Next:** `embed --send`: 4,860 texts in 162 requests, about 1,903,008 tokens. Only after my approval, and after checking my Jina token balance. The ingestion worker uses the same Jina key, so I should not ingest anything while it runs.
 
+### Task 4, step 4. The missing embeddings (real Jina, after my approval)
+I approved this run. Before it: the ingestion queue was empty and the local cache did not exist.
+```
+uv run python scripts/ask_chunking_eval.py embed --send
+documents: 234 | vectors in Day 11 Corpus: 4,677
+check, 'auto' chunked here against Day 11 Corpus: 4,683 chunks, 0 not in the database, 0 in the database only
+to send: 4,860 texts, 1,903,008 tokens (estimate), 162 requests, about 21 minutes
+done: billed 1,903,008 tokens (estimate 1,903,008) | retries 0
+```
+**Billed exactly the estimate: 1,903,008 tokens.** The cache was created at 15:36 and last written at 15:58, about 22 minutes.
+
+**Afterwards**
+```
+vectors in the cache file: 4860
+embed (without --send):  to send: 0 texts, 0 tokens (estimate), 0 requests
+documents    234 rows   md5 d5d40df5d9a20f4a769c3da412fff8b1
+chunks      2097 rows   md5 0124810fda482343a9d5b8f81e14195d
+THE OLD CORPUS IS UNCHANGED
+```
+The vectors are in `.eval-cache/` (ignored by git). Nothing was written to the database.
+
+**Next:** `answer --send`: 10 question embeddings and at most 30 model calls. Only after my approval.
+
+### Task 4, step 5. The answers (real Jina and model, after my approval) and the scoring sheet
+Run from the `day-13` branch. Before it, `git diff day-12` showed no change in `src`, `prompts`, the comparison script or the questions; the only new file in `src` is `fusion.py` of Day 13, which nothing uses. Settings: `gemini-3.1-flash-lite`, no fallback, at most 2,000 output tokens.
+```
+uv run python scripts/ask_chunking_eval.py answer --send
+to send: 10 question embeddings and at most 30 model calls (strategies that retrieve the same 5 texts share one call)
+llm generate error: hosted gemini-3.1-flash-lite, 1200.2 ms
+llm retry 2/3 for hosted after OverloadedError, waiting 0.2 s
+llm generate error: hosted gemini-3.1-flash-lite, 145.4 ms
+llm retry 2/3 for hosted after RateLimitedError, waiting 12.0 s
+answers: 30 | model calls in this run: 26 | models: {'gemini-3.1-flash-lite': 26}
+tokens of all calls: 51,322 in, 2,025 out
+answers that did not end normally: 0
+```
+- **26 model calls for 30 answers:** where two strategies retrieved the same 5 texts, they share one answer. Which ones is not looked at before scoring.
+- Two calls failed once (overloaded, rate limit) and worked on the second attempt. The tokens above are of the successful calls. The tokens of the 10 question embeddings are not reported.
+
+```
+uv run python scripts/ask_chunking_eval.py sheet
+written: notes/day-12/scoring-sheet.md (10 questions, 3 answers each)
+answer headings: 30 | empty score lines: 30 | method names used as labels: 0
+documents    234 rows   md5 d5d40df5d9a20f4a769c3da412fff8b1
+chunks      2097 rows   md5 0124810fda482343a9d5b8f81e14195d
+THE OLD CORPUS IS UNCHANGED
+```
+**Next:** I score the 30 answers in [`scoring-sheet.md`](scoring-sheet.md) by hand, then `report`. I have not seen which strategy gave which answer.
+
+### Task 4, step 6. My scores and the result
+I scored the 30 answers without the strategy names. Then:
+```
+uv run python scripts/ask_chunking_eval.py report
+score, and (source quotes found in the 5 sources)
+     fixed             recursive         markdown
+Q1   correct (6/7)     partial (6/7)     wrong (0/7)
+Q2   wrong (5/23)      wrong (7/23)      wrong (0/23)
+Q3   wrong (0/1)       wrong (0/1)       correct (1/1)
+Q4   correct (3/3)     correct (3/3)     wrong (0/3)
+Q5   correct (0/2)     correct (1/2)     correct (0/2)
+Q6   correct (2/2)     correct (2/2)     correct (2/2)
+Q7   correct (2/2)     correct (2/2)     correct (2/2)
+Q8   correct (3/3)     correct (3/3)     correct (3/3)
+Q9   correct (4/4)     correct (4/4)     correct (4/4)
+Q10  correct (1/1)     correct (1/1)     correct (1/1)
+```
+| My scores (correct / partial / wrong) | fixed | recursive | markdown |
+|---|---|---|---|
+| all 10 | 8 / 0 / 2 | 7 / 1 / 2 | 7 / 0 / 3 |
+| the 2 split-table questions | 1 / 0 / 1 | 0 / 1 / 1 | 0 / 0 / 2 |
+| the other 8 | 7 / 0 / 1 | 7 / 0 / 1 | 7 / 0 / 1 |
+
+Full answers and retrieved chunks: `scripts/results/day12_chunking_eval.json`.
+
+**What I see**
+- **No clear winner.** The totals differ by one question, with 10 questions and one run each. On the other 8, all three have 7 correct, but not the same 7: fixed and recursive refused Q3, markdown refused Q4.
+- Every wrong answer on Q1, Q3 and Q4 was the "I don't know" sentence. For Q3 and Q4 the quotes were not in the 5 sources of the strategy that refused: **search did not bring the text**.
+- **Q1 and Q2, markdown:** none of the table rows in its sources, as on Day 11. Fixed and recursive brought 6 of 7 rows for Q1 (all but `license_info`) and 5 and 7 of Q2's quotes. **No strategy had all of either table.**
+- **Q2:** fixed and recursive listed only items of `pydantic.deprecated` and said that their sources show none for `pydantic.v1`.
+- For Q7 to Q10, recursive and markdown retrieved the same 5 texts and shared one answer, as expected for PDF and textbook text.
+- The quote count is not a score: in Q5 two answers were scored correct with 0 of 2 quotes. They also used another document (`advanced-dependencies.md`).
+
+**Checked after the names were visible: two scores do not fit my rules**
+| Score | What the answer says | By the written rules |
+|---|---|---|
+| Q1, fixed: correct | the 5 strings, and **only `contact`** as a dictionary; `license_info` is missing (it was in none of its sources) | partial. The recursive answer has the same 6 fields and I scored it partial |
+| Q5, recursive: correct | the first key point; for the `try` block it says its sources **do not describe** it | partial (one key point missing) |
+
+If I corrected both: fixed 7 / 1 / 2, recursive 6 / 2 / 2, markdown 7 / 0 / 3. **The table above is not changed.** A change made now is no longer blind, so I would show both.
+
+Less clear, left as they are: Q5 fixed and Q5 markdown do not say plainly that a `try` block receives the exception; Q6 markdown does not write `strict=True` for the single call.
+
+#### The two corrections
+I decided to change both to partial, so that they follow the rules written before the answers. **This was done after I saw the strategy names**, so it is not blind. My first scores stay in the table above. I ran `report` again; `scripts/results/day12_chunking_eval.json` now has the corrected scores.
+
+| Corrected scores (correct / partial / wrong) | fixed | recursive | markdown |
+|---|---|---|---|
+| all 10 | 7 / 1 / 2 | 6 / 2 / 2 | 7 / 0 / 3 |
+| the 2 split-table questions | 0 / 1 / 1 | 0 / 1 / 1 | 0 / 0 / 2 |
+| the other 8 | 7 / 0 / 1 | 6 / 1 / 1 | 7 / 0 / 1 |
+
+**Result of task 4:** the three strategies are within one correct answer of each other, so these 10 questions do not choose between them. They do show where each one fails: when the needed text is not in the top 5, and on the two large tables, where **none** of the three gave a correct answer.
+
 ## Notes: RAG, long context or fine-tuning
 Written in [`rag-vs-long-context-vs-fine-tuning.md`](rag-vs-long-context-vs-fine-tuning.md). Only RAG was built and tried in this project; the note says which parts are not from my own measurements. Writing it sent nothing.
 
