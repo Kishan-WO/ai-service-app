@@ -1,7 +1,7 @@
 """Schemas for POST /search (Day 10)."""
 
 import uuid
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import BaseModel, Field, field_validator
 
@@ -11,6 +11,9 @@ class SearchRequest(BaseModel):
     limit: int = Field(default=5, ge=1, le=50, description="Max number of chunks to return")
     threshold: float | None = Field(
         default=None, ge=0.0, le=1.0, description="Optional minimum cosine similarity score"
+    )
+    mode: Literal["vector", "hybrid"] | None = Field(
+        default=None, description="How to search. Left out: the server's SEARCH_MODE"
     )
 
     @field_validator("query")
@@ -28,7 +31,8 @@ class SearchResultItem(BaseModel):
     chunk_index: int
     heading: str
     text: str
-    score: float = Field(description="Cosine similarity score between 0 and 1")
+    # vector search: cosine similarity. Hybrid search: the RRF score, which only gives the order
+    score: float = Field(description="Higher is better; cosine similarity, or RRF in hybrid")
     metadata: dict[str, Any] = Field(default_factory=dict)
 
 

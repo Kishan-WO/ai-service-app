@@ -90,6 +90,13 @@ class Settings(BaseSettings):
     # stays the main copy: before switching to qdrant, run scripts/copy_to_qdrant.py.
     VECTOR_STORE: Literal["pgvector", "qdrant"] = "pgvector"
 
+    # How /search and /ask find chunks (Day 13, task 1). "vector": by meaning only, as before.
+    # "hybrid": by meaning and by words, merged with RRF. The keyword search always reads
+    # PostgreSQL, also when the vector store is Qdrant.
+    SEARCH_MODE: Literal["vector", "hybrid"] = "vector"
+    # how many results each of the two searches gives to the merge
+    HYBRID_CANDIDATES: int = Field(default=50, ge=1, le=100)
+
     # Qdrant, the second vector store (Day 10, task 5)
     # 127.0.0.1, not "localhost": Qdrant is published on IPv4 only. On my Windows machine
     # "localhost" tries ::1 first, and that cost about 260 ms on every request (qdrant-client did

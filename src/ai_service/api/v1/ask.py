@@ -25,6 +25,7 @@ from ai_service.services.ask_service import (
     citation_data,
     no_answer_events,
 )
+from ai_service.services.hybrid_search import hybrid_search
 from ai_service.services.llm import CallContext, ChatMessage, LLMError, LLMRequest, StreamStart
 from ai_service.services.search_service import embed_query
 
@@ -87,9 +88,21 @@ async def ask(
         body.question, history, client=client, context=call_context
     )
     query_vector = await embed_query(search_query, http_client, settings)
-    results = await store.search(
-        tenant_id=user.tenant_id, query_vector=query_vector, limit=body.limit
-    )
+    if (body.mode or settings.SEARCH_MODE) == "hybrid":
+        hits = await hybrid_search(
+            session,
+            store,
+            tenant_id=user.tenant_id,
+            question=search_query,
+            query_vector=query_vector,
+            limit=body.limit,
+            candidates=settings.HYBRID_CANDIDATES,
+        )
+        results = [hit.item for hit in hits]
+    else:
+        results = await store.search(
+            tenant_id=user.tenant_id, query_vector=query_vector, limit=body.limit
+        )
     await session.commit()
     ask_context = build_context(results)
 

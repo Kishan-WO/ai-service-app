@@ -59,11 +59,22 @@ def run_migrations_offline() -> None:
         context.run_migrations()
 
 
+# Indexes that exist only in the migrations. An index on an expression is not declared in
+# the models (the SQLite tests have no to_tsvector), so autogenerate must leave it alone.
+INDEXES_ONLY_IN_MIGRATIONS = {"ix_chunks_text_fts"}
+
+
+def include_object(item: object, name: str | None, type_: str, *_: object) -> bool:
+    """Tell autogenerate which database objects to compare with the models."""
+    return not (type_ == "index" and name in INDEXES_ONLY_IN_MIGRATIONS)
+
+
 def do_run_migrations(connection: Connection) -> None:
     context.configure(
         connection=connection,
         target_metadata=target_metadata,
         compare_type=True,
+        include_object=include_object,
     )
 
     with context.begin_transaction():
