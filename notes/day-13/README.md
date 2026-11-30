@@ -343,3 +343,269 @@ THE OLD CORPUS IS UNCHANGED
 **Not run:** a hybrid `/ask` on PostgreSQL with the real model. `hybrid_search` itself was checked on PostgreSQL in step 6a. The answers' quality in hybrid mode is not measured.
 
 **Task 1 is built:** keyword search and vector search, merged with RRF, behind a setting, in `/search` and `/ask`. Whether hybrid is **better** is task 4.
+
+## Task 2: a re-ranker behind `RERANKER=none|cohere|bge`
+
+### Task 2, step 1. What each way needs (nothing installed, downloaded or sent)
+A re-ranker reads the question together with each candidate chunk and puts the candidates in a new order. My note's plan: about 50 candidates in, 5 out, with a timeout, and **if it fails, keep the hybrid order**.
+
+**My computer**
+| | |
+|---|---|
+| RAM | 15.9 GB, 2.8 GB free when checked |
+| CPU | Intel i5-11400F, 6 cores, 12 threads |
+| graphics card | GeForce GT 730 (I do not count on it for this) |
+| free disk C: | 15.8 GB |
+| Docker | 12 CPUs, about 7.7 GB memory |
+| installed | `tokenizers`, `huggingface-hub`, `numpy`; **no** `torch`, `transformers`, `onnxruntime` or `cohere` |
+| keys in `.env` (names only looked at) | a Jina key; **no** Cohere key |
+
+**From the web (searched 2026-11-30; limits and prices change, so check again before use)**
+| | Cohere (hosted) | BGE `bge-reranker-v2-m3` (on my PC) | Jina (hosted) |
+|---|---|---|---|
+| In the config of the task | yes | yes | **no** (the plan names it under hosted re-rankers) |
+| Needs | a new account and a trial key | a download: the model file is listed at 2.27 GB, plus the libraries to run it (size not checked); Apache-2.0 | nothing new |
+| Free limits | trial key: 1,000 calls a month, Rerank 10 a minute ([Cohere docs](https://docs.cohere.com/docs/rate-limits)); not for production or commercial use | none | free key: 100 requests and 100,000 tokens a minute; the tokens come from the same balance as my embeddings ([Jina](https://jina.ai/reranker/)) |
+| Text that leaves my machine | the question and the candidate chunks | nothing | the question and the candidate chunks |
+
+**Estimates, not measured**
+- 50 candidates of up to 400 tokens are up to about 20,000 tokens for **one** re-ranking. With Jina's token limit that is about 5 re-rankings a minute.
+- BGE on this CPU with the memory that is free now may be slow or run short of memory. **I have not run it**, so I do not know its speed or whether it fits the plan's example budget of +300 ms at p95.
+- With Cohere's 10 calls a minute, 200 timings for a p95 take at least 20 minutes.
+
+**Not checked:** which Cohere model to use (and its languages), what Cohere does with the text sent on a trial key, and Jina's current re-ranker model name.
+
+### Task 2: how many Jina tokens will the plan need? (added before choosing)
+**Recorded so far** (passage embeddings, from my notes):
+| Run | Tokens billed |
+|---|---|
+| Day 9 corpus, and its trial run | 1,270,018 + 18,257 |
+| Day 11, two uploads of `cors.md` | 3,538 |
+| Day 11, loading `Day 11 Corpus` | 1,403,236 |
+| Day 12, task 4 | 1,903,008 |
+| **Total** | **4,598,057** |
+
+Not in it: the tokens of search questions (not logged; each is short) and any run that is not in my notes. The free grant of a new key is 10M tokens (my Day 9 note), so **at most about 5.4M** can be left, if one key was used for everything. The real balance is only on Jina's dashboard.
+
+**Re-ranking with Jina, an estimate.** Assumed: 50 candidates of about 300 tokens (the average chunk of `Day 11 Corpus`) = about **15,000 tokens for one re-ranking**, and that Jina counts the candidate text (its exact counting rule not checked). The numbers of runs are my reading of the plan:
+| Use | Re-rankings | Tokens |
+|---|---|---|
+| Day 13: 25 questions once | 25 | 375,000 |
+| Day 13: 200 timings for a p95 | 200 | 3,000,000 |
+| Day 14: 60 questions, 2 setups with the re-ranker | 120 | 1,800,000 |
+| Day 20: 60 questions, 3 strategies | 180 | 2,700,000 |
+| Day 22: 30 questions | 30 | 450,000 |
+| **Sum, each once, nothing reused** | **555** | **about 8.3M** |
+
+So with these assumptions, **the free tokens left would not be enough** for Jina re-ranking, before any new embeddings (a Day 22 corpus as big as mine now would be about 1.4M more). Saving re-ranker results and fewer timing runs would lower it. The same 555 re-rankings are under Cohere's 1,000 calls a month, if repeats and retries stay low. Chat model tokens are not part of this estimate.
+
+### Task 2: Cohere's pages, checked again (2026-11-30)
+I looked at a Cohere blog page about a free developer tier and compared it with the current pages.
+| Page | What it said |
+|---|---|
+| [blog: free developer tier](https://cohere.com/blog/free-developer-tier-announcement) | dated **18 October 2022**; the article text could not be read by the tool, so I take no limits from it |
+| [docs: rate limits](https://docs.cohere.com/docs/rate-limits) (no date shown) | trial keys: **Rerank 10 requests a minute**; it states a limit of 1,000 API calls a month |
+| [pricing](https://cohere.com/pricing) (no date shown) | trial calls are free and rate limited, **not for production or commercial use**; for Rerank pricing, one "search" is one question with up to 100 documents, and a document over 500 tokens is split. No price per search was in the text that was read |
+
+- My chunks are at most 400 tokens without headers, so 50 candidates fit in one search of that definition. The question's own tokens and the model's limits are not checked.
+- **Still unknown:** how Cohere uses or keeps the text sent with a trial key; none of these three pages says. The privacy policy was not read.
+
+### Task 2: chosen, Cohere first
+I created a Cohere key and added it to `.env` myself as `COHERE_API_KEY`. Checked without showing the value: the line has a value; `.env` is ignored by git and not tracked; the app settings load with it. **No request was sent to Cohere.** The key is not tested.
+BGE is not decided yet (the plan's skills list also names an open re-ranker).
+
+### Task 2, step 2. The re-ranker settings (nothing sent)
+I asked for these two edits of `core/config.py` to be made for me.
+| Setting | Default | Allowed |
+|---|---|---|
+| `RERANKER` | `none` (keep the order) | `none`, `cohere`, `bge` (not built) |
+| `COHERE_API_KEY` | not set | a secret; an empty value counts as not set |
+| `RERANK_CANDIDATES`: how many candidates are re-ranked | 50 | 1 to 100 |
+
+**Checked** (the key's value was never printed):
+```
+with my .env: RERANKER = none | RERANK_CANDIDATES = 50
+COHERE_API_KEY: set: True | is a SecretStr: True
+the value appears in str() or repr() of the settings: False
+the value appears in a JSON dump of the settings: False
+accepted: cohere, bge, 1, 100 | refused: jina, Cohere, 0, 101
+an empty or blank key becomes: None
+ruff and mypy passed | full suite: 863 passed
+```
+**Nothing reads these settings yet**, and the key has not been tried against Cohere.
+
+### Task 2, step 3. The re-ranker stage, and what happens when it fails (fakes only, nothing sent)
+I typed `src/ai_service/services/rerank.py`:
+- `Reranker`: what a re-ranker must do (`rank(question, texts, top_n)` gives positions and scores, best first). Cohere will be one.
+- `rerank(...)` returns the best `limit` candidates and `reranked`. With no re-ranker, or after **any failure** (an error, too slow, an answer that does not fit the candidates), it returns the first `limit` in the search's order, with `reranked=False`, so a test can tell the two apart.
+- The log line has only the **kind** of error, because an error's text could hold the question, a document or a key.
+- A cancelled request is not caught: when the client leaves, the work stops.
+
+Tried from a temporary file before I typed it. **One fix, not made by me:** the missing newline at the end of the file.
+
+**Tests** (new file `tests/test_rerank.py`, 13 tests). To see that they catch mistakes, the file was broken on purpose four times and restored:
+```
+failures are not caught     -> 8 failed
+the error's text is logged  -> 1 failed
+positions not checked       -> 1 failed
+a cancel is swallowed       -> 1 failed
+your file restored, identical
+full suite: 876 passed | mypy src tests: no issues in 130 source files
+```
+**Nothing calls it yet.** There is no Cohere connection, and no time limit setting yet.
+
+### Task 2, step 4. Cohere's documentation, read before writing the client (2026-11-30; nothing of mine sent)
+**The API** ([reference](https://docs.cohere.com/reference/rerank)): `POST https://api.cohere.com/v2/rerank`, header `Authorization: Bearer <key>`, body `model`, `query`, `documents` (a list of texts), optional `top_n`; `max_tokens_per_doc` defaults to 4,096. The answer has `results`, each with `index` (the position in the texts sent) and `relevance_score` (0 to 1), most relevant first. 429 means too many requests.
+
+**Models** ([overview](https://docs.cohere.com/docs/rerank), [models](https://docs.cohere.com/docs/models)): `rerank-v5.0-pro` and `rerank-v5.0-fast` are the current generation, multilingual, 32k context, and Hindi is named in their language list. `v4.0` is marked previous generation. I will start with **`rerank-v5.0-fast`** (described as the lower-latency one, and the task has a latency budget). I have not compared the two. The name is from the pages; only a real request shows that my key can use it.
+
+**What happens to the text I send with a trial key** (this was unchecked before):
+- [Privacy policy](https://cohere.com/privacy) (updated 1 May 2026): for trial users (no payment method on file) Cohere collects the content they submit and **may use inputs and outputs for research and development**, saying it takes steps to de-identify them first. It asks trial users **not to submit personal information**.
+- [Enterprise data commitments](https://cohere.com/enterprise-data-commitments) (updated 5 December 2025): trial-key data falls under the Terms of Use and the Privacy Policy. It describes a dashboard setting to opt out of training (Settings, Data Controls) and deletion after 30 days with exceptions, but **does not say clearly that either applies to a trial account**.
+- [Terms of use](https://cohere.com/terms-of-use) (updated 2022) give Cohere broad rights to use submitted data.
+
+**So:** with a trial key I send only text I am willing to share this way. My corpus is public documentation, papers and a textbook. My search questions would be sent too, so no personal or private data in them. These pages were read with a page-reading tool; long pages were partly summarised, so the exact wording on the page is what counts.
+
+### Task 2, step 5. The Cohere client (fake network only, nothing sent)
+I typed `src/ai_service/services/cohere_rerank.py` (`CohereReranker`: one request, no retry; on a refusal it logs only the HTTP number) and three settings: `COHERE_RERANK_MODEL` = `rerank-v5.0-fast`, `COHERE_RERANK_URL`, `RERANK_TIMEOUT_SECONDS` = 3.0 (a starting value for how long the search waits; it is **not** the latency budget, and neither is measured). **One fix, not made by me:** the missing newline at the end of the client file.
+
+**Tests** (new file `tests/test_cohere_rerank.py`, 13 tests; the fake refuses any other address): the request as documented, refusals 401/429/500/503 (one try, only the number logged, no key or text in the log), answers that cannot be used, a network error, reordering through `rerank()`, the settings.
+```
+the answer body is logged on a refusal  -> 4 failed
+top_n is not sent                       -> 2 failed
+your file restored, identical
+full suite: 889 passed | mypy src tests: no issues in 132 source files
+```
+**Not shown:** that Cohere accepts this request, my key or the model name. That needs a real request. **Search does not use the re-ranker yet.**
+
+### Task 2, step 6. One real request to Cohere, made-up text (after my approval)
+A temporary script used my client and settings: the question "Which fruit is yellow?" and three made-up sentences (a car, a banana, the sky), `top_n` 2. **One request, no retry.** None of my documents or questions was sent.
+```
+model asked for: rerank-v5.0-fast
+requests sent: 1 to https://api.cohere.com/v2/rerank
+HTTP 200 in 659 ms (one request, new connection)
+usage Cohere reported: {'input_tokens': 41}
+warnings: none
+x-trial-endpoint-call-limit: 10
+x-trial-endpoint-call-remaining: 9
+x-endpoint-monthly-call-limit: 1000
+1. score 0.7854  sent as number 1: A ripe banana is a yellow fruit.
+2. score 0.0023  sent as number 2: The sky looks blue on a clear day.
+```
+- **The key, the model name and the request format work**, and my client reads the answer. The banana sentence is first.
+- The headers show a limit of 10 (10 a minute by the docs) with 9 left, and a monthly limit of 1,000. The header's name says "endpoint", so the 1,000 may be for this endpoint alone, but I have not confirmed that. No header said how many monthly calls are left.
+- Cohere reported `input_tokens: 41` (positions count from 0).
+- **659 ms is not a latency result:** one request, a new connection, three very short texts. My plan's example budget is +300 ms at p95; with 50 real chunks and many requests it has to be measured (task 5), and this one number is already above 300.
+
+### Task 2, step 7. One function that finds the chunks (fakes only, nothing sent)
+I typed `src/ai_service/services/retrieval.py`: `find_chunks(...)`, for `/search` and `/ask`.
+- Candidates by vector search or hybrid search. With a re-ranker, `RERANK_CANDIDATES` of them (or `limit` if more); without one, only `limit`.
+- It **commits the session after the searches**, so no database connection is held while the re-ranker is waited for.
+- Then `rerank()`. If it fails, the first `limit` candidates in the search's order.
+- A `threshold` is passed to the vector search only. With a re-ranker, it filters the candidates before they are re-ranked, and the returned scores are then the re-ranker's.
+
+**One fix, not made by me:** the missing newline at the end of the file.
+
+**Tests** (new file `tests/test_retrieval.py`, 9 tests). Broken on purpose twice and restored:
+```
+commit after the re-ranker  -> 2 failed
+no extra candidates         -> 2 failed
+your file restored, identical
+full suite: 898 passed | mypy src tests: no issues in 134 source files
+```
+**Nothing calls `find_chunks` yet:** `/search` and `/ask` are unchanged.
+
+### Task 2, step 8. `/search` and `/ask` use the re-ranker setting
+I asked for this step to be written for me. The same changes were first tried on a temporary copy (all 898 tests passed there).
+
+**Changes:** `api/deps.py` (`get_reranker`: `none` → no re-ranker; `cohere` with a key → `CohereReranker`; `bge`, or `cohere` without a key → error), `core/exceptions.py` (503 `RERANKER_NOT_CONFIGURED`), `api/v1/search.py` and `api/v1/ask.py` (both use `find_chunks`).
+
+**A risk in the tests, fixed in `tests/conftest.py`:** with `RERANKER=cohere` in my `.env`, tests could have used the real service with my real key. The tests now always set `SEARCH_MODE=vector` and `RERANKER=none`; a test chooses something else itself. Checked: with both set to `hybrid` / `cohere` outside the tests, they still saw `vector` / `none`, and all 898 passed.
+
+**Tests** (new file `tests/test_rerank_routes.py`, 12 tests; a fake network for the embeddings and Cohere that fails on any other address): nothing re-ranked by default; all candidates sent and Cohere's best returned; `/ask` sources numbered in the new order; a Cohere refusal (429) still gives results and an answer; `bge` and a missing key give 503 before anything is sent or stored; 401 without a login; only the asker's text is sent.
+```
+a choice that cannot work is silently ignored  -> 4 failed
+the chosen re-ranker is never used             -> 9 failed
+deps.py restored, identical
+full suite: 910 passed | mypy src tests: no issues in 135 source files
+```
+**The real `/search` route on PostgreSQL** (a temporary script: question vectors saved on Day 10, a **fake** re-ranker that reverses the candidates, any outgoing request set to fail; nothing sent, read only):
+```
+server RERANKER: none
+vector  [200] | 100 results | texts sent to the re-ranker each time [50] | top 5 changed for 20 of 20 | of another tenant: 0 | database connections in use while it ran: [0]
+hybrid  [200] | 100 results | texts sent to the re-ranker each time [50] | top 5 changed for 20 of 20 | of another tenant: 0 | database connections in use while it ran: [0]
+THE OLD CORPUS IS UNCHANGED
+api: running healthy
+```
+"Changed" only shows that the new order is used; a reversing fake says nothing about quality.
+
+**Not run:** the routes with the real Cohere on my documents. My `.env` has no `RERANKER`, so the running app re-ranks nothing.
+
+**Task 2 so far:** `none` and `cohere` are built. **`bge` is not built**: choosing it gives the 503 error.
+
+## Task 4: five questions with exact codes, IDs or names
+"Write 5 queries containing exact codes, IDs or names; confirm hybrid beats pure vector on them."
+
+### Task 4, step 1. The questions and the rule, before any search (read only, nothing sent)
+In `scripts/data/day13_exact_queries.json`, with expected answers, source documents and quotes. I approved them.
+| ID | Kind | Exact term |
+|---|---|---|
+| X1 | error code | `class-not-fully-defined` |
+| X2 | setting name | `validate_by_name` |
+| X3 | class name | `OAuth2PasswordRequestForm` |
+| X4 | model name | `granite-encoder-small-multilingual` |
+| X5 | equation name | `Henderson-Hasselbalch` |
+
+**The rule, fixed now**
+- Both modes get the **same question vector**; 10 results; no re-ranker; 50 hybrid candidates; pgvector.
+- An **answer chunk** is a chunk of the source document that holds one of the question's quotes. A chunk that is only from the right document does not count.
+- Per question, I take the position of the first answer chunk. **Hybrid is better** when its position is smaller, worse when larger; "not in the first 10" is the worst.
+- **"Hybrid beats vector"** only if it is better on more questions than it is worse on, **and** it does not have fewer questions with an answer chunk in the first 5.
+
+**Check** (a temporary script, no search run):
+```
+X1  term in question: True | in the source: True | chunks of the source: 52 | answer chunks per quote: [[1]]
+X2  term in question: True | in the source: True | chunks of the source: 21 | answer chunks per quote: [[13]]
+X3  term in question: True | in the source: True | chunks of the source: 17 | answer chunks per quote: [[4]]
+X4  term in question: True | in the source: True | chunks of the source: 61 | answer chunks per quote: [[6], [4]]
+X5  term in question: True | in the source: True | chunks of the source: 85 | answer chunks per quote: [[47, 48]]
+```
+**Limits**
+- Five questions, one run: one question changes the result a lot.
+- The questions were proposed to me by someone who knows how both searches work, and I approved them without seeing any result. Their words are close to the source text.
+- I already know from step 6a of task 1 that a chunk found by only one search ranks below every chunk found by both.
+- Another chunk could also answer a question without holding the quote; it would not be counted, in either mode.
+- None of the five terms was used when the keyword matching was chosen (step 2 of task 1).
+
+**Next:** embed the five questions (Jina, after my approval) and run both modes.
+
+### Task 4, step 2. Vector against hybrid (real Jina for the 5 questions, after my approval)
+New: `scripts/day13_hybrid_eval.py`. It searches through `find_chunks` (the function of `/search`) with no re-ranker, on `Day 11 Corpus`, read only. A run without `--send` first listed the 5 questions it would send. Then:
+```
+uv run python scripts/day13_hybrid_eval.py --send
+sent: 5 requests
+
+first answer chunk in the first 10 results
+id   vector  hybrid  hybrid is | vector list  keyword list      (the two lists of 50 that hybrid combines)
+X1   1       1       same      | 1            1
+X2   1       1       same      | 1            1
+X3   2       1       better    | 2            1
+X4   3       2       better    | 3            2
+X5   2       2       same      | 2            1
+
+an answer chunk in the first 5: vector 5 of 5, hybrid 5 of 5
+hybrid is better on 2, worse on 0, the same on 3
+by the rule written before the run, hybrid beats vector: YES
+```
+A second run sent nothing and wrote an identical results file. `THE OLD CORPUS IS UNCHANGED`. Files: `scripts/results/day13_hybrid_eval.json` (the top 10 of both modes) and `day13_exact_query_vectors.json` (the question vectors).
+
+**What this shows, honestly**
+- **By my rule, yes.** But the gain is small: **one position on 2 of 5 questions** (2nd to 1st, 3rd to 2nd). On the other 3 nothing changed.
+- **Vector search was already good:** an answer chunk in the first 5 for all 5, in the first 3 in every case. These questions left little room to improve, so they do **not** show the case the task has in mind, where vector search misses an exact name.
+- The keyword search alone put an answer chunk first or second for all 5.
+- X5: the keyword list had an answer chunk first, but hybrid kept it second: another chunk (#50 of that chapter) stayed above it, the same first result as in vector search. Combining positions does not simply take the keyword search's first.
+- The weakness found in task 1 (an answer found by only one search ranks below every chunk found by both) did **not** come up: every answer chunk was in both lists.
+
+**Limits:** 5 questions, one run; their wording is close to the source; the answer chunk is judged by the quotes only; answers were not generated. This does not say how hybrid does on other questions (the 20 labelled queries were not compared this way).
+
+**Task 4: done.**

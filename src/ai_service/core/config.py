@@ -97,6 +97,16 @@ class Settings(BaseSettings):
     # how many results each of the two searches gives to the merge
     HYBRID_CANDIDATES: int = Field(default=50, ge=1, le=100)
 
+    # A second stage that re-orders the candidates (Day 13, task 2). "none": keep their order.
+    RERANKER: Literal["none", "cohere", "bge"] = "none"
+    COHERE_API_KEY: SecretStr | None = None
+    # how many candidates the re-ranker reads before the best ones are kept
+    RERANK_CANDIDATES: int = Field(default=50, ge=1, le=100)
+    COHERE_RERANK_MODEL: str = "rerank-v5.0-fast"
+    COHERE_RERANK_URL: str = "https://api.cohere.com/v2/rerank"
+    # how long the search waits for the re-ranker before it keeps its own order
+    RERANK_TIMEOUT_SECONDS: float = Field(default=3.0, gt=0)
+
     # Qdrant, the second vector store (Day 10, task 5)
     # 127.0.0.1, not "localhost": Qdrant is published on IPv4 only. On my Windows machine
     # "localhost" tries ::1 first, and that cost about 260 ms on every request (qdrant-client did
@@ -157,6 +167,7 @@ class Settings(BaseSettings):
         "LLM_API_KEY",
         "ANTHROPIC_API_KEY",
         "JINA_API_KEY",
+        "COHERE_API_KEY",
         "TOKENIZER_PATH",
         "LLM_FALLBACK_BACKEND",
         mode="before",

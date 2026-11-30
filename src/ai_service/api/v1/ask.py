@@ -11,6 +11,7 @@ from ai_service.api.deps import (
     DbSession,
     HttpClient,
     Llm,
+    RerankerDep,
     SessionFactory,
     VectorStoreDep,
 )
@@ -25,8 +26,8 @@ from ai_service.services.ask_service import (
     citation_data,
     no_answer_events,
 )
-from ai_service.services.hybrid_search import hybrid_search
 from ai_service.services.llm import CallContext, ChatMessage, LLMError, LLMRequest, StreamStart
+from ai_service.services.retrieval import find_chunks
 from ai_service.services.search_service import embed_query
 
 logger = logging.getLogger("ai_service.ask")
@@ -49,6 +50,7 @@ async def ask(
     llm: Llm,
     store: VectorStoreDep,
     http_client: HttpClient,
+    reranker: RerankerDep,
 ) -> Response:
     """Ask a question about your documents and stream the answer.
 
@@ -88,22 +90,17 @@ async def ask(
         body.question, history, client=client, context=call_context
     )
     query_vector = await embed_query(search_query, http_client, settings)
-    if (body.mode or settings.SEARCH_MODE) == "hybrid":
-        hits = await hybrid_search(
-            session,
-            store,
-            tenant_id=user.tenant_id,
-            question=search_query,
-            query_vector=query_vector,
-            limit=body.limit,
-            candidates=settings.HYBRID_CANDIDATES,
-        )
-        results = [hit.item for hit in hits]
-    else:
-        results = await store.search(
-            tenant_id=user.tenant_id, query_vector=query_vector, limit=body.limit
-        )
-    await session.commit()
+    results = await find_chunks(
+        session,
+        store,
+        reranker,
+        settings,
+        tenant_id=user.tenant_id,
+        question=search_query,
+        query_vector=query_vector,
+        limit=body.limit,
+        hybrid=(body.mode or settings.SEARCH_MODE) == "hybrid",
+    )
     ask_context = build_context(results)
 
     # 4. the answer. With nothing found there is nothing to answer from: no model call.

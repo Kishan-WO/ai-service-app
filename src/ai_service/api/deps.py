@@ -10,13 +10,15 @@ from fastapi.security import OAuth2PasswordBearer
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from ai_service.core.config import Settings, get_settings
-from ai_service.core.exceptions import NotAuthenticatedError
+from ai_service.core.exceptions import NotAuthenticatedError, RerankerNotConfiguredError
 from ai_service.core.security import decode_access_token
 from ai_service.db.models import User
 from ai_service.db.session import async_session_factory, get_db_session
+from ai_service.services.cohere_rerank import CohereReranker
 from ai_service.services.job_queue import JobQueue
 from ai_service.services.llm import LLMRegistry
 from ai_service.services.qdrant_store import QdrantStore
+from ai_service.services.rerank import Reranker
 from ai_service.services.vector_store import PgVectorStore, VectorStore
 
 DbSession = Annotated[AsyncSession, Depends(get_db_session)]
@@ -75,6 +77,24 @@ def get_vector_store(request: Request, session: DbSession, settings: AppSettings
 
 
 VectorStoreDep = Annotated[VectorStore, Depends(get_vector_store)]
+
+
+def get_reranker(settings: AppSettings, http_client: HttpClient) -> Reranker | None:
+    """The re-ranker chosen by RERANKER; None keeps the order of the search. A choice that
+    cannot work is an error, not silently ignored."""
+    if settings.RERANKER == "none":
+        return None
+    if settings.RERANKER == "cohere" and settings.COHERE_API_KEY is not None:
+        return CohereReranker(
+            http_client,
+            api_key=settings.COHERE_API_KEY,
+            model=settings.COHERE_RERANK_MODEL,
+            url=settings.COHERE_RERANK_URL,
+        )
+    raise RerankerNotConfiguredError()  # "cohere" without a key, or "bge" (not built)
+
+
+RerankerDep = Annotated[Reranker | None, Depends(get_reranker)]
 
 
 def get_llm_registry(request: Request) -> LLMRegistry:

@@ -9,6 +9,11 @@ os.environ.setdefault("SECRET_KEY", "test-secret-key-that-is-at-least-32-charact
 os.environ.setdefault(
     "DATABASE_URL", "postgresql+asyncpg://postgres:postgres@localhost:5433/ai_service"
 )
+# Set, not setdefault: whatever the .env of this machine says, tests search by meaning and
+# use no re-ranker unless a test chooses it. Otherwise RERANKER=cohere there would make
+# tests call the real service with the real key.
+os.environ["SEARCH_MODE"] = "vector"
+os.environ["RERANKER"] = "none"
 
 import httpx  # noqa: E402
 import pytest  # noqa: E402

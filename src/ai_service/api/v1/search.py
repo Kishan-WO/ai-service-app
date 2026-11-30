@@ -7,11 +7,12 @@ from ai_service.api.deps import (
     CurrentUser,
     DbSession,
     HttpClient,
+    RerankerDep,
     VectorStoreDep,
 )
 from ai_service.core.exceptions import ThresholdNotSupportedError
 from ai_service.schemas.search import SearchRequest, SearchResponse
-from ai_service.services.hybrid_search import hybrid_search
+from ai_service.services.retrieval import find_chunks
 from ai_service.services.search_service import embed_query
 
 router = APIRouter(prefix="/search", tags=["search"])
@@ -25,6 +26,7 @@ async def search_documents(
     store: VectorStoreDep,
     http_client: HttpClient,
     settings: AppSettings,
+    reranker: RerankerDep,
 ) -> SearchResponse:
     """Search the chunks of your documents: by meaning (mode "vector"), or by meaning and
     by words (mode "hybrid"). Without a mode, the server's SEARCH_MODE decides.
@@ -36,22 +38,16 @@ async def search_documents(
     if hybrid and body.threshold is not None:
         raise ThresholdNotSupportedError()  # before the question is sent anywhere
     query_vector = await embed_query(body.query, http_client, settings)
-    if hybrid:
-        hits = await hybrid_search(
-            session,
-            store,
-            tenant_id=user.tenant_id,
-            question=body.query,
-            query_vector=query_vector,
-            limit=body.limit,
-            candidates=settings.HYBRID_CANDIDATES,
-        )
-        results = [hit.item for hit in hits]
-    else:
-        results = await store.search(
-            tenant_id=user.tenant_id,
-            query_vector=query_vector,
-            limit=body.limit,
-            threshold=body.threshold,
-        )
+    results = await find_chunks(
+        session,
+        store,
+        reranker,
+        settings,
+        tenant_id=user.tenant_id,
+        question=body.query,
+        query_vector=query_vector,
+        limit=body.limit,
+        hybrid=hybrid,
+        threshold=body.threshold,
+    )
     return SearchResponse(query=body.query, results=results, total=len(results))
