@@ -6,6 +6,40 @@ My build log for Day 12, written step by step with the commands and what came ba
 
 **How this day is done:** one small step at a time. I type the code into the files myself; the branch, new files and folders, tests and this log are handled for me. Nothing is committed without asking.
 
+## Day 12 at a glance
+Each task below has its full step log further down, with the commands and what came back.
+
+### Task 1: `POST /ask` — done
+**How it works:** a follow-up question is first rewritten so it makes sense alone (only if there is history) -> it is turned into a vector -> the closest chunks of **this tenant** are found (5 by default) -> they become numbered `<source>` blocks -> the model is told to answer only from them -> the answer is streamed, and the last event has the citations.
+**Code:** `api/v1/ask.py`, `schemas/ask.py`, `services/ask_context.py`, `services/ask_rewrite.py`, `services/ask_service.py`, `services/chat_service.py`, prompts `ask/v1` and `ask_rewrite/v1`.
+**Checked:** tests with a fake model, and 3 live questions (a question, a follow-up, one not in the documents).
+
+### Task 2: check the cited numbers — done
+**How it works:** after the whole answer has arrived, the numbers it cites are compared with the sources that were sent. `done` lists only the cited sources; a number with no source is **flagged** in `invalid_citations`, not removed, because that text was already sent.
+**Code:** `services/ask_citations.py`.
+**Checked:** tests, and 2 live questions. The model made up no number live, so flagging is shown by the tests only.
+
+### Task 3: questions with no answer — done
+**How:** 5 questions with no answer in my documents and 2 answerable control questions, with the pass rules written before the run.
+**Result:** 5 of 5 said "I don't know", 2 of 2 controls were answered (one run each). The prompt needed no change.
+**Files:** `scripts/ask_unanswerable_eval.py`, `scripts/data/ask_unanswerable.json`, `scripts/results/day12_unanswerable_v1.json`.
+
+### Task 4: 10 questions on 3 chunking strategies — done
+**How:** questions, expected answers and scoring rules first -> each strategy searched on its own in a local script (stored vectors reused, 1,903,008 new tokens embedded) -> 30 answers (26 model calls) -> I scored them by hand without the strategy names.
+**Result** (correct of 10): fixed 7, recursive 6, markdown 7, after two corrections made **after** the names were visible (first scores: 8, 7, 7). **No clear winner.** No strategy answered either table question correctly.
+**Files:** `scripts/ask_chunking_eval.py`, [`scoring-sheet.md`](scoring-sheet.md), `scripts/results/day12_chunking_eval.json`.
+
+### Task 5: the broken-table question — done
+**How:** planned three fixes -> tested parent-child, search first, then the model on the two table questions.
+**Result:** **parent-child with 10 search results** brought all rows (7 of 7 and 22 of 22) and both answers were correct. The other two fixes were not tested. `/ask` itself is unchanged.
+**Files:** `scripts/ask_table_fix_eval.py`, `scripts/results/day12_table_fix_parent.json`, `scripts/results/day12_table_fix_parent_answers.json`.
+
+### Task 6: save the 10 questions — done
+**File:** `scripts/data/ask_chunking_questions.json` (see [Task 6](#task-6-save-the-10-questions)).
+
+### Notes — draft written, my review still to do
+[`rag-vs-long-context-vs-fine-tuning.md`](rag-vs-long-context-vs-fine-tuning.md).
+
 ## Task 1
 `POST /ask`: standalone-query rewrite (if there is history), retrieve, grounded prompt, streamed answer over SSE, and a final event with citations (chunk IDs, titles, pages).
 
@@ -742,6 +776,8 @@ I decided to change both to partial, so that they follow the rules written befor
 
 **Result of task 4:** the three strategies are within one correct answer of each other, so these 10 questions do not choose between them. They do show where each one fails: when the needed text is not in the top 5, and on the two large tables, where **none** of the three gave a correct answer.
 
+## Task 4: done
+
 ## Notes: RAG, long context or fine-tuning
 Written in [`rag-vs-long-context-vs-fine-tuning.md`](rag-vs-long-context-vs-fine-tuning.md). Only RAG was built and tried in this project; the note says which parts are not from my own measurements. Writing it sent nothing.
 
@@ -786,3 +822,112 @@ chunks that would need the header repeated: 6 (+161 header tokens)
 **When:** after I have scored task 4. Its results include these two questions, and looking at them earlier would unblind my scoring.
 
 **Limits:** I know the two questions and the four tables, so a fix chosen with them can fit them and not other tables. Two questions cannot show that one fix is better in general.
+
+### Task 5, step 1. Fix B, parent-child: search only (local, nothing sent, no model)
+I started with B because it needs no new embedding. New: `scripts/ask_table_fix_eval.py`. It searches the small Markdown chunks as before and then sends the **whole section** of each chunk it found (each section once). PDF and textbook text have no Markdown headings, so a "section" would be the whole document; those chunks are sent as they are. Top 5 and top 10 were chosen in the plan.
+```
+uv run python scripts/ask_table_fix_eval.py parent
+markdown chunks: 4,685 | Markdown-file chunks without a section: 0
+check, plain top 5 equals what task 4 retrieved: 10 of 10 questions
+
+quotes in the sources (for Q1 and Q2: table rows), and (tokens of the sources)
+     chunks_5          parents_5         chunks_10         parents_10
+Q1   0/7 (1,409)       0/7 (2,196)       5/7 (2,926)       7/7 (4,874)
+Q2   0/22 (910)        0/22 (3,079)      8/22 (2,453)      22/22 (5,443)
+Q3   1/1 (809)         1/1 (809)         1/1 (1,748)       1/1 (2,462)
+Q4   0/3 (1,032)       0/3 (1,032)       0/3 (1,866)       0/3 (1,866)
+Q5   0/2 (1,208)       0/2 (1,208)       0/2 (2,413)       0/2 (2,413)
+Q6   2/2 (1,714)       2/2 (2,054)       2/2 (2,946)       2/2 (2,889)
+Q7   2/2 (1,912)       2/2 (1,912)       2/2 (3,853)       2/2 (3,853)
+Q8   3/3 (1,929)       3/3 (1,929)       3/3 (3,768)       3/3 (3,768)
+Q9   4/4 (1,939)       4/4 (1,939)       4/4 (3,944)       4/4 (3,944)
+Q10  1/1 (1,935)       1/1 (1,935)       1/1 (3,958)       1/1 (3,958)
+all  6 of 10 full      6 of 10 full      6 of 10 full      8 of 10 full
+med  1,562 tokens      1,932 tokens      2,936 tokens      3,810 tokens
+```
+- **Parent-child with the top 10 brings every row of both tables:** 7 of 7 and 22 of 22.
+- **With the top 5 it changes nothing for Q1 and Q2**, as the plan expected: no chunk of either table is in the top 5, so there is no section to expand.
+- **More results alone are not enough:** the plain top 10 has 5 of 7 and 8 of 22.
+- **It needs both changes** (10 results and whole sections).
+- **Cost:** for Q1 the sources grow from 1,409 to 4,874 tokens, for Q2 from 910 to 5,443 (today's top 5 against the fix). The median of the 10 questions goes from 1,562 to 3,810. These are BGE-M3 tokenizer counts, not what the model bills.
+- **Other 8 questions:** none has fewer quotes with parent-child than with plain chunks at the same top N. Q4 and Q5 stay at 0 quotes in all four ways.
+
+**Not shown yet:** the model has not answered with these sources, so by my rule ("all rows **and** a correct answer") nothing is called fixed. Fixes A and C are not tested.
+
+**Checks:** `ruff` and `mypy` passed after removing an unused import (for `mypy` on Windows the paths in `MYPYPATH` are separated by `;`); a second run gave an identical result file; the old corpus is unchanged.
+
+### Task 5, step 2. Fix B: the two answers (real model, after my approval)
+New command `parent-answer`: Q1 and Q2 only, each once, with the sources of **parent-child after 10 results** and the same prompt code as `/ask`. It stops if a table row is missing from the sources. Without `--send` it only shows what it would send. No embedding request: the question vectors were saved in task 4.
+```
+uv run python scripts/ask_table_fix_eval.py parent-answer --send
+Q1: 7/7 rows, 10 sources, 4,874 tokens of sources
+Q2: 22/22 rows, 10 sources, 5,443 tokens of sources
+to send: 2 model calls, nothing to the embedding service
+Q1  gemini-3.1-flash-lite, stop: stop, cited [6], invalid [], input 4,589 tokens, output 91
+Q2  gemini-3.1-flash-lite, stop: stop, cited [7], invalid [], input 5,034 tokens, output 406
+```
+**Q1 answer:** strings: `title`, `summary`, `description`, `version`, `terms_of_service`; dictionaries: `contact`, `license_info`.
+**Q2 answer:** 11 names under `pydantic.deprecated` and 11 under `pydantic.v1`. The full answers are in `scripts/results/day12_table_fix_parent_answers.json`.
+
+**A script compared every name with the table rows** of the questions file:
+```
+Q1 str        expected  5 | listed  5 | missing none | extra none | repeated 0
+Q1 dict       expected  2 | listed  2 | missing none | extra none | repeated 0
+   cited [6] = fastapi-docs/tutorial/metadata.md | Metadata and Docs URLs > Metadata for API
+Q2 deprecated expected 11 | listed 11 | missing none | extra none | repeated 0
+Q2 v1         expected 11 | listed 11 | missing none | extra none | repeated 0
+   cited [7] = pydantic-docs/migration.md | Deprecated and moved in Pydantic V2
+documents    234 rows   md5 d5d40df5d9a20f4a769c3da412fff8b1
+chunks      2097 rows   md5 0124810fda482343a9d5b8f81e14195d
+THE OLD CORPUS IS UNCHANGED
+```
+It compares the names in the answer's lists, not the other sentences.
+
+**My scores: Q1 correct, Q2 correct.** This time I knew which way gave the answers, so the scoring was not blind.
+
+**Limits:** one run each. The fix was chosen and tried on these two questions, so this does not show that it works for other tables. The model's other answers were not run with parent-child. It is a test in a script: `/ask` and `/search` are unchanged.
+
+### Task 5, result: what fixed the broken-table questions
+**Parent-child retrieval, together with 10 search results instead of 5.**
+| | Q1 rows (of 7) | Q2 rows (of 22) | Answer |
+|---|---|---|---|
+| before: chunks, top 5 (task 4, markdown) | 0 | 0 | both "I don't know": scored wrong |
+| chunks, top 10 | 5 | 8 | not asked |
+| parent-child, top 5 | 0 | 0 | not asked |
+| **parent-child, top 10** | **7** | **22** | **both scored correct** |
+
+**Why it needs both changes, as far as these results show**
+- With 5 results, search found no chunk of either table, so there was no section to expand.
+- With 10 results it found parts of each table, but not all of it.
+- Sending the whole section of what was found brought the missing rows with their header row.
+
+So the table was still cut into chunks. The fix does not repair the cut; it puts the section back together after search.
+
+**What it costs:** the sources of Q1 grew from 1,409 to 4,874 tokens and of Q2 from 910 to 5,443; the median of the 10 questions from 1,562 to 3,810 (local tokenizer counts).
+
+**What this does not show**
+- Fix A (repeat the header row) and fix C (table as one chunk) are **not tested**, so I cannot say whether they would work or which is best. The plan said I would compare their search results too; I stopped at the first way that fixed both questions.
+- It would **not** work if search found no chunk of the section at all.
+- Two questions, two tables, one answer each, chosen because I knew they were broken.
+- The model was not run with parent-child on the other 8 questions. Their search counts were not lower than with plain chunks at the same number of results.
+- A large section is sent whole. For PDF and textbook text there is no parent here.
+- It exists only in the test script. `/ask` and `/search` are unchanged.
+
+## Task 5: done
+
+## Task 6: save the 10 questions
+"Save the 10 questions. They seed the golden dataset on Day 14."
+
+They are in `scripts/data/ask_chunking_questions.json`. It was written in task 4, step 2, before any answer, and committed with it (`2ad7cd9`). The same file has the scoring rules.
+
+| Field of each question | What it holds |
+|---|---|
+| `id`, `category`, `language` | Q1 to Q10, the kind of question, `en` or `hi` |
+| `question` | the question as it was sent |
+| `expected_answer`, `key_points` | what a correct answer must say |
+| `source_document` | the document that has the answer |
+| `evidence` | exact quotes from that document (48 in all, each checked against the stored text) |
+
+**Still missing for Day 14:** its plan also asks for the **source chunks** of each question. I saved quotes, not chunk ids, because the three strategies cut different chunks. On Day 14 I map the quotes to the chunks of the pipeline I evaluate. It also asks for at least 60 questions, with at least 8 unanswerable and 8 exact-ID ones; these 10 are only the start. The 5 unanswerable questions of task 3 are in `scripts/data/ask_unanswerable.json`.
+
+## Task 6: done

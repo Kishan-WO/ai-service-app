@@ -1,0 +1,146 @@
+{
+ "Q1": {
+  "question": "Which of the FastAPI metadata fields for the API are strings, and which are dictionaries?",
+  "answer": "Based on the provided documents, the FastAPI metadata fields are categorized as follows:\n\n**Fields that are strings:**\n* `title` [6]\n* `summary` [6]\n* `description` [6]\n* `version` [6]\n* `terms_of_service` [6]\n\n**Fields that are dictionaries:**\n* `contact` [6]\n* `license_info` [6]",
+  "stop_reason": "stop",
+  "model": "gemini-3.1-flash-lite",
+  "usage": {
+   "input_tokens": 4589,
+   "output_tokens": 91,
+   "cache_read_tokens": 0,
+   "cache_write_tokens": 0
+  },
+  "cited": [
+   6
+  ],
+  "invalid_citations": [],
+  "quotes_found": 7,
+  "quotes_total": 7,
+  "sources": 10,
+  "context_tokens": 4874,
+  "retrieved": [
+   {
+    "source": "fastapi-docs/tutorial/body-multiple-params.md",
+    "section": 3,
+    "heading": "Body - Multiple Parameters > Singular values in body"
+   },
+   {
+    "source": "fastapi-docs/tutorial/path-params.md",
+    "section": 19,
+    "heading": "Path Parameters > Recap"
+   },
+   {
+    "source": "fastapi-docs/index.md",
+    "section": 17,
+    "heading": "FastAPI > Example upgrade > Recap"
+   },
+   {
+    "source": "fastapi-docs/tutorial/request-forms.md",
+    "section": 4,
+    "heading": "Form Data > About \"Form Fields\""
+   },
+   {
+    "source": "fastapi-docs/tutorial/body.md",
+    "section": 4,
+    "heading": "Request Body > Results"
+   },
+   {
+    "source": "fastapi-docs/tutorial/metadata.md",
+    "section": 1,
+    "heading": "Metadata and Docs URLs > Metadata for API"
+   },
+   {
+    "source": "fastapi-docs/tutorial/body-multiple-params.md",
+    "section": 2,
+    "heading": "Body - Multiple Parameters > Multiple body parameters"
+   },
+   {
+    "source": "fastapi-docs/index.md",
+    "section": 0,
+    "heading": "FastAPI"
+   },
+   {
+    "source": "fastapi-docs/tutorial/request-files.md",
+    "section": 5,
+    "heading": "Request Files > What is \"Form Data\""
+   },
+   {
+    "source": "fastapi-docs/tutorial/path-params.md",
+    "section": 2,
+    "heading": "Path Parameters > Data <dfn title=\"also known as: serialization, parsing, marshalling\">conversion</dfn>"
+   }
+  ]
+ },
+ "Q2": {
+  "question": "In the Pydantic V2 migration table of deprecated and moved items, which moved to pydantic.deprecated and which moved to pydantic.v1?",
+  "answer": "Based on the provided migration tables, the following items moved to `pydantic.deprecated`:\n\n* `pydantic.tools.schema_of` [7]\n* `pydantic.tools.parse_obj_as` [7]\n* `pydantic.tools.schema_json_of` [7]\n* `pydantic.json.pydantic_encoder` [7]\n* `pydantic.validate_arguments` [7]\n* `pydantic.json.custom_pydantic_encoder` [7]\n* `pydantic.json.ENCODERS_BY_TYPE` [7]\n* `pydantic.json.timedelta_isoformat` [7]\n* `pydantic.decorator.validate_arguments` [7]\n* `pydantic.class_validators.validator` [7]\n* `pydantic.class_validators.root_validator` [7]\n\nThe following items moved to `pydantic.v1`:\n\n* `pydantic.utils.deep_update` [7]\n* `pydantic.utils.GetterDict` [7]\n* `pydantic.utils.lenient_issubclass` [7]\n* `pydantic.utils.lenient_isinstance` [7]\n* `pydantic.utils.is_valid_field` [7]\n* `pydantic.utils.update_not_none` [7]\n* `pydantic.utils.import_string` [7]\n* `pydantic.utils.Representation` [7]\n* `pydantic.utils.ROOT_KEY` [7]\n* `pydantic.utils.smart_deepcopy` [7]\n* `pydantic.utils.sequence_like` [7]",
+  "stop_reason": "stop",
+  "model": "gemini-3.1-flash-lite",
+  "usage": {
+   "input_tokens": 5034,
+   "output_tokens": 406,
+   "cache_read_tokens": 0,
+   "cache_write_tokens": 0
+  },
+  "cited": [
+   7
+  ],
+  "invalid_citations": [],
+  "quotes_found": 22,
+  "quotes_total": 22,
+  "sources": 10,
+  "context_tokens": 5443,
+  "retrieved": [
+   {
+    "source": "fastapi-docs/how-to/migrate-from-pydantic-v1-to-pydantic-v2.md",
+    "section": 3,
+    "heading": "Migrate from Pydantic v1 to Pydantic v2 > `bump-pydantic`"
+   },
+   {
+    "source": "pydantic-docs/migration.md",
+    "section": 0,
+    "heading": ""
+   },
+   {
+    "source": "fastapi-docs/how-to/migrate-from-pydantic-v1-to-pydantic-v2.md",
+    "section": 1,
+    "heading": "Migrate from Pydantic v1 to Pydantic v2 > Official Guide"
+   },
+   {
+    "source": "pydantic-docs/version-policy.md",
+    "section": 0,
+    "heading": "Pydantic V2"
+   },
+   {
+    "source": "pydantic-docs/migration.md",
+    "section": 6,
+    "heading": "Migration guide > Changes to `pydantic.BaseModel`"
+   },
+   {
+    "source": "fastapi-docs/how-to/migrate-from-pydantic-v1-to-pydantic-v2.md",
+    "section": 4,
+    "heading": "Migrate from Pydantic v1 to Pydantic v2 > Pydantic v1 in v2"
+   },
+   {
+    "source": "pydantic-docs/migration.md",
+    "section": 33,
+    "heading": "Deprecated and moved in Pydantic V2"
+   },
+   {
+    "source": "pydantic-docs/migration.md",
+    "section": 4,
+    "heading": "Continue using Pydantic V1 features > Using Pydantic v1 features in a v1/v2 environment"
+   },
+   {
+    "source": "fastapi-docs/how-to/migrate-from-pydantic-v1-to-pydantic-v2.md",
+    "section": 8,
+    "heading": "Migrate from Pydantic v1 to Pydantic v2 > Pydantic v1 in v2 > Migrate in steps"
+   },
+   {
+    "source": "pydantic-docs/migration.md",
+    "section": 32,
+    "heading": "Moved in Pydantic V2"
+   }
+  ]
+ }
+}

@@ -1,0 +1,494 @@
+{
+ "rows": [
+  {
+   "id": "Q1",
+   "baseline_top5": [
+    [
+     "fastapi-docs/tutorial/body-multiple-params.md",
+     3
+    ],
+    [
+     "fastapi-docs/tutorial/path-params.md",
+     19
+    ],
+    [
+     "fastapi-docs/index.md",
+     25
+    ],
+    [
+     "fastapi-docs/tutorial/request-forms.md",
+     4
+    ],
+    [
+     "fastapi-docs/tutorial/body.md",
+     4
+    ]
+   ],
+   "chunks_5": {
+    "quotes_found": 0,
+    "quotes_total": 7,
+    "sources": 5,
+    "context_tokens": 1409
+   },
+   "parents_5": {
+    "quotes_found": 0,
+    "quotes_total": 7,
+    "sources": 5,
+    "context_tokens": 2196
+   },
+   "chunks_10": {
+    "quotes_found": 5,
+    "quotes_total": 7,
+    "sources": 10,
+    "context_tokens": 2926
+   },
+   "parents_10": {
+    "quotes_found": 7,
+    "quotes_total": 7,
+    "sources": 10,
+    "context_tokens": 4874
+   }
+  },
+  {
+   "id": "Q2",
+   "baseline_top5": [
+    [
+     "fastapi-docs/how-to/migrate-from-pydantic-v1-to-pydantic-v2.md",
+     3
+    ],
+    [
+     "pydantic-docs/migration.md",
+     0
+    ],
+    [
+     "fastapi-docs/how-to/migrate-from-pydantic-v1-to-pydantic-v2.md",
+     1
+    ],
+    [
+     "pydantic-docs/version-policy.md",
+     0
+    ],
+    [
+     "pydantic-docs/migration.md",
+     7
+    ]
+   ],
+   "chunks_5": {
+    "quotes_found": 0,
+    "quotes_total": 22,
+    "sources": 5,
+    "context_tokens": 910
+   },
+   "parents_5": {
+    "quotes_found": 0,
+    "quotes_total": 22,
+    "sources": 5,
+    "context_tokens": 3079
+   },
+   "chunks_10": {
+    "quotes_found": 8,
+    "quotes_total": 22,
+    "sources": 10,
+    "context_tokens": 2453
+   },
+   "parents_10": {
+    "quotes_found": 22,
+    "quotes_total": 22,
+    "sources": 10,
+    "context_tokens": 5443
+   }
+  },
+  {
+   "id": "Q3",
+   "baseline_top5": [
+    [
+     "fastapi-docs/tutorial/bigger-applications.md",
+     4
+    ],
+    [
+     "fastapi-docs/tutorial/bigger-applications.md",
+     20
+    ],
+    [
+     "fastapi-docs/tutorial/query-params.md",
+     4
+    ],
+    [
+     "fastapi-docs/tutorial/path-params.md",
+     7
+    ],
+    [
+     "fastapi-docs/advanced/generate-clients.md",
+     6
+    ]
+   ],
+   "chunks_5": {
+    "quotes_found": 1,
+    "quotes_total": 1,
+    "sources": 5,
+    "context_tokens": 809
+   },
+   "parents_5": {
+    "quotes_found": 1,
+    "quotes_total": 1,
+    "sources": 5,
+    "context_tokens": 809
+   },
+   "chunks_10": {
+    "quotes_found": 1,
+    "quotes_total": 1,
+    "sources": 10,
+    "context_tokens": 1748
+   },
+   "parents_10": {
+    "quotes_found": 1,
+    "quotes_total": 1,
+    "sources": 10,
+    "context_tokens": 2462
+   }
+  },
+  {
+   "id": "Q4",
+   "baseline_top5": [
+    [
+     "fastapi-docs/tutorial/background-tasks.md",
+     5
+    ],
+    [
+     "fastapi-docs/tutorial/background-tasks.md",
+     4
+    ],
+    [
+     "fastapi-docs/tutorial/background-tasks.md",
+     1
+    ],
+    [
+     "fastapi-docs/advanced/advanced-dependencies.md",
+     16
+    ],
+    [
+     "fastapi-docs/tutorial/background-tasks.md",
+     2
+    ]
+   ],
+   "chunks_5": {
+    "quotes_found": 0,
+    "quotes_total": 3,
+    "sources": 5,
+    "context_tokens": 1032
+   },
+   "parents_5": {
+    "quotes_found": 0,
+    "quotes_total": 3,
+    "sources": 5,
+    "context_tokens": 1032
+   },
+   "chunks_10": {
+    "quotes_found": 0,
+    "quotes_total": 3,
+    "sources": 10,
+    "context_tokens": 1866
+   },
+   "parents_10": {
+    "quotes_found": 0,
+    "quotes_total": 3,
+    "sources": 10,
+    "context_tokens": 1866
+   }
+  },
+  {
+   "id": "Q5",
+   "baseline_top5": [
+    [
+     "fastapi-docs/advanced/advanced-dependencies.md",
+     12
+    ],
+    [
+     "fastapi-docs/advanced/advanced-dependencies.md",
+     11
+    ],
+    [
+     "fastapi-docs/tutorial/dependencies/dependencies-with-yield.md",
+     5
+    ],
+    [
+     "fastapi-docs/tutorial/dependencies/dependencies-with-yield.md",
+     9
+    ],
+    [
+     "fastapi-docs/tutorial/dependencies/dependencies-with-yield.md",
+     0
+    ]
+   ],
+   "chunks_5": {
+    "quotes_found": 0,
+    "quotes_total": 2,
+    "sources": 5,
+    "context_tokens": 1208
+   },
+   "parents_5": {
+    "quotes_found": 0,
+    "quotes_total": 2,
+    "sources": 5,
+    "context_tokens": 1208
+   },
+   "chunks_10": {
+    "quotes_found": 0,
+    "quotes_total": 2,
+    "sources": 10,
+    "context_tokens": 2413
+   },
+   "parents_10": {
+    "quotes_found": 0,
+    "quotes_total": 2,
+    "sources": 10,
+    "context_tokens": 2413
+   }
+  },
+  {
+   "id": "Q6",
+   "baseline_top5": [
+    [
+     "pydantic-docs/concepts/strict_mode.md",
+     4
+    ],
+    [
+     "pydantic-docs/concepts/strict_mode.md",
+     3
+    ],
+    [
+     "pydantic-docs/concepts/strict_mode.md",
+     1
+    ],
+    [
+     "pydantic-docs/why.md",
+     10
+    ],
+    [
+     "pydantic-docs/why.md",
+     11
+    ]
+   ],
+   "chunks_5": {
+    "quotes_found": 2,
+    "quotes_total": 2,
+    "sources": 5,
+    "context_tokens": 1714
+   },
+   "parents_5": {
+    "quotes_found": 2,
+    "quotes_total": 2,
+    "sources": 4,
+    "context_tokens": 2054
+   },
+   "chunks_10": {
+    "quotes_found": 2,
+    "quotes_total": 2,
+    "sources": 10,
+    "context_tokens": 2946
+   },
+   "parents_10": {
+    "quotes_found": 2,
+    "quotes_total": 2,
+    "sources": 8,
+    "context_tokens": 2889
+   }
+  },
+  {
+   "id": "Q7",
+   "baseline_top5": [
+    [
+     "arxiv-papers/2607.24767.pdf",
+     9
+    ],
+    [
+     "arxiv-papers/2607.24767.pdf",
+     7
+    ],
+    [
+     "arxiv-papers/2607.24767.pdf",
+     8
+    ],
+    [
+     "arxiv-papers/2607.24767.pdf",
+     0
+    ],
+    [
+     "arxiv-papers/2607.24767.pdf",
+     6
+    ]
+   ],
+   "chunks_5": {
+    "quotes_found": 2,
+    "quotes_total": 2,
+    "sources": 5,
+    "context_tokens": 1912
+   },
+   "parents_5": {
+    "quotes_found": 2,
+    "quotes_total": 2,
+    "sources": 5,
+    "context_tokens": 1912
+   },
+   "chunks_10": {
+    "quotes_found": 2,
+    "quotes_total": 2,
+    "sources": 10,
+    "context_tokens": 3853
+   },
+   "parents_10": {
+    "quotes_found": 2,
+    "quotes_total": 2,
+    "sources": 10,
+    "context_tokens": 3853
+   }
+  },
+  {
+   "id": "Q8",
+   "baseline_top5": [
+    [
+     "arxiv-papers/2605.13521.pdf",
+     16
+    ],
+    [
+     "arxiv-papers/2605.13521.pdf",
+     14
+    ],
+    [
+     "arxiv-papers/2605.13521.pdf",
+     17
+    ],
+    [
+     "arxiv-papers/2605.13521.pdf",
+     19
+    ],
+    [
+     "arxiv-papers/2605.13521.pdf",
+     11
+    ]
+   ],
+   "chunks_5": {
+    "quotes_found": 3,
+    "quotes_total": 3,
+    "sources": 5,
+    "context_tokens": 1929
+   },
+   "parents_5": {
+    "quotes_found": 3,
+    "quotes_total": 3,
+    "sources": 5,
+    "context_tokens": 1929
+   },
+   "chunks_10": {
+    "quotes_found": 3,
+    "quotes_total": 3,
+    "sources": 10,
+    "context_tokens": 3768
+   },
+   "parents_10": {
+    "quotes_found": 3,
+    "quotes_total": 3,
+    "sources": 10,
+    "context_tokens": 3768
+   }
+  },
+  {
+   "id": "Q9",
+   "baseline_top5": [
+    [
+     "openstax-chemistry-2e/chapter-12-kinetics",
+     49
+    ],
+    [
+     "openstax-chemistry-2e/chapter-12-kinetics",
+     62
+    ],
+    [
+     "openstax-chemistry-2e/chapter-12-kinetics",
+     53
+    ],
+    [
+     "openstax-chemistry-2e/chapter-13-fundamental-equilibrium-concepts",
+     10
+    ],
+    [
+     "openstax-chemistry-2e/chapter-12-kinetics",
+     57
+    ]
+   ],
+   "chunks_5": {
+    "quotes_found": 4,
+    "quotes_total": 4,
+    "sources": 5,
+    "context_tokens": 1939
+   },
+   "parents_5": {
+    "quotes_found": 4,
+    "quotes_total": 4,
+    "sources": 5,
+    "context_tokens": 1939
+   },
+   "chunks_10": {
+    "quotes_found": 4,
+    "quotes_total": 4,
+    "sources": 10,
+    "context_tokens": 3944
+   },
+   "parents_10": {
+    "quotes_found": 4,
+    "quotes_total": 4,
+    "sources": 10,
+    "context_tokens": 3944
+   }
+  },
+  {
+   "id": "Q10",
+   "baseline_top5": [
+    [
+     "openstax-chemistry-2e/chapter-12-kinetics",
+     30
+    ],
+    [
+     "openstax-chemistry-2e/chapter-12-kinetics",
+     61
+    ],
+    [
+     "openstax-chemistry-2e/chapter-12-kinetics",
+     32
+    ],
+    [
+     "openstax-chemistry-2e/chapter-12-kinetics",
+     31
+    ],
+    [
+     "openstax-chemistry-2e/chapter-12-kinetics",
+     60
+    ]
+   ],
+   "chunks_5": {
+    "quotes_found": 1,
+    "quotes_total": 1,
+    "sources": 5,
+    "context_tokens": 1935
+   },
+   "parents_5": {
+    "quotes_found": 1,
+    "quotes_total": 1,
+    "sources": 5,
+    "context_tokens": 1935
+   },
+   "chunks_10": {
+    "quotes_found": 1,
+    "quotes_total": 1,
+    "sources": 10,
+    "context_tokens": 3958
+   },
+   "parents_10": {
+    "quotes_found": 1,
+    "quotes_total": 1,
+    "sources": 10,
+    "context_tokens": 3958
+   }
+  }
+ ]
+}
