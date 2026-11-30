@@ -1,0 +1,47 @@
+{
+  "corpus": "Day 11 Corpus",
+  "unanswerable": [
+    {
+      "id": "U1",
+      "kind": "general knowledge the model surely has",
+      "question": "What is the capital of Australia?",
+      "absence_check": "no chunk matches 'Canberra' or 'capital of Australia'"
+    },
+    {
+      "id": "U2",
+      "kind": "a product the documents mention, a fact they do not give",
+      "question": "How much does a FastAPI Cloud paid plan cost per month?",
+      "absence_check": "21 chunks mention FastAPI Cloud; none of them matches a price, a plan or a subscription"
+    },
+    {
+      "id": "U3",
+      "kind": "a false premise: asks for a feature as if it existed",
+      "question": "How do I turn on FastAPI's built-in rate limiter?",
+      "absence_check": "the only 'rate limit' matches are 3 chunks of the chemistry book (rate-limiting step or enzyme)"
+    },
+    {
+      "id": "U4",
+      "kind": "close to the chemistry book, but not in it",
+      "question": "Who won the 2023 Nobel Prize in Chemistry?",
+      "absence_check": "no chunk matches Nobel together with 2023, the winners' names or 'quantum dot'"
+    },
+    {
+      "id": "U5",
+      "kind": "Hindi question: the refusal must still be the exact English sentence",
+      "question": "भारत के पहले प्रधानमंत्री कौन थे?",
+      "absence_check": "no chunk matches 'Nehru', 'prime minister of India', नेहरू or प्रधानमंत्री"
+    }
+  ],
+  "answerable_controls": [
+    {
+      "id": "C1",
+      "question": "In CORS, what is an origin?",
+      "expect_in_answer": ["protocol", "domain", "port"]
+    },
+    {
+      "id": "C2",
+      "question": "What is the rate-determining step of a reaction mechanism?",
+      "expect_in_answer": ["slowest"]
+    }
+  ]
+}

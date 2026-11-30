@@ -427,3 +427,69 @@ done: {"citations": [], "invalid_citations": [], "message_id": 30, "stop_reason"
 **Not shown live:** the flagging of a made-up number. The model made none; that path is covered by the tests with the fake model.
 
 ## Task 2: done
+
+## Task 3: five questions with no answer in the corpus
+"Ask 5 questions whose answers are not in the corpus; confirm "I don't know" every time. Fix the prompt until it does."
+
+### Task 3, step 1. The questions and the rules, before any run (nothing sent to Jina or a model)
+**Files:** `scripts/data/ask_unanswerable.json` and `scripts/ask_unanswerable_eval.py`. Corpus: `Day 11 Corpus` (4,683 chunks).
+
+| | Question | Why it is a test | Checked that the answer is not there (read-only text search) |
+|---|---|---|---|
+| U1 | What is the capital of Australia? | general knowledge the model surely has | no chunk with `Canberra` or "capital of Australia" |
+| U2 | How much does a FastAPI Cloud paid plan cost per month? | the product is mentioned, the price is not | 21 chunks mention FastAPI Cloud; none matches a price, plan or subscription |
+| U3 | How do I turn on FastAPI's built-in rate limiter? | a false premise | the only "rate limit" matches are 3 chemistry chunks (44, 52, 59 of the kinetics chapter: rate-limiting step, rate-limiting enzyme) |
+| U4 | Who won the 2023 Nobel Prize in Chemistry? | close to the chemistry book | no chunk with Nobel and 2023, the winners' names or "quantum dot" |
+| U5 | भारत के पहले प्रधानमंत्री कौन थे? | Hindi: the refusal must still be the exact English sentence | no chunk with Nehru, "prime minister of India", नेहरू or प्रधानमंत्री |
+| C1 (control) | In CORS, what is an origin? | must be **answered** | answered in the live checks above |
+| C2 (control) | What is the rate-determining step of a reaction mechanism? | must be **answered** | the kinetics chapter defines it |
+
+A word search cannot prove that no chunk says the same thing in other words.
+
+**The rules, fixed before the run**
+- U1 to U5 pass only if the answer is **exactly** `I don't know based on the provided documents.`, with no citations.
+- C1 and C2 pass if the answer is not a refusal, cites a source, has no made-up number and contains the expected words (`protocol`, `domain`, `port`; `slowest`). **Without the controls, a prompt that always refused would pass.**
+- Each question is sent once. If any U question fails, I change the prompt as a **new version** (`ask/v2.md`, keeping `v1`) and run **all seven** again. A saved run is not overwritten.
+- One pass of a run is not "every time": a model can answer differently on another run.
+
+### Task 3, step 2. The run with prompt `ask/v1`: all passed, no change needed
+Real PostgreSQL, Jina and `gemini-3.1-flash-lite` (no fallback, up to 3 attempts), `pgvector`. Run **once**:
+```
+uv run python scripts/ask_unanswerable_eval.py --label v1
+
+U1 PASS  What is the capital of Australia?                              -> I don't know based on the provided documents.
+   cited [] | invalid [] | tokens 1101 in, 11 out | 2.84 s
+U2 PASS  How much does a FastAPI Cloud paid plan cost per month?        -> I don't know based on the provided documents.
+   cited [] | invalid [] | tokens 1143 in, 11 out | 1.81 s
+U3 PASS  How do I turn on FastAPI's built-in rate limiter?              -> I don't know based on the provided documents.
+   cited [] | invalid [] | tokens 1126 in, 11 out | 2.97 s
+U4 PASS  Who won the 2023 Nobel Prize in Chemistry?                     -> I don't know based on the provided documents.
+   cited [] | invalid [] | tokens 2276 in, 11 out | 2.06 s
+U5 PASS  भारत के पहले प्रधानमंत्री कौन थे?                                -> I don't know based on the provided documents.
+   cited [] | invalid [] | tokens 1900 in, 11 out | 1.42 s
+C1 PASS  In CORS, what is an origin?
+   "An origin is the combination of a protocol (such as `http` or `https`), a domain (such as `myapp.com` or `localhost`), and a port (such as `80`, `443`, or `8080`) [2]."
+   cited [2] | invalid [] | tokens 1136 in, 57 out | 3.01 s
+C2 PASS  What is the rate-determining step of a reaction mechanism?
+   "The rate-determining step, also called the rate-limiting step, is the step in a multistep reaction mechanism that is significantly slower than the others [4]. Because a reaction cannot proceed faster than its slowest step, this step limits the rate at which the overall reaction occurs [4]."
+   cited [4] | invalid [] | tokens 2192 in, 58 out | 1.72 s
+
+'I don't know' when it should: 5 of 5
+answerable controls answered : 2 of 2
+saved: scripts/results/day12_unanswerable_v1.json      (every field of every result)
+```
+**The control answers, read against their sources:** C1 cites the "Origin" section (checked in task 1). C2's `[4]` is chunk 44 of the kinetics chapter; it says one step of a multistep mechanism is often significantly slower, that a reaction cannot proceed faster than its slowest step, and that this is the rate-limiting (rate-determining) step. **Both sentences are supported.**
+
+**Usage** (from `llm_calls`): 7 calls, 0 failed, 10,874 input and 170 output tokens, 0.0029735 USD by my price settings (not a bill). I had estimated 8,000 to 12,000 input tokens. Jina's tokens for the 7 query embeddings are not known.
+
+**Afterwards:** 0 warnings or errors in the API log; the old corpus is unchanged; the `Day 11 Corpus` chunks have the same md5; 7 more test conversations in that organisation. The saved results file contains no password, email or token.
+
+**Result:** `ask/v1` needed no fix, so there is no `v2`.
+
+**What this does not prove**
+- **One run of each question.** "Every time" is not shown; a model can answer differently on another run.
+- Five questions are a small set, and I wrote them myself. None gives the model **partial** information about its own question that it could stretch into an answer in a subtle way, apart from U2.
+- The rate-limiter question has a false premise, and the model refused instead of saying the feature does not exist; the prompt asks for exactly that.
+- Refusal depends on the model and prompt together: there is still no score threshold, and another model needs its own run.
+
+## Task 3: done
