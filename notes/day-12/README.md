@@ -493,3 +493,193 @@ saved: scripts/results/day12_unanswerable_v1.json      (every field of every res
 - Refusal depends on the model and prompt together: there is still no score threshold, and another model needs its own run.
 
 ## Task 3: done
+
+## Task 4: ten questions against the three chunking strategies
+"Write 10 questions; run them against all three chunking strategies from Day 11; score each answer correct / partial / wrong by hand."
+
+### Task 4, step 1. What the comparison needs (local, read only: nothing sent, nothing written)
+`Day 11 Corpus` is not any one of the three: it was built with `auto` (the Markdown chunker for `.md`, the recursive one for PDF and text). A temporary script chunked the 234 documents with each strategy (400 tokens, 60 overlap, no headers) and looked for each chunk's text among the vectors that already exist (the same text and model give the same vector).
+```
+documents: 234 | texts that already have a vector in Day 11 Corpus: 4,677
+fixed      chunks 3,747 | tokens  1,495,425 | without a vector: 3,701 texts,  1,480,692 tokens  (markdown files 489,237, pdf 269,877, textbook text 721,578)
+recursive  chunks 3,809 | tokens  1,419,167 | without a vector: 1,169 texts,    424,486 tokens  (markdown files 424,486, pdf 0, textbook text 0)
+markdown   chunks 4,685 | tokens  1,402,636 | without a vector:    31 texts,     11,275 tokens  (markdown files 0, pdf 4,679, textbook text 6,596)
+all three together, each new text once: 4,860 texts, 1,903,008 tokens | minutes at 90,000 a minute: 21.1
+```
+- On the PDF and textbook text, the **Markdown chunker gives almost the same chunks as the recursive one** (that text has no Markdown headings): only 31 of its texts are new. So `markdown` against `recursive` mostly tests the 190 Markdown files.
+- Fixed-size shares almost nothing with the others.
+
+**Ways to compare**
+| Way | New embedding tokens | For | Against |
+|---|---|---|---|
+| **A.** three new organisations, each ingested with one strategy | about 4.32 million (vectors are reused only inside one document) | the real pipeline and the real pgvector search | the most expensive; adds about 12,000 chunks to the database and its shared HNSW index |
+| **B.** an evaluation script: chunk locally, reuse the existing vectors, embed only the new texts once, keep them in a local file, search each strategy in memory | about **1.90 million** | no change to the database; the same texts, vectors, prompt and model | exact search instead of pgvector's HNSW (on Day 10 they returned the same top 5 on 20 queries); not through the `/ask` route |
+| **C.** only the documents the questions come from, plus a few others | much less (not measured) | cheap | few other chunks to confuse the search, so every strategy would look better than it is |
+
+**My proposal: B.** For the answers, each of the 10 questions would go through the same numbered-source and prompt code as `/ask` with each strategy: 30 model calls (about 45,000 input tokens, estimated from the live checks) and 10 query embeddings.
+
+**So that the scoring is fair:** the 10 questions, their expected answers and their source passages are written **before** any run; the rubric (correct / partial / wrong) is written before the first answer is read; I score **by hand**, and the three answers to a question are shown without saying which strategy gave which.
+
+### Task 4, step 2. The 10 questions and the scoring rules (read only: nothing sent, nothing written to the database)
+**I chose way B.** That choice does not send anything: I will decide about the requests separately.
+
+The questions are in `scripts/data/ask_chunking_questions.json`. They were written before any answer of the three strategies existed. Each has an expected answer, its key points, the source document and exact quotes from it. The quotes come from the **stored document**, not from the chunks of any one strategy.
+
+| ID | Kind | Question (short) | Source |
+|---|---|---|---|
+| Q1 | split table | which FastAPI metadata fields are strings, which are dictionaries | `metadata.md` |
+| Q2 | split table | which items moved to `pydantic.deprecated`, which to `pydantic.v1` | `migration.md` |
+| Q3 | Markdown prose | `/users/me` or `/users/{user_id}` first, and why | `path-params.md` |
+| Q4 | Markdown list | what `add_task()` receives | `background-tasks.md` |
+| Q5 | Markdown, two places | dependency with `yield`: when the rest runs, what `try` gives | `dependencies-with-yield.md` |
+| Q6 | Markdown code | strict mode for one call and for one field | `strict_mode.md` |
+| Q7 | PDF prose | best chunking level for the maths book and for the narrative text | `2607.24767.pdf` |
+| Q8 | PDF table | two MTEB Code scores in the training stage table | `2605.13521.pdf` |
+| Q9 | textbook list | four steps of heterogeneous catalysis | chapter 12 |
+| Q10 | Hindi question, English source | does a first-order half-life depend on the concentration | chapter 12 |
+
+Q1 and Q2 are the two questions of Day 11 task 5, word for word. Task 5 of today uses them again.
+
+**Check:** a temporary script looked for every quote in the stored text of its document (line breaks counted as spaces).
+```
+questions: 10 | quotes: 48 | missing: 0
+languages: {'en': 9, 'hi': 1}
+Q2 table: to pydantic.deprecated 11 | to pydantic.v1 11
+documents    234 rows   md5 d5d40df5d9a20f4a769c3da412fff8b1
+chunks      2097 rows   md5 0124810fda482343a9d5b8f81e14195d
+THE OLD CORPUS IS UNCHANGED
+```
+
+**Scoring rules (fixed now, before the first answer)**
+| Score | Rule |
+|---|---|
+| correct | every key point is there, and no statement is false |
+| partial | at least one key point is there, at least one is missing, and no statement is false |
+| wrong | no key point, or a false statement (for example a table row in the wrong group), or the refusal sentence (all 10 can be answered from the corpus) |
+
+I also note two things: `refused`, and `silently_incomplete` (part of a list given as the whole list). Citations are not part of the score. For Q2, "correct" needs all 22 names; that is strict on purpose.
+
+**Limits of these questions**
+- 10 questions are very few. One answer changing moves a strategy by a tenth, and one run each says nothing about how much answers vary.
+- Q1 and Q2 were picked **because** their tables are split by the Markdown chunker, and I saw their search results on Day 11. I will show them separately from the other eight.
+- I wrote the questions after reading the source text, so their wording is often close to it. That probably makes search easier than for a real user.
+- Six questions are about Markdown files and four about PDF or textbook text. On those four, `markdown` and `recursive` have almost the same chunks (step 1).
+- Q10 has only one quote and a yes/no answer, so a guess could also be right; I will check its citation by eye.
+
+### Task 4, step 3. The comparison script, tried with fake services (nothing sent to Jina or the model)
+New: `scripts/ask_chunking_eval.py`. It chunks the documents three ways, reuses stored vectors, searches each way on its own (exact cosine search, top 5), and builds the sources and prompt with **the same functions as `/ask`**. It only reads the database.
+
+| Command | What it does | Sends? |
+|---|---|---|
+| `prepare` | chunks, and counts what has no vector | no |
+| `embed --send` | makes the missing vectors, keeps them in `.eval-cache/` | **Jina** |
+| `answer --send` | 10 question vectors, then the answers | **Jina and the model** |
+| `sheet` | the scoring sheet; answers are A, B, C in a random order per question | no |
+| `report` | reads my scores and puts the strategy names back | no |
+
+Without `--send`, `embed` and `answer` only print what they would send.
+
+**Choices made in the script**
+- It **stops** if chunking the documents with `auto` here does not give exactly the chunks of `Day 11 Corpus`. Reusing vectors is only right if my local chunking is the same.
+- Every batch of vectors and every answer is saved when it arrives. A second run sends only what is missing.
+- If two strategies retrieve the same 5 texts, the model is asked **once** and both get that answer. Two calls could differ by chance, and that would look like a difference between strategies. So there are **at most** 30 model calls.
+- `embed` stops if the estimate is above 2,100,000 tokens (measured need: 1,903,008).
+- The model calls are not written to the `llm_calls` table.
+- `.eval-cache/` has its own `.gitignore`. It says which strategy gave which answer, so I do not open it before scoring.
+
+**Code checks** (this file only): `ruff format` and `ruff check` passed; `mypy` with `MYPYPATH=src`: `Success: no issues found in 1 source file`.
+
+**Practice run** (temporary scripts): the real documents and stored vectors, a **fake Jina** that refuses any other address, a **fake model**, and all files in a temporary folder. All checks passed:
+```
+PASS  a vector survives pack and unpack
+PASS  search returns the closest first
+PASS  only whole score lines count
+PASS  without --send nothing is requested          (embed and answer)
+PASS  answer refuses while vectors are missing
+PASS  the failure is reported                      (fake Jina stops after 5 requests)
+PASS  what was received is saved (145 texts)
+PASS  no text was sent twice (4860 in total)
+PASS  a third run sends nothing
+PASS  the model failure stops the run              (fake model fails at its 8th call)
+PASS  30 answers
+PASS  one question embedding each (10)
+PASS  no model call was repeated (30 calls)
+PASS  one call for each different prompt (30)
+PASS  a made-up citation is recorded
+PASS  no strategy name next to the answers []
+PASS  30 empty score lines
+PASS  a sheet is not overwritten
+PASS  report refuses an empty sheet
+PASS  every score went back to the right strategy
+PASS  the cache folder is ignored by git
+```
+In that run all 30 prompts were different, so sharing a call was never used. A second test made all three strategies retrieve the same chunks:
+```
+PASS  10 different prompts give 10 model calls (10)
+PASS  30 answers, 20 of them shared
+PASS  the three strategies of a question got the same answer
+```
+The scores and token counts printed by the practice run are made up and mean nothing.
+
+**The free command on the real data**
+```
+documents: 234 | vectors in Day 11 Corpus: 4,677
+check, 'auto' chunked here against Day 11 Corpus: 4,683 chunks, 0 not in the database, 0 in the database only
+fixed      3,747 chunks | without a vector: 3,701 texts, 1,480,692 tokens
+recursive  3,809 chunks | without a vector: 1,169 texts,   424,486 tokens
+markdown   4,685 chunks | without a vector:    31 texts,    11,275 tokens
+to embed, each text once: 4,860 texts, 1,903,008 tokens (estimate)
+documents    234 rows   md5 d5d40df5d9a20f4a769c3da412fff8b1
+chunks      2097 rows   md5 0124810fda482343a9d5b8f81e14195d
+THE OLD CORPUS IS UNCHANGED
+```
+The numbers are the same as in step 1.
+
+**Not tested:** the real Jina and the real model with this script. The 21 minutes and the token count are estimates.
+
+**Next:** `embed --send`: 4,860 texts in 162 requests, about 1,903,008 tokens. Only after my approval, and after checking my Jina token balance. The ingestion worker uses the same Jina key, so I should not ingest anything while it runs.
+
+## Notes: RAG, long context or fine-tuning
+Written in [`rag-vs-long-context-vs-fine-tuning.md`](rag-vs-long-context-vs-fine-tuning.md). Only RAG was built and tried in this project; the note says which parts are not from my own measurements. Writing it sent nothing.
+
+## Task 5: the broken-table question
+"Re-run the broken-table question and document what fixed it (structure-aware chunking, parent-child, or table-as-one-chunk)."
+
+### Task 5, plan (nothing built; local, read only: nothing sent)
+**The split tables**, measured with a temporary script (BGE-M3 tokenizer, current Markdown chunker 400/60):
+```
+fastapi-docs/tutorial/metadata.md  (Metadata and Docs URLs > Metadata for API)
+   rows  7 | table   781 tokens | whole section   877 tokens in 3 chunks
+   chunks with table text: [1, 2, 3] | without the header row: [2, 3] | header row 23 tokens
+pydantic-docs/api/standard_library_types.md  (Numbers > Decimals)
+   rows  8 | table   472 tokens | whole section  1651 tokens in 6 chunks
+   chunks with table text: [18, 19] | without the header row: [19] | header row 43 tokens
+pydantic-docs/migration.md  (Moved in Pydantic V2)
+   rows  9 | table   481 tokens | whole section   490 tokens in 2 chunks
+   chunks with table text: [48, 49] | without the header row: [49] | header row 24 tokens
+pydantic-docs/migration.md  (Deprecated and moved in Pydantic V2)
+   rows 22 | table   882 tokens | whole section   895 tokens in 3 chunks
+   chunks with table text: [50, 51, 52] | without the header row: [51, 52] | header row 24 tokens
+
+Markdown tables: 28 | not whole in one chunk: 4
+chunks that would need the header repeated: 6 (+161 header tokens)
+```
+
+**There are two problems, not one.** On Day 11 (step 37), the first 5 results had **no** chunk of either table: the first table chunk was at position 6 (Q1) and 7 (Q2). So the table was split, **and** it was not found. A fix must help with both.
+
+| Fix | What would change | New embeddings | What it can do | Risk |
+|---|---|---|---|---|
+| **A. repeat the header row** (structure-aware) | the 6 later chunks get the column names. A chunk is an exact slice of the document, so the header row must be kept apart from `text`, added to the embedded text **and** to the source the model reads | 6 chunks (at most about 2,600 tokens) | later chunks make sense alone and may rank higher | all parts of a table must still be in the top 5 |
+| **B. parent-child** | search the small chunks; when one is found, send its whole section | **none** | all rows arrive together | it only starts when a chunk of that section is found. On the Day 11 results, with the top 5, it would **not** start for Q1 or Q2. It needs more search results first. Sections can be large (1,651 tokens above) |
+| **C. table as one chunk** | a table up to a larger limit (for example 1,000 tokens) is not cut | only the changed chunks (a few thousand tokens) | all four tables fit under 900 tokens, with their header row | a long chunk may match a question less well; a table over the new limit is still cut |
+
+**How I will test it** (local, with the script of task 4; the database is not changed)
+1. **Search first, without the model:** for Q1 and Q2, how many table rows are in the sources, for the current chunks and for A, B and C. For B, I also try it after 10 search results. These numbers are chosen now.
+2. **Check that nothing else gets worse:** the same count for the other 8 questions.
+3. **Then the model**, only for a way that brings all the rows: Q1 and Q2, scored with the rules of task 4.
+
+**"Fixed" means:** all table rows are in the sources **and** the answer is correct by those rules. If only one question is fixed, or none, I record that.
+
+**When:** after I have scored task 4. Its results include these two questions, and looking at them earlier would unblind my scoring.
+
+**Limits:** I know the two questions and the four tables, so a fix chosen with them can fit them and not other tables. Two questions cannot show that one fix is better in general.
