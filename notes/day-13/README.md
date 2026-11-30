@@ -609,3 +609,111 @@ A second run sent nothing and wrote an identical results file. `THE OLD CORPUS I
 **Limits:** 5 questions, one run; their wording is close to the source; the answer chunk is judged by the quotes only; answers were not generated. This does not say how hybrid does on other questions (the 20 labelled queries were not compared this way).
 
 **Task 4: done.**
+
+## Task 3: query rewriting and multi-query, behind flags
+"Add query rewriting and multi-query behind flags."
+
+### Task 3, step 1. What exists, and the design (nothing built, nothing sent)
+**What I already have:** `standalone_question` (Day 12) turns a **follow-up** into a question that makes sense alone. It runs only in `/ask`, only when there is history.
+
+**New**
+| | What it does | Model calls | Flag (default) |
+|---|---|---|---|
+| query rewriting | cleans up any question for the search: typos, abbreviations, filler words | 1 | `QUERY_REWRITE` (off) |
+| multi-query | writes other wordings, searches each of them too, merges the result lists with RRF | 1, plus an embedding for each wording | `MULTI_QUERY` (off) |
+
+**The design**
+- The new wordings are used **only to search**. The answer, and the re-ranker, get the user's question (after the follow-up rewrite, if there was one).
+- **No two rewrites of the same text:** when the follow-up rewrite has run, query rewriting is skipped.
+- **Exact names must survive:** if a rewrite loses a code or name of the question, the question is searched as it is. Multi-query always searches the question itself too, so its results are never only from new wordings.
+- **If a call fails or is too slow,** the search goes on with the question as it is, and the failure is logged.
+- Both `/search` and `/ask`. So with a flag on, `/search` also calls the chat model.
+- Prompts are versioned files, and each call goes through the `LLMClient`, so its tokens and cost are logged.
+- HyDE, decomposition and metadata filters are in the plan to learn, not in this task.
+
+**Steps:** 1 settings; 2 query rewriting; 3 the other wordings; 4 searching several wordings and merging; 5 `/search` and `/ask`; 6 measure with the flags off and on (real calls, only after my approval).
+
+### Task 3, step 2. The settings (nothing sent)
+I added four settings to `core/config.py`: `QUERY_REWRITE` and `MULTI_QUERY` (both off), `MULTI_QUERY_VARIANTS` = 3 (1 to 5), `QUERY_TRANSFORM_TIMEOUT_SECONDS` = 5.0 (a starting value, not a measured target). **One fix, not made by me:** the blank line before the block.
+
+Checked: the defaults are used with my `.env`; `maybe`, 0 and 6 variants, and a zero wait are refused.
+
+`tests/conftest.py` now also sets both flags to false, so a flag in my `.env` cannot make tests call the real model. With both set to `true` outside the tests, the tests saw `false`, and: `910 passed in 70.08s (0:01:10)`.
+**Nothing reads these settings yet.**
+
+### Task 3, step 3. Query rewriting (fake model only, nothing sent)
+I asked for these two files to be written for me: the prompt `prompts/query_rewrite/v1.md` and `services/query_transform.py`. Both are the versions first tried on a temporary copy.
+- `rewrite_query(question, ...)`: one model call with the question inside `<question>` tags (a tag typed in the question is escaped), logged as feature `query_rewrite`.
+- The **question itself** is returned when the call fails or takes longer than the time limit, or the answer is empty, too long, more than one line, cut off, refused, or **has lost a name or code** of the question.
+- "Name or code" is a rule of thumb: a word with a digit, `_`, `.` or `-` inside, or a capital after the first letter.
+- The log never has the question or the rewrite.
+
+**A limit of the rule, seen in the trial:** in `hw 2 use bg tasks`, the `2` means "to", but it counts as a code. A rewrite that removes it is refused, and the question is searched as it is. That is the safe side, and it will refuse some good rewrites. The rule also protects only what is written like a name: `fastapi` in small letters is not protected, and Hindi words are not looked at.
+
+**Tests** (new file `tests/test_query_rewrite.py`, 28 tests):
+```
+lost names are not checked  -> 5 failed
+no time limit               -> 1 failed
+file restored, identical
+full suite: 938 passed | mypy src tests: no issues in 137 source files
+```
+**Not shown:** how the real model rewrites with this prompt. **Nothing calls `rewrite_query` yet.**
+
+### Task 3, step 4. The other wordings for multi-query (fake model only, nothing sent)
+I asked for these changes to be written for me: the prompt `prompts/multi_query/v1.md` and `services/query_transform.py`, as first tried on a temporary copy.
+- The model call of query rewriting moved into a shared helper, `_ask_model` (one call, a time limit, nothing from a failed, cut or refused call). My 28 rewrite tests still pass.
+- `query_variants(question, count=...)` returns up to `count` other wordings, one for each line of the reply. List numbers and bullets are removed. A line is left out when it repeats the question or another line, is too long, or has **lost a name or code**. When the call is no good, it returns an empty list, so only the question is searched.
+
+**Tests** (new file `tests/test_query_variants.py`, 20 tests):
+```
+lines that lost a name are kept  -> 5 failed
+repeats are kept                 -> 1 failed
+no limit on the number           -> 2 failed
+file restored, identical
+full suite: 958 passed | mypy src tests: no issues in 138 source files
+```
+**Not shown:** what wordings the real model writes, and whether they keep the meaning: the code checks names, repeats and length, **not meaning**. **Nothing searches with them yet.**
+
+### Task 3, step 5. Searching several wordings (fakes only, nothing sent)
+I typed the new `services/retrieval.py`:
+- `find_chunks(..., other_wordings=[Wording(text, vector), ...])` searches the question and then each other wording, one after the other, all for the same tenant with the same settings. In hybrid mode each wording gives its own text to the keyword search.
+- With more than one list, `merge_wordings` merges them with my RRF: each chunk once. With one wording, the results and scores are exactly the search's.
+- `rerank_question` is what the re-ranker is asked about, so that it can get the user's question when a rewrite was searched.
+- A failing **database** search is not caught: the request fails as before. Leaving out a wording whose embedding fails comes with the routes.
+
+**One fix, not made by me:** the missing newline at the end of the file.
+
+**Things to know:** with several wordings the score only gives the order, also in vector mode. A chunk that many wordings find can rank above one that only the question itself finds. With 3 other wordings, there are 4 searches instead of 1, one after the other; the time is not measured yet.
+
+**Tests** (new file `tests/test_retrieval_wordings.py`, 7 tests; my 9 retrieval tests still pass). One of the new tests was first written badly (it did not check the scores that its name speaks of) and was rewritten before the final run.
+```
+extra wordings are not searched              -> 5 failed
+the re-ranker gets the searched wording      -> 1 failed
+your file restored, identical
+full suite: 965 passed | mypy src tests: no issues in 139 source files
+```
+**Nothing passes other wordings yet:** `/search` and `/ask` behave as before.
+
+## Where I stopped (30 November)
+| Task | State |
+|---|---|
+| 1. hybrid search | done, committed |
+| 2. re-ranker | `none` and `cohere` done, committed; **`bge` not built** |
+| 3. query rewriting and multi-query | settings, rewriting, other wordings and searching several wordings built; **not connected to `/search` and `/ask`** |
+| 4. five exact-name questions | done, committed |
+| 5. time each stage | not started |
+| 6. log which search found the top result | not started |
+
+**Next: connect task 3.** The files are `services/search_plan.py` (new), `api/v1/search.py` and `api/v1/ask.py`. It was tried on a temporary copy of the app, with **nothing changed in the app yet**: lint and format clean, `965 passed` with both flags off; and with fake services and the flags on:
+```
+both off                     searches the question only, no model call
+rewrite                      searches the rewritten question
+rewrite, follow-up           no second rewrite
+multi query                  the question and the other wordings
+both on                      the rewrite, the question itself and the other wordings
+rewrite cannot be embedded   searches the question
+one wording cannot           that wording is left out
+the question cannot          the request fails, as before
+```
+After that: tests for the routes with both flags on, then measuring with the flags off and on (real calls, only after my approval).
+**Also open:** `.dockerignore` does not list `.eval-cache/`, so the api image contains it.

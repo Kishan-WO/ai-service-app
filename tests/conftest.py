@@ -14,6 +14,8 @@ os.environ.setdefault(
 # tests call the real service with the real key.
 os.environ["SEARCH_MODE"] = "vector"
 os.environ["RERANKER"] = "none"
+os.environ["QUERY_REWRITE"] = "false"  # the same for the calls to the chat model
+os.environ["MULTI_QUERY"] = "false"
 
 import httpx  # noqa: E402
 import pytest  # noqa: E402

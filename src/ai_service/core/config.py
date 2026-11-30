@@ -107,6 +107,13 @@ class Settings(BaseSettings):
     # how long the search waits for the re-ranker before it keeps its own order
     RERANK_TIMEOUT_SECONDS: float = Field(default=3.0, gt=0)
 
+    # Query transformation before the search (Day 13, task 3). Each needs a model call.
+    QUERY_REWRITE: bool = False  # clean up the question: typos, abbreviations, filler words
+    MULTI_QUERY: bool = False  # also search other wordings of it, merged with RRF
+    MULTI_QUERY_VARIANTS: int = Field(default=3, ge=1, le=5)
+    # how long the search waits for such a call before it uses the question as it is
+    QUERY_TRANSFORM_TIMEOUT_SECONDS: float = Field(default=5.0, gt=0)
+
     # Qdrant, the second vector store (Day 10, task 5)
     # 127.0.0.1, not "localhost": Qdrant is published on IPv4 only. On my Windows machine
     # "localhost" tries ::1 first, and that cost about 260 ms on every request (qdrant-client did
