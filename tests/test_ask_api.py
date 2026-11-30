@@ -153,6 +153,7 @@ async def test_an_answer_is_streamed_and_ends_with_its_citations(
             "page_end": 3,
         }
     ]
+    assert done["invalid_citations"] == []
     assert embeddings.queries == ["What is an origin?"]
     [request] = model.requests
     assert [m.role for m in request.messages] == ["system", "user"]
@@ -220,8 +221,45 @@ async def test_the_limit_is_the_number_of_sources(
 ) -> None:
     for number in range(4):
         await add_chunk(client, auth_headers, session_factory, f"Doc {number}", f"fact {number}")
+    model.texts = ("All of them [1][2][3][4].",)
     response = await client.post(URL, headers=auth_headers, json={"question": "q", "limit": 3})
-    assert [c["number"] for c in events_of(response)[-1][1]["citations"]] == [1, 2, 3]
+    done = events_of(response)[-1][1]
+    assert [c["number"] for c in done["citations"]] == [1, 2, 3]
+    assert done["invalid_citations"] == [4]  # only 3 sources were retrieved
+    assert model.requests[0].messages[-1].content.count("<source id=") == 3
+
+
+async def test_done_lists_only_what_was_cited_and_flags_the_rest_without_changing_the_answer(
+    client: httpx.AsyncClient,
+    auth_headers: dict[str, str],
+    llm: FakeRegistry,
+    embeddings: FakeEmbeddings,
+    session_factory: Sessions,
+) -> None:
+    for number in range(3):
+        await add_chunk(client, auth_headers, session_factory, f"Doc {number}", f"fact {number}")
+    # the number is split over two pieces: only the whole answer shows it
+    pieces = ("Right [", "2]. Wrong [9", "].")
+    llm.hosted = FakeProvider("fake-hosted", texts=pieces)
+    events = events_of(await client.post(URL, headers=auth_headers, json={"question": "q"}))
+    done = events[-1][1]
+    assert [c["number"] for c in done["citations"]] == [2]
+    assert done["invalid_citations"] == [9]
+    assert "".join(d["text"] for name, d in events if name == "token") == "".join(pieces)
+    assert (await messages(session_factory))[1][1] == "".join(pieces)  # flagged, not removed
+
+
+async def test_a_refusal_cites_nothing_even_though_sources_were_found(
+    client: httpx.AsyncClient,
+    auth_headers: dict[str, str],
+    llm: FakeRegistry,
+    embeddings: FakeEmbeddings,
+    session_factory: Sessions,
+) -> None:
+    await add_chunk(client, auth_headers, session_factory, "Other", "something else")
+    llm.hosted = FakeProvider("fake-hosted", texts=(NO_ANSWER,))
+    done = events_of(await client.post(URL, headers=auth_headers, json={"question": "q"}))[-1][1]
+    assert done["citations"] == [] and done["invalid_citations"] == []
 
 
 async def test_with_nothing_to_search_it_says_so_without_calling_the_model(
@@ -233,7 +271,8 @@ async def test_with_nothing_to_search_it_says_so_without_calling_the_model(
 ) -> None:
     events = events_of(await client.post(URL, headers=auth_headers, json={"question": "q"}))
     assert [data.get("text") for name, data in events if name == "token"] == [NO_ANSWER]
-    assert events[0][1]["model"] == "none" and events[-1][1]["citations"] == []
+    assert events[0][1]["model"] == "none"
+    assert events[-1][1]["citations"] == [] and events[-1][1]["invalid_citations"] == []
     assert model.requests == []
     assert (await messages(session_factory))[1] == ("assistant", NO_ANSWER, "complete", "none")
 

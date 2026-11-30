@@ -1,8 +1,10 @@
 """What /ask sends to the model, and what it adds to the stream (Day 12, task 1)."""
 
+import logging
 import re
 from collections.abc import AsyncGenerator, Sequence
 
+from ai_service.services.ask_citations import check_citations
 from ai_service.services.ask_context import AskContext, user_message
 from ai_service.services.llm import ChatMessage, Finish, StreamEvent, TextDelta
 from ai_service.services.llm_types import STOP
@@ -14,6 +16,8 @@ PROMPT_VERSION = "v1"
 NO_ANSWER = "I don't know based on the provided documents."
 # "[1]" or "[1][2]" in an earlier answer. Not "items[1]": a citation does not touch a word.
 _OLD_MARKERS = re.compile(r" ?(?<![\w`])(?:\[\d{1,2}\])+")
+
+logger = logging.getLogger("ai_service.ask")
 
 
 def ask_prompt() -> Prompt:
@@ -44,6 +48,12 @@ async def no_answer_events() -> AsyncGenerator[StreamEvent]:
     yield Finish(STOP, None)
 
 
-def citation_data(context: AskContext) -> dict[str, object]:
-    """The sources the answer could cite, for the `done` event."""
-    return {"citations": [citation.model_dump(mode="json") for citation in context.citations]}
+def citation_data(answer: str, context: AskContext) -> dict[str, object]:
+    """For the `done` event: the sources the answer cites, and the cited numbers it made up."""
+    check = check_citations(answer, context.citations)
+    if check.invalid:
+        logger.warning("the answer cited sources that were not sent: %s", check.invalid)
+    return {
+        "citations": [citation.model_dump(mode="json") for citation in check.cited],
+        "invalid_citations": check.invalid,
+    }

@@ -311,3 +311,119 @@ I had estimated about 10,000 input tokens; it was 4,260. The cost is computed fr
 **What one run does not show:** that rewrites, refusals and citations are right in general. Task 3 asks five questions that are not in the corpus.
 
 ## Task 1: done
+
+## Task 2: check the cited numbers
+Check that every cited number was one of the sources sent; strip or flag the invalid ones. A valid number shows only that the source was sent, **not** that it supports the sentence.
+
+| Step | What | Status |
+|---|---|---|
+| 1 | The check: which numbers an answer cites, which exist, which do not (`services/ask_citations.py`) | done |
+| 2 | The chat stream builds the `done` fields **after** the answer is complete (today they are fixed before it starts) | done |
+| 3 | `/ask` uses it: the `done` event after the check | done |
+| 4 | Tests and a live check | done |
+
+**Decided:** inline numbers beside the sentences, and `done` lists **only the cited** sources (option C; the other two were listing every retrieved source, or a list of used sources only at the end). Invalid numbers are **flagged** in `done`, not removed: the answer is streamed, so text already sent stays.
+
+### Task 2, step 1. The citation check
+**File:** `src/ai_service/services/ask_citations.py`, `check_citations(answer, citations)` returns `cited` (the sources the answer really cites) and `invalid` (cited numbers that no source has). It calls no model and changes no text.
+
+| Rule | |
+|---|---|
+| what is a citation | `[2]`, `[1][3]`, also `[1, 3]`; each number once, smallest first |
+| code is skipped | inline code and fenced blocks (also an unclosed one), so `items[0]` in code is not a citation |
+| not counted | 4 digits or more (`[2024]`), `[Source 1]`, `[1-3]`, `(1)` |
+
+**Checks**
+```
+ruff check        -> All checks passed!
+mypy src tests    -> Success: no issues found in 119 source files
+pytest -q         -> 789 passed
+```
+The missing newline at the end was added with `ruff format` (only the newline). With 5 made-up sources (a temporary script):
+```
+one valid            cited=[2]        invalid=[]
+a list in one pair   cited=[1, 3, 4]  invalid=[]      ("[1, 3]. Also [ 4 ].")
+a number never sent  cited=[]         invalid=[9]
+zero                 cited=[]         invalid=[0]
+mixed                cited=[2, 5]     invalid=[6, 7, 12]
+inline code / code block / unclosed block : only the citation outside the code
+a year [2024] [1]    cited=[1]        invalid=[]
+Hindi [2]            cited=[2]        invalid=[]
+[Source 1] [1-3] (1) cited=[]         invalid=[]
+no sources at all    cited=[]         invalid=[1]
+```
+**Limits:** it shows only that a number was sent, **not** that the source supports the sentence. A citation written in another form (`[1-3]`, `[Source 1]`) is neither counted nor flagged. A bracketed number in plain text that is not a citation would be counted. No tests in the project yet (step 4).
+
+### Task 2, step 2. `done` is built after the answer
+To list only the cited sources, the finished answer is needed, but `/ask` fixed the `done` fields before the stream began. **Four lines** changed (I did not type this step; I asked for it to be made for me):
+| File | Change |
+|---|---|
+| `services/chat_service.py` | `done_data` is now a function `Callable[[str], dict]`; the `done` event calls it with the whole answer, `"".join(parts)`. `Callable` imported |
+| `api/v1/ask.py` | `done_data=lambda _answer: citation_data(ask_context)`: the same sources as before, until step 3 |
+
+**What `/ask` returns has not changed yet.**
+```
+ruff format --check, ruff check -> pass
+mypy src tests                  -> Success: no issues found in 119 source files
+pytest -q                       -> 789 passed
+```
+With fake model events (a temporary script):
+```
+a finished answer      : called once, after both model pieces, with 'It has three parts [2].' ; its message_id could not replace the real one
+a stream that breaks   : not called; the last event is error
+no function (as /chat) : done has only its own fields
+```
+
+### Task 2, step 3. `/ask` returns only the cited sources, and flags made-up numbers
+I did not type this step; I asked for it to be made for me.
+| File | Change |
+|---|---|
+| `services/ask_service.py` | `citation_data(answer, context)` uses `check_citations`; returns `citations` (**only the cited** sources that were sent) and `invalid_citations`; logs invalid numbers, never the answer |
+| `api/v1/ask.py` | `done_data=lambda answer: citation_data(answer, ask_context)`; the route's description of `done` updated |
+
+A flagged number **stays in the answer text** and in the saved message. A refusal cites nothing, so it now has no sources (in the live check of task 1, it listed 5 unrelated ones).
+
+**Tests** (updated and added in `test_ask_parts.py` and `test_ask_api.py`): only cited sources in `done`; made-up numbers flagged and logged without the answer's text; a number split over two streamed pieces; the answer and the saved message unchanged; a refusal with sources found; the check itself on 13 kinds of text.
+```
+ruff format --check, ruff check (4 files) -> pass
+mypy src tests                            -> Success: no issues found in 119 source files
+pytest -q                                 -> 806 passed      (789 before)
+```
+Each part broken in a temporary copy, running the two `/ask` test files:
+```
+(nothing broken)                                 -> 60 passed
+done lists every source again                    -> 3 failed, 57 passed
+invalid numbers are not reported                 -> 3 failed, 57 passed
+numbers in code count as citations               -> 3 failed, 57 passed
+[1, 3] is not understood                         -> 2 failed, 58 passed
+only the first piece of the answer is checked    -> 3 failed, 57 passed
+/ask checks an empty answer                      -> 4 failed, 56 passed
+```
+**Limits:** `invalid_citations` is only in the stream; it is not saved with the message, so reading the conversation later does not show it. A valid number is not proof that the source supports the sentence.
+
+The live check follows.
+
+### Task 2, step 4. The live check
+Real PostgreSQL, Jina and `gemini-3.1-flash-lite` (no fallback, up to 3 attempts), `Day 11 Corpus`. Two questions, each sent **once** (a temporary script); the criteria were in the script before the run. The running API had the new code.
+
+**Q1. In CORS, what is an origin?** -> "An origin is the combination of a protocol (such as `http` or `https`), a domain (such as `myapp.com` or `localhost`), and a port (such as `80`, `443`, or `8080`) [2]."
+```
+done: {"citations": [{"number": 2, "chunk_id": "65c950f1-d6f6-5caf-bbec-600fe93c93b8", "document_id": "a95f620d-79c8-47b8-a572-37932e981d04",
+        "title": "CORS (Cross-Origin Resource Sharing)", "page_start": null, "page_end": null}],
+       "invalid_citations": [], "message_id": 28, "stop_reason": "stop", "input_tokens": 1136, "output_tokens": 57, "cache_read_tokens": 0}
+written in the answer [2] | in done.citations [2] | invalid_citations []   -> PASS
+```
+Chunk `65c950f1` is the "Origin" section; it supports the sentence. In task 1, `done` listed all 5 retrieved sources for this question.
+
+**Q2. What is the monthly hostel fee at Bright Path Academy?** -> "I don't know based on the provided documents."
+```
+done: {"citations": [], "invalid_citations": [], "message_id": 30, "stop_reason": "stop", "input_tokens": 1091, "output_tokens": 11, "cache_read_tokens": 0}
+-> PASS      (in task 1 this refusal came with 5 unrelated sources)
+```
+**Usage** (from `llm_calls`): 2 calls, both `ok`, 2,227 input and 68 output tokens, 0.00065875 USD by my price settings (not a bill); about 1.3 s and 1.1 s each. Jina's tokens for the 2 query embeddings are not known. The first token came after 1.9 s and 1.8 s, against 38 s and 11.7 s for the same two questions in task 1: single runs, so this says only that the model's speed varies a lot.
+
+**Afterwards:** 0 warnings or errors in the API log; the old corpus is unchanged; the `Day 11 Corpus` chunks have the same md5; 2 more test conversations (4 messages) in that organisation.
+
+**Not shown live:** the flagging of a made-up number. The model made none; that path is covered by the tests with the fake model.
+
+## Task 2: done

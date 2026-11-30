@@ -51,8 +51,10 @@ async def ask(
 ) -> Response:
     """Ask a question about your documents and stream the answer.
 
-    Events: `start` (ids and `search_query`), many `token` (`text`), then `done` (message id,
-    token counts and `citations`) or `error`. `[1]` in the answer is the citation with number 1.
+    Events: `start` (ids and `search_query`), many `token` (`text`), then `done` or `error`.
+    `done` has the message id, the token counts, `citations` (the sources the answer cites;
+    `[1]` is the one with number 1) and `invalid_citations` (cited numbers that no source has;
+    they stay in the answer text, which has already been sent).
     """
     client = llm.get(body.backend)
 
@@ -143,7 +145,7 @@ async def ask(
             session_factory=session_factory,
             log_context=log_context,
             start_data={"search_query": search_query},
-            done_data=citation_data(ask_context),
+            done_data=lambda answer: citation_data(answer, ask_context),
         ),
         media_type="text/event-stream",
         headers={
