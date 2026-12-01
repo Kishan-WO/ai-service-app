@@ -1,83 +1,78 @@
-# Reading order: Day 11 (branch `day-11`)
+# Reading order: Day 12 (branch `day-12`)
 
-This branch is the project at the end of **Day 11**: RAG I, ingestion, parsing and chunking. It is the Day 10 service plus an ingestion pipeline that runs in a background worker: a file or a link goes through parse, clean, chunk, embed and upsert, and becomes searchable.
+This branch is the project at the end of **Day 12**: RAG II, retrieval, grounded generation and citations. It is the Day 11 service plus `POST /api/v1/ask`: it finds chunks in your own documents and streams an answer with citations.
 
-**The goal of the day:** running ingestion again on the whole corpus does not change the `chunks` table. **Met.**
+**The goal of the day:** streamed, grounded answers with citations. `/ask` is built.
 
-## What was done on Day 11
-- **Ingestion** (`POST /api/v1/ingest`, `GET /api/v1/ingest/{job_id}`): the API saves the file (or only the link) and queues a job in Redis with ARQ; a separate worker does the work. Original files are kept in PostgreSQL. Links are downloaded with checks against private addresses.
-- **Three chunkers** (fixed-size, recursive, Markdown-aware), compared on the old corpus. Of its 28 Markdown tables, 14 were not whole in any chunk with fixed-size, and 4 with each of the other two. Code blocks small enough to fit were cut 127, 80 and 0 times.
-- **Contextual headers** (document title and section path) are an option, **off by default**. Their effect on search is not measured.
-- **Cleaning:** PDF headers, footers, page numbers and hyphens; website markup in Markdown.
-- **Whole corpus, twice:** 234 documents became 4,683 chunks (billed 1,403,236 tokens, as estimated). The second run wrote 0 chunks, and the `chunks` table was identical.
-- **One file from upload to search** with the real Jina: for 4 questions the expected chunk was in the top 3.
-- **Difficult PDFs:** the worst failure is a scanned page in a normal PDF, which disappears while the job succeeds.
-- **A split table:** with 5 results, search found none of either test table. In the first 10 (looked at afterwards) it had 5 of 7 and 8 of 22 rows.
+## What was done on Day 12
+| Task | Result |
+|---|---|
+| 1. `POST /ask` | a follow-up is first rewritten to stand alone; the closest chunks of this tenant (5 by default) become numbered sources; the model answers only from them; the last event has the citations |
+| 2. Check the cited numbers | `done` lists only the cited sources; a number that no source has is **flagged** in `invalid_citations` |
+| 3. Questions with no answer | 5 of 5 said "I don't know", and 2 of 2 control questions were answered (one run each). The prompt needed no change |
+| 4. Three chunking strategies | 10 questions, scored by hand. Correct of 10: fixed 7, recursive 6, markdown 7. **No clear winner** |
+| 5. The broken table | parent-child retrieval **with 10 results** brought all rows, and both answers were correct. `/ask` itself is unchanged |
+| 6. Save the questions | `scripts/data/ask_chunking_questions.json`, the start of the Day 14 dataset |
+| Notes | RAG, long context or fine-tuning: a draft; my review is still to do |
 
-The new corpus is in its own organisation, `Day 11 Corpus`. The old Day 9 corpus was not changed.
+**About task 4:** two scores were corrected after the strategy names were visible. The first scores were 8, 7 and 7.
 
 ## Read in this order
-1. The concepts: `ai-eng-learning/day-11/README.md`, then its `learning/` notes (1 the pipeline, 2 parsing, 3 chunking, 4 ingestion) and `Notes/`.
-2. `notes/day-11/parsing-failure-catalogue.md`: what broke, with examples. The short way to see the limits.
-3. `notes/day-11/README.md`: the log of every step with its commands and outputs. It starts with the task table and ends with what is still open.
+1. **The concepts:** `ai-eng-learning/day-12/README.md`, then:
+   - `learning/1.retrieval-tuning.md`, `learning/2.grounded-generation.md`
+   - `learning/3.citations.md`, then `Notes/01-ask-events-and-citation-validation-explained.md`
+   - `learning/4.conversational-rag.md`, `learning/5.rag-vs-long-context-vs-fine-tuning.md`
+2. **The result:** in `notes/day-12/README.md`, the section "Day 12 at a glance" at the top.
+3. **The log:** the rest of `notes/day-12/README.md`:
 
-| Steps | About |
+| Part of the log | About |
 |---|---|
-| 0 to 8 | the start, the tokenizer, the three chunkers, contextual headers |
-| 9 to 18 | the job queue, the worker service, where files are kept, the old corpus rules, two new tables, the tokenizer in Docker |
-| 19 to 25 | parse and clean, chunk, embed, upsert, the worker job, `POST /ingest` for a file |
-| 26 to 28 | links, and the status endpoint |
-| 29 and 30 | upload to search |
-| 31 to 33 | the whole corpus: preparation, Markdown cleaning, the two runs |
-| 34 and 35 | the difficult PDFs |
-| 36 and 37 | the split table |
-| 38 | the failure catalogue |
+| Task 1, steps 1 to 7b | the schemas, the prompt, the sources, the follow-up rewrite, the stream, the route, tests and a live check |
+| Task 2, steps 1 to 4 | the citation check |
+| Task 3, steps 1 and 2 | the questions with no answer |
+| Task 4, steps 1 to 6 | the comparison of the chunkers |
+| Task 5, plan and steps 1 and 2 | the broken table |
+| Task 6 | the saved questions |
 
-Then the code. `services`, `schemas`, `api` and `db` are in `src/ai_service/`.
+## Then the code
+Paths are from the root of the project. `services`, `schemas`, `api` and `prompts` are in `src/ai_service/`. Read in this order, which follows one question through `/ask`.
 
-4. **Counting and chunking:** `services/tokenizer.py`, `services/chunking.py`, `services/chunk_stage.py`; `tests/test_chunking.py`, `tests/test_chunk_stage.py`.
-5. **Parse and clean:** `services/parsing.py`, `services/cleaning.py`, `services/markdown_cleaning.py`; `tests/test_parse_and_clean.py`, `tests/test_markdown_cleaning.py`.
-6. **Embed and save:** `services/embedding.py` (batches, pace, retries), then `services/chunk_save.py` (pipeline version, chunk ids, why a second run changes nothing); `tests/test_embedding.py`, `tests/test_chunk_save.py`.
-7. **The two new tables:** `db/models/document_file.py`, `db/models/ingestion_job.py`, the migrations `5520625dcc98` and `3951de4daf53` in `alembic/versions/`, then `services/file_store.py` and `services/ingestion_jobs.py`.
-8. **The job:** `services/ingestion.py` (all the stages, what is retried and what fails), then `worker.py` (time limit, retries, logging) and `services/job_queue.py`.
-9. **The API:** `api/v1/ingest.py`, `schemas/ingest.py`, `services/ingest_request.py` (which document a file belongs to); `tests/test_ingest_api.py`, `tests/test_ingestion.py`.
-10. **Links:** `services/url_fetch.py` (read its first lines: the six rules) and `tests/test_url_fetch.py`.
-11. **Setup:** `core/config.py` (the new settings), `.env.example`, `docker-compose.yml` (the `worker` service), `Dockerfile` (the tokenizer file, pinned by checksum).
+4. **What goes in and out:** `schemas/ask.py`.
+5. **The follow-up:** `prompts/ask_rewrite/v1.md`, then `services/ask_rewrite.py`.
+6. **The sources and the prompt:** `services/ask_context.py`, `prompts/ask/v1.md`, `services/ask_service.py`.
+7. **The citation check:** `services/ask_citations.py`.
+8. **The stream and the route:** the change in `services/chat_service.py` (fields on the `start` and `done` events), then `api/v1/ask.py` and `api/v1/router.py`.
+9. **The tests:** `tests/test_ask_parts.py` (the parts), then `tests/test_ask_api.py` (the route).
+10. **The measurements:** each script says at its top how to run it and what it sends.
+
+| Task | Script (`scripts/`) | Data and results |
+|---|---|---|
+| 3 | `ask_unanswerable_eval.py` | `data/ask_unanswerable.json`, `results/day12_unanswerable_v1.json` |
+| 4 | `ask_chunking_eval.py` | `data/ask_chunking_questions.json`, `results/day12_chunking_eval.json`, and my scores in `notes/day-12/scoring-sheet.md` |
+| 5 | `ask_table_fix_eval.py` | `results/day12_table_fix_parent.json`, `results/day12_table_fix_parent_answers.json` |
+
+11. **The day's note:** `notes/day-12/rag-vs-long-context-vs-fine-tuning.md`.
 
 ## To run and check it
-Copy `.env.example` to `.env` and set `LLM_API_KEY` and `JINA_API_KEY`.
-
-> **Ingestion and search call the real Jina and use tokens.** Loading my whole corpus once used about 1.4 million.
+Copy `.env.example` to `.env` and set `LLM_API_KEY` and `JINA_API_KEY`. Day 12 added no migration.
 
 ```
 uv sync
-docker compose up -d --build     # postgres, redis, qdrant, the API (8000), the frontend (3000) and the worker
-uv run pytest -q                 # 746 tests; no server needed (see the tokenizer note)
-docker compose ps                # the worker should be "healthy"
+docker compose up -d --build
+uv run pytest -q        # the last total recorded in the Day 12 log: 806 passed
 ```
-- The API applies the database migrations when it starts.
-- **To try ingestion:** open `http://localhost:8000/docs`, register, use **Authorize**, send a `.md`, `.txt` or `.pdf` file to `POST /api/v1/ingest`, and ask `GET /api/v1/ingest/{job_id}` until it says `succeeded` or `failed`. Then use `POST /api/v1/search`.
-- **The worker does not reload** when the code changes: `docker compose restart worker`. After a new package or migration: `docker compose up -d --build api worker`.
+> **`/ask` calls the real embedding service and the real model, and uses tokens.**
+
+- **To try it:** open `http://localhost:8000/docs`, register, use **Authorize**, add documents with `POST /api/v1/ingest`, then send a question to `POST /api/v1/ask`.
+- **If the database was already used by `day-13`,** an API built from this branch fails to start: its `alembic upgrade head` does not know the newer revision. Use a separate database.
 - **Do not use `docker compose down -v`** on a database you care about: it deletes the data.
-- **The tokenizer:** Docker builds it into the image. On your own machine the code uses the BGE-M3 `tokenizer.json` in the Hugging Face cache, or the file named by `TOKENIZER_PATH`. Without it, 36 tests that need the real file are skipped (710 pass).
-- Run ARQ in the Linux container: on Windows, ARQ 0.28.0 failed while closing a worker.
-
-**Reports that need my Day 9 data** (they read files and the database, and call no API):
-```
-uv run python scripts/parse_report.py              # needs the Day 9 files from ai-eng-learning
-uv run python scripts/chunk_report.py              # needs the old corpus in the database
-uv run python scripts/prepare_report.py            # needs both
-uv run python scripts/old_corpus_fingerprint.py    # compares with the fingerprint of MY database
-```
-On another database the last one will report a difference: the saved fingerprint in `scripts/results/` is of my local data.
-
-**Not in the project:** the script that loaded the whole corpus twice, and the temporary scripts of the live checks. The log describes what they did and shows their output.
+- **The measurement scripts need my data** (`Day 11 Corpus`). `ask_unanswerable_eval.py` also needs the running API and an account kept in a file that is not in git. `ask_chunking_eval.py` and `ask_table_fix_eval.py` use saved vectors in `.eval-cache/`, which is not in git.
 
 ## Not done or not proved
-- A real internet download through a link, with its certificate check, is not tested.
-- Search quality on the new corpus is not measured.
-- Ingestion saves to PostgreSQL only; it does not update Qdrant.
-- `pypdf` is the only PDF parser; there is no OCR. The open parsing failures are in the catalogue.
+- A valid cited number shows only that the source was sent, not that it supports the sentence.
+- The flag for a made-up number was shown by tests only: the model made up none in the live checks.
+- Task 4 is a local comparison with exact search, not the `/ask` route: 10 questions, one run.
+- For task 5, the other two planned fixes were not tested.
 
 ## Other days
-`day-3`, `day-5`, `day-6`, `day-7`, `day-8`, `day-10`, and `main`. Day 9 (embeddings) is in `ai-eng-learning/day-9`.
+`day-3`, `day-5`, `day-6`, `day-7`, `day-8`, `day-10`, `day-11`, `day-13`, and `main`. Day 9 (embeddings) is in `ai-eng-learning/day-9`.
