@@ -110,6 +110,12 @@ async def ask(
         hybrid=(body.mode or settings.SEARCH_MODE) == "hybrid",
         other_wordings=plan.other_wordings,
         rerank_question=search_query,
+        log_context={
+            "request_id": call_context.request_id,
+            "tenant_id": call_context.tenant_id,
+            "user_id": call_context.user_id,
+            "feature": "ask",
+        },
     )
     ask_context = build_context(results)
 

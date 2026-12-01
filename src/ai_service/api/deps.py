@@ -14,6 +14,7 @@ from ai_service.core.exceptions import NotAuthenticatedError, RerankerNotConfigu
 from ai_service.core.security import decode_access_token
 from ai_service.db.models import User
 from ai_service.db.session import async_session_factory, get_db_session
+from ai_service.services import bge_rerank
 from ai_service.services.cohere_rerank import CohereReranker
 from ai_service.services.job_queue import JobQueue
 from ai_service.services.llm import LLMRegistry
@@ -91,7 +92,17 @@ def get_reranker(settings: AppSettings, http_client: HttpClient) -> Reranker | N
             model=settings.COHERE_RERANK_MODEL,
             url=settings.COHERE_RERANK_URL,
         )
-    raise RerankerNotConfiguredError()  # "cohere" without a key, or "bge" (not built)
+    if settings.RERANKER == "bge" and bge_rerank.can_run(
+        settings.BGE_RERANK_MODEL, settings.BGE_RERANK_REVISION
+    ):
+        return bge_rerank.bge_reranker(
+            settings.BGE_RERANK_MODEL,
+            settings.BGE_RERANK_REVISION,
+            settings.BGE_MAX_LENGTH,
+            settings.BGE_BATCH_SIZE,
+        )
+    # "cohere" without a key, or "bge" without its packages or model files
+    raise RerankerNotConfiguredError()
 
 
 RerankerDep = Annotated[Reranker | None, Depends(get_reranker)]

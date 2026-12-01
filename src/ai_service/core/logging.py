@@ -41,6 +41,16 @@ class JSONFormatter(logging.Formatter):
             "cache_write_tokens",
             "cost_usd",
             "latency_ms",
+            # one line per search: which search found the top chunk (services/retrieval.py)
+            "search_mode",
+            "wordings_searched",
+            "reranked",
+            "found_by",
+            "chunk_id",
+            "vector_rank",
+            "keyword_rank",
+            "wordings_with_chunk",
+            "rank_before_rerank",
         )
         for attr in context_fields:
             if hasattr(record, attr):

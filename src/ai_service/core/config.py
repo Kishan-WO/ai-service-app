@@ -106,6 +106,15 @@ class Settings(BaseSettings):
     COHERE_RERANK_URL: str = "https://api.cohere.com/v2/rerank"
     # how long the search waits for the re-ranker before it keeps its own order
     RERANK_TIMEOUT_SECONDS: float = Field(default=3.0, gt=0)
+    # RERANKER=bge runs this model on this computer. It must already be downloaded, and it
+    # needs torch and transformers. About 3 GB of RAM. On my processor it needed about 1.3 s
+    # for each passage of 325 tokens, so with the two values above it always runs out of time.
+    BGE_RERANK_MODEL: str = "BAAI/bge-reranker-v2-m3"
+    BGE_RERANK_REVISION: str = "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e"
+    # a longer question and passage together are cut to this many tokens
+    BGE_MAX_LENGTH: int = Field(default=512, ge=16, le=8192)
+    # passages scored at once; after a time-out the model still finishes the current batch
+    BGE_BATCH_SIZE: int = Field(default=8, ge=1)
 
     # Query transformation before the search (Day 13, task 3). Each needs a model call.
     QUERY_REWRITE: bool = False  # clean up the question: typos, abbreviations, filler words

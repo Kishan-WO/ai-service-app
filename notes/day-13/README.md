@@ -739,3 +739,296 @@ full suite: 984 passed | mypy src tests: no issues in 141 source files
 **Not checked:** Docker Desktop was not running, so the running API, PostgreSQL and the old-corpus check were not tried for this step. The real chat model has not been used with the two prompts, and the flags have not been measured.
 
 **Task 3 is built. Next:** measure with the flags off and on (real calls, only after my approval). Then tasks 6 and 5, and `bge`.
+
+### Task 3, step 7. How I will measure the two flags (nothing sent yet)
+**Checked first** (Docker running): the api and the other containers up, `/health` ok, no error line in the last 10 minutes of the api log, database at `dc9c9cd03744 (head)`, the old corpus unchanged. All 25 questions already have saved vectors.
+
+New: `scripts/day13_query_transform_eval.py`.
+- **Questions:** the 20 labelled questions of Day 9 (a hit is the right **document**) and the 5 exact-name questions of task 4 (a hit is an **answer chunk**).
+- **Flags:** off, rewrite, multi, both; each searched in **vector and hybrid** mode, 10 results, no re-ranker, on `Day 11 Corpus`, read only.
+- The wordings come from `plan_search` and the results from `find_chunks`, with the app's 5 s limit for a model call. A time-out counts as the app would behave: the question is searched as it is.
+- The same model request is sent **once** and its reply is shared by the settings that need it, so a chance difference between two replies cannot look like a difference between flags.
+- Only questions and rewordings of them are sent, **no document text**.
+
+**The rule, fixed now:** in one search mode, a setting **helps** only if, over the 25 questions, the first right result is higher on **more questions than it is lower** compared with the flags off, **and no fewer questions** have a right result in the first 5.
+
+**What the time numbers will be:** for each question, the model calls and extra embeddings as timed on their one real call, and the searches timed each time. They are sums of single measurements from my machine, **not a p95** (that is task 5). My pauses between calls are not counted.
+
+**Practice run** (fake chat model with one reply that is too slow, fake Jina that refuses other addresses; real read-only searches; all files in a temporary folder):
+```
+PASS  25 rewrite calls, one for each question (25)
+PASS  no identical model request is sent twice (74 calls)
+PASS  74 calls: where the rewrite timed out, 'multi' and 'both' share one request
+PASS  no text is embedded twice (171 embeddings)
+PASS  the 25 questions themselves are not embedded again
+PASS  a time-out gives the question as it is, in 'rewrite' and in 'both'
+PASS  the time-out is noted
+PASS  off: the question only, no model call
+PASS  multi: the question and 3 other wordings
+PASS  both: rewrite, then the question and 3 wordings
+PASS  flags off, vector: X1-X5 at [1, 1, 2, 3, 2], as in task 4
+PASS  flags off, hybrid: X1-X5 at [1, 1, 1, 2, 2], as in task 4
+PASS  a second run sends nothing
+PASS  and gives the same results
+PASS  no real result file was written
+```
+The other numbers of the practice run use made-up replies and vectors and mean nothing.
+
+**To be sent after my approval:** at most 75 calls to `gemini-3.1-flash-lite` and at most 175 short texts to `jina-embeddings-v3`.
+
+**Limits, known now:** 25 questions, one reply for each request (a model can answer differently another time); the questions are mostly clear and well spelled, so rewriting has little to repair; the labelled questions only check the document.
+
+### Task 3, step 8. The measurement (real model and embeddings, after my approval)
+```
+uv run python scripts/day13_query_transform_eval.py --send
+real requests in this run: 53 model, 64 embedding | model calls that ran out of time: 14 | model errors: none | embedding failures: 3
+
+vector search: position of the first right result in the first 10
+flags    | first 5  first 10  MRR   | against off: higher lower | helps
+off      |   22/25    23/25   0.727 |                  0     0 | -    (labelled first 5: 17/20, exact: 5/5)
+rewrite  |   22/25    23/25   0.707 |                  0     1 | no
+multi    |   22/25    22/25   0.711 |                  1     2 | no
+both     |   22/25    22/25   0.691 |                  1     3 | no
+
+hybrid search
+off      |   21/25    23/25   0.792 |                  0     0 | -    (labelled first 5: 16/20, exact: 5/5)
+rewrite  |   21/25    23/25   0.785 |                  0     1 | no
+multi    |   19/25    23/25   0.720 |                  0     4 | no   (labelled first 5: 14/20, exact: 5/5)
+both     |   19/25    23/25   0.713 |                  0     5 | no   (labelled first 5: 14/20, exact: 5/5)
+```
+**By the rule written before the run, no setting helps, in either mode.** The old corpus is unchanged.
+
+**Every question that moved** (`-` = not in the first 10):
+```
+vector rewrite  X2 1->2
+vector multi    L1 2->5, L7 5->4, L13 7->-
+vector both     L1 2->5, L7 5->4, L13 7->-, X2 1->2
+hybrid rewrite  L5 2->3
+hybrid multi    L1 1->7, L2 1->7, L13 6->10, L16 8->9
+hybrid both     L1 1->7, L2 1->7, L5 2->3, L13 6->10, L16 8->9
+```
+
+**How often the features really ran.** This matters for reading the table.
+| | Calls | Finished in 5 s | Cut off at 5 s |
+|---|---|---|---|
+| rewrite | 25 | 19 (median 993 ms, max 4,902) | 6 |
+| other wordings (25 for the questions, 3 for rewrites) | 28 | 20 (median 1,116 ms, max 4,083) | 8 |
+
+- **Rewriting changed only 3 of 25 questions** (L5 `async` → `asynchronous`, L15 Hinglish wording, X2 removed `'s`). 6 calls were cut off, 1 rewrite was refused for losing a name or code, and the others came back unchanged. So this says very little about rewriting: **my questions were mostly clear already**, with nothing to repair. It did not help on the 3 it changed or any other.
+- **Multi-query searched other wordings for 18 of 25 questions** (15 got three, 3 got two). Counting **only those 18** (a look I added after seeing the totals): vector: higher on 1, lower on 2; hybrid: higher on 0, lower on 4, and the first 5 went from 15 to 13. Leaving out the cut-off questions does not change the result.
+- 3 Jina embeddings failed (the log gives no reason); those wordings were left out. They were not sent again.
+
+**Time added for a question, before the search** (model calls and extra embeddings; single timings on my machine, not a p95):
+| Flags | median | max |
+|---|---|---|
+| rewrite | 1,231 ms | 5,017 ms |
+| multi | 3,411 ms | 14,060 ms |
+| both | 5,986 ms | 19,544 ms |
+
+**These are too low for the questions with a failed embedding:** the waiting for a failed request is not counted. The search itself also grew with several wordings (median, vector 46 → 146 ms; hybrid 312 → 1,124 ms for `multi`).
+
+**Tokens** (calls that finished; cut-off calls report none): 6,769 in, 1,174 out. The embedding tokens are not reported.
+
+**Seen, not proven:** for L1 and L2, hybrid had the right document first and multi-query moved it to 7th. The wordings read as paraphrases of the question; my guess is that merging their lists lifted chunks that match many wordings above the one the question itself ranked first. I did not test that guess.
+
+**Decision:** both flags **stay off** (the default). They cost seconds and did not help on these questions.
+
+**What this does not show:** 25 questions, one reply for each request; mostly clear, well-spelled English questions, which is where rewriting has least to do; messy or short questions were not tried; for 20 of them only the document is checked. 14 of 53 model calls ran past the 5 s limit in this one run; another day or another limit could differ.
+
+**Task 3: done.**
+
+## Task 2, `bge`: checks before any download (nothing installed or downloaded)
+**My computer at 11:44** (Docker still running): 4.4 GB of 15.9 GB RAM free, 23.7 GB free on C:. Earlier readings: 2.8 and 3.5 GB RAM.
+
+**The model** `BAAI/bge-reranker-v2-m3` (Apache-2.0, revision `953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e`; sizes from the Hugging Face file list):
+```
+2,271,071,852  model.safetensors
+   17,098,273  tokenizer.json
+    5,069,051  sentencepiece.bpe.model
+needed to run it (these and three small config files): 2,293,242,108 bytes
+```
+That list has no ONNX file.
+
+**The software** (project Python 3.14.2, Windows). `uv pip install --dry-run torch transformers` installs nothing:
+```
+Would download 3 packages
+Would install 13 packages   torch==2.15.0, transformers==5.24.1, safetensors, sympy, networkx and 8 small ones
+```
+No installed package would be changed. From PyPI, the 13 Windows / Python 3.14 wheels are 151.3 MB to download in all; `torch` is 126.7 MB of that. uv's summary says it would fetch only 3; my own look into its cache folder found something for all 13. These two do not agree, so I take **151 MB as the most** it would download. The size after unpacking is not checked. `pyproject.toml` and `uv.lock` were not changed.
+
+**Not checked:** the packages for Linux, which the api container would need if `bge` ran inside Docker; memory use while it runs; speed.
+
+## Task 2, `bge`: download, speed test and integration (made-up text only, no paid calls)
+### The test setup and the download
+- A separate folder outside both repositories, `C:\Projects\ai-eng\bge-test`, with its own `.venv`: Python 3.14.2, `torch` 2.15.0+cpu, `transformers` 5.24.1; 39 packages, 684 MB. The project's `uv.lock` and dependencies did not change.
+- The model files went to the Hugging Face cache (72 s). All 6 matched the fingerprints Hugging Face publishes for revision `953dc6f6…` (SHA-256 for the large ones).
+
+### Speed and memory, outside the app
+`try_bge.py`, offline (`HF_HUB_OFFLINE=1`), `trust_remote_code=False`, float32, 6 threads, batch 8, at most 512 tokens. Docker and its containers were running too.
+```
+loaded in 15.9 s | RAM 2.99 GB
+"Which fruit is yellow?"   374 ms for 3 sentences: the banana sentence first, 0.9779, the others 0.0000
+the same asked in Hindi    349 ms: the banana sentence first, but only 0.1823
+50 made-up passages, 324 to 325 tokens each, 3 runs for each size (seconds)
+  10 passages: 13.5  14.1  13.7   median 13.7
+  20 passages: 26.9  26.6  26.8   median 26.8
+  50 passages: 66.4  67.0  66.8   median 66.8
+at the end: RAM 3.04 GB, peak 3.20 GB, peak committed 3.70 GB
+```
+About **1.34 s for each passage** of that length. With my defaults (50 candidates, 3 s limit) that is about 22 times over the limit, and even 10 passages are about 4.6 times over it. The plan's example budget is +300 ms at p95. Shorter texts are much faster (the 3 sentences).
+
+### How it is built into the app
+- New `services/bge_rerank.py`, a `Reranker` like Cohere's. `torch` is imported only when the model is loaded.
+- Four settings: `BGE_RERANK_MODEL`, `BGE_RERANK_REVISION` (the model is pinned), `BGE_MAX_LENGTH=512`, `BGE_BATCH_SIZE=8`.
+- The app downloads nothing (`local_files_only`) and runs no code from the model's repository.
+- The model is loaded by the first question and kept, one for the whole process.
+- It runs in a thread. After a time-out the thread finishes its current batch, then stops.
+- One question at a time: another one fails at once and keeps the search order.
+- Without `torch`, `transformers` or the weights file, `RERANKER=bge` gives 503 `RERANKER_NOT_CONFIGURED`. In the project's own `.venv` that is the case now (`can_run` is `False`).
+- `pyproject.toml`: only a `mypy` entry so that the missing `torch` and `transformers` are accepted.
+- I did **not** change the defaults of `RERANK_CANDIDATES` or `RERANK_TIMEOUT_SECONDS`.
+
+### Tests
+- New `tests/test_bge_rerank.py` (fake model, no `torch`); in `tests/test_rerank_routes.py` one new test, and two changed because `bge` is no longer "not built".
+- Full suite: **998 passed** (984 before). `mypy src tests`: no issues in 143 files. `ruff check`: only the old long line in `core/middlewares.py`.
+- I broke the code on purpose, on a copy, 8 ways; the tests failed every time: a time-out does not stop the thread; a second question waits in a queue; the lock is never released; the model is loaded every time; the worst come first; missing weights are not noticed; a new re-ranker for every request; `bge` is chosen although it cannot run.
+
+### The real model through `POST /search`
+A one-off test on a copy of the project, run with the Python of `bge-test` (the project's packages added to its path). `get_reranker` chose BGE itself. SQLite, made-up sentences, a stand-in for the embedding service. 1 passed:
+```
+can_run: True, limit 3.0 s
+1. first search, model not loaded    HTTP 200 in 3.05 s, search order kept (TimeoutError); the load finished 10.5 s later
+2. second search, model loaded       HTTP 200 in 0.33 s, the banana sentence first, 0.9779
+3. ten long passages, 3 s limit      not re-ranked after 3.00 s
+4. another question meanwhile        not re-ranked after 0.002 s (BgeBusyError)
+   the model stayed busy 9.0 s more, then stopped
+5. a short question afterwards       re-ranked
+```
+Single timings. In 1, all three stand-in embeddings are the same, so the search scores were all 1.0.
+
+### What this means, and what is not done
+- `bge` **works**, but on this PC it is too slow for my search: with passages like these it would time out on nearly every real search and the search order would stay. Each time, it also keeps the processor busy for up to one more batch.
+- The first question after a start always keeps the search order, because loading takes longer than the limit.
+- For Hindi against English text the right sentence won, with a low score. That is one example, not a quality test.
+- **Not measured:** whether BGE ranks my real questions better than the search, vector or hybrid.
+- **Not done:** `torch` and `transformers` are not declared in `pyproject.toml` / `uv.lock` or installed in the project's `.venv`, so the app I run normally cannot use `bge` yet. Docker (Linux) was not tried or sized.
+
+**Decision:** `bge` stays **out of the project's environment**. `torch` and `transformers` are not added to `pyproject.toml` / `uv.lock` or installed in `.venv`. The code stays as an option: it is too slow on this PC to use with my settings.
+
+## Task 6: log which search found the final top chunk
+I type the code for this task. The design was first tried on a copy.
+
+### Task 6, step 1. A record of where a chunk was found
+`services/retrieval.py`: a logger `ai_service.retrieval` and the class `FoundBy`. It keeps the best position of one chunk in the vector search and in the keyword search over all wordings, and which wordings found it. `stage` is `vector`, `keyword` or `both`.
+Checked: `ruff check` passed; one blank line was missing and was added. A small trial gave `both`, `keyword` and `vector` for the three cases, with the best positions kept. The full suite run after this step: 998 passed.
+
+### Task 6, step 2. Fill the record while searching
+`find_chunks` now has `seen`, one `FoundBy` for each chunk id. Hybrid: both positions come from the hit. Vector: the place in the list, no keyword position. The results do not change, and nothing is logged yet.
+Checked: `ruff check` and `ruff format --diff` passed; 81 search-related tests passed; `mypy src tests`: no issues in 143 files.
+
+### Task 6, step 3. The log line (added for me, because I asked)
+`services/retrieval.py`: `log_top_result` writes one line, `retrieval top result`, for each search; `find_chunks` calls it after the re-ranker and takes `log_context` (who asked). Fields: `search_mode`, `wordings_searched`, `reranked`, `found_by` (`vector`, `keyword`, `both` or `none`), `chunk_id`, `vector_rank`, `keyword_rank`, `wordings_with_chunk`, `rank_before_rerank`. The function adds no question and no chunk text.
+Checked: the same as the copy where it was tried first; `ruff check` and format passed; **998 passed**; `mypy src tests`: no issues in 143 files.
+A direct call with made-up chunks, where the second one ends up on top:
+```
+on the record: feature=search, search_mode=hybrid, wordings_searched=2, reranked=True, found_by=both,
+               vector_rank=4, keyword_rank=2, wordings_with_chunk=2, rank_before_rerank=2, chunk_id=...0002
+JSON log now : {... "logger": "ai_service.retrieval", "message": "retrieval top result", "feature": "search"}
+no results   : found_by=none
+```
+The chunk text was not on the record. **The JSON log does not show the new fields yet**: `core/logging.py` writes only the names on its list (step 4). The routes do not pass `log_context` yet (step 5). No tests for task 6 are written yet.
+
+### Task 6, step 4. The new fields in the JSON log
+I added the nine new names to `context_fields` in `core/logging.py`; the JSON formatter writes only the names on that list.
+Checked: all 9 names that `log_top_result` writes are on the list, none twice; the same direct call now prints them all; `ruff check` passed (the format check wants one old blank line at the end of the file removed; left as it was). **998 passed**; `mypy src tests`: no issues in 143 files.
+
+### Task 6, step 5. The routes say who asked (added for me, because I asked)
+`api/v1/search.py` and `api/v1/ask.py` pass `log_context` to `find_chunks`: `request_id`, `tenant_id`, `user_id`, `feature` (`search` or `ask`).
+Checked: `ruff check` and format passed; **998 passed**; `mypy`: no issues. One `/search` and one `/ask` on a copy (SQLite, fake model, fake embeddings and fake Cohere). The `/search` line:
+```
+{"timestamp": "2026-12-01T06:50:06.373313+00:00", "level": "INFO", "logger": "ai_service.retrieval",
+ "message": "retrieval top result", "request_id": "3a1056be-...", "tenant_id": "e96a822b-...",
+ "user_id": "98330493-...", "feature": "search", "search_mode": "vector", "wordings_searched": 1,
+ "reranked": true, "found_by": "vector", "chunk_id": "d3c544e0-...", "vector_rank": 4,
+ "keyword_rank": null, "wordings_with_chunk": 1, "rank_before_rerank": 4}
+```
+(The ids are shortened here.) The fake re-ranker moved the 4th chunk to the top, and the line shows it. The `/ask` line had `feature: ask`. Neither line held the question or chunk text.
+
+### Task 6, step 6. Tests
+New `tests/test_retrieval_log.py`, 13 tests: the best position of each search is kept; `vector`, `keyword` and `both` in hybrid; found by meaning in one wording and by words in another; the best place over several wordings in vector search; the top chunk after re-ranking and after a failed re-ranking; `none` when nothing is found; exactly these fields in the printed line and no question or chunk text; `/search` and `/ask` each write one line with the same ids as the request's own log line.
+I broke the code on purpose, on a copy, 11 ways. The first time **one survived**: keeping the last keyword position instead of the best one passed, because in my test the best was also the last. I added a later, worse position; then all 11 were caught.
+Checked: **1011 passed** (998 + 13); `mypy src tests`: no issues in 144 files; `ruff check`: only the old long line in `core/middlewares.py`.
+
+**What this does not show:** the line was not seen on the running API with PostgreSQL; the hybrid cases in the tests use a fake search. The log says where the top chunk came from, not whether it was the right one.
+
+**Task 6: done.**
+
+## Task 5: the time of each stage
+> Plan: "Measure the latency cost of each stage; the re-ranker must stay within the latency budget."
+
+### Task 5, step 1. The budget and what exists (read only, nothing sent)
+**Budget, chosen before measuring (2026-12-01):** the re-ranker may add at most **300 ms at p95**, the plan's example.
+
+**What the app times today:** the whole request (`duration_ms`) and each language-model call (`latency_ms`). It has no separate time for the embedding, the vector search, the keyword search, the merge or the re-ranker.
+
+**What "added time" means here (set before measuring):** the re-ranker's own request, plus what it costs to fetch 50 chunks instead of the 5 that are wanted.
+
+### Task 5, step 2. The local stages (nothing sent)
+New `scripts/day13_stage_timing.py`: the app's own search functions on `Day 11 Corpus`, read only; the 25 questions of task 3 with their saved vectors; one warm-up round that is not counted, then 5 rounds. `ruff check` passed. (`mypy` on it reports 3 errors, all in the older `scripts/eval_search.py` that it imports.) The first run failed before any timing: my script read a cache entry as a vector, but an entry is `{"vector", "ms"}`.
+
+`DEBUG=false uv run python scripts/day13_stage_timing.py` (PostgreSQL in Docker on my PC, other containers running):
+```
+  stage (milliseconds)                             n    median       p95       max
+  vector search, 5                               125      40.7      49.7      60.3
+  vector search, 50                              125      57.2      67.9     365.0
+  keyword search, 50                             125     228.6     534.1     648.6
+  merge of the two lists (RRF)                   125       0.5       0.6       0.7
+  extra to fetch 50 instead of 5                 125      16.1      23.7     325.4
+```
+- **The keyword search is the slowest local stage**: p95 534 ms, about 8 times the vector search for 50. Only hybrid mode runs it. I have not looked into why.
+- Merging costs almost nothing.
+- In vector mode, fetching 50 instead of 5 adds 24 ms at p95 (one single timing of 325 ms). Hybrid already takes 50 from each search whatever is wanted, so there the re-ranker adds no search time.
+- Old corpus unchanged.
+
+### Task 5, step 3. The embedding and the re-ranker (real requests, after my approval)
+`... day13_stage_timing.py --send`: for each of the 25 questions one embedding request (the question) and one Cohere request (`rerank-v5.0-fast`, the question and 50 chunks of `Day 11 Corpus`: FastAPI docs, Pydantic docs, OpenStax Chemistry, arXiv papers). 1,250 chunk texts in all (902 different, 1,163,628 characters). One attempt each, 6.5 s apart. Only times and counts were saved (`scripts/results/day13_stage_timing.json`). **No request failed.**
+```
+  stage (milliseconds)                             n    median       p95       max
+  question embedding (Jina)                       25     547.9     786.8     875.9
+  Cohere re-rank, 50 chunks                       25     556.9     700.9     701.7
+added at p95: re-rank 700.9 + extra search 25.1 = 726.0 ms (the sum of two p95s) | budget 300 ms: OVER
+requests within the budget (re-rank + median extra): 0 of 25
+```
+The local stages were timed again in the same run (p95 in ms): vector 5: 58.3; vector 50: 76.4; keyword: 565.8; merge: 0.7; extra: 25.1. They are close to step 2 except single maximum values.
+
+### Task 5, step 4. All stages and the verdict
+| Stage | When it runs | median ms | p95 ms |
+|---|---|---|---|
+| question embedding | every search | 548 | 787 |
+| vector search, 5 / 50 | every search | 42 / 58 | 58 / 76 |
+| keyword search, 50 | hybrid | 232 | 566 |
+| merge (RRF) | hybrid, or several wordings | 0.5 | 0.7 |
+| Cohere re-rank, 50 chunks | `RERANKER=cohere` | 557 | 701 |
+| BGE re-rank (task 2: 3 runs a size, **medians**, made-up text) | `RERANKER=bge` | 13,700 for 10; 66,800 for 50 | not measured |
+
+Query transformation, from task 3 step 8 (time added before the search; median / **max**, not p95): rewrite 1,231 / 5,017 ms; multi 3,411 / 14,060; both 5,986 / 19,544.
+
+**Verdict: no re-ranker I built stays within 300 ms here.** Cohere's fastest request alone took 492 ms, and the p95 of the added time is about 2.4 times the budget. BGE is far above it.
+
+**Decision:** `RERANKER` **stays `none`** (the default; my `.env` does not set it). That is how my search stays within the budget. The budget stays at 300 ms: I did not raise it after seeing the results. `cohere` and `bge` stay as options. I did not set the time limit to 0.3 s: on these numbers every request would be cut off, after it had already been sent.
+
+**What this does not show:** 25 requests, so the p95 is the second slowest one; one run, from my PC and network, on a trial key; one after another with pauses, not under load; passages and questions of this corpus only; fewer candidates than 50 were not timed, so I do not know whether they would fit the budget. The added p95 is the sum of two p95s, not the p95 of the sum (the re-rank alone is already over). The keyword search is slow and I have not looked into why.
+
+**Task 5: done** (measured; the re-ranker does not meet the budget, so it stays off).
+
+## Day 13: where it ends
+| Task | Result |
+|---|---|
+| 1. Keyword search + RRF | built; `vector` stays the default, `hybrid` by `SEARCH_MODE` or per request |
+| 2. Re-ranker `none \| cohere \| bge` | all three built; `bge`'s packages are not in the project environment |
+| 3. Query rewriting, multi-query | built and measured; no gain on 25 questions, flags stay off |
+| 4. Five exact-name questions | hybrid beat vector by the rule set before the run |
+| 5. Latency of each stage | measured; the re-ranker is over the 300 ms budget, stays off |
+| 6. Which search found the top chunk | one log line for each search |
+
+**Left open:** the code of today was not checked on the running API (its image is older); `.dockerignore` does not list `.eval-cache/`.

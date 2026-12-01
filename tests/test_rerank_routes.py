@@ -5,7 +5,7 @@ embedding service and for Cohere. A request to any other address fails the test.
 """
 
 import json
-from collections.abc import AsyncGenerator
+from collections.abc import AsyncGenerator, Sequence
 from typing import Any
 
 import httpx
@@ -15,6 +15,7 @@ from pydantic import SecretStr
 
 from ai_service.api.deps import get_http_client
 from ai_service.core.config import get_settings
+from ai_service.services import bge_rerank
 
 from .conftest import Registrar
 from .fakes import FakeProvider
@@ -193,10 +194,12 @@ async def test_a_choice_that_cannot_work_is_an_error_and_nothing_is_sent(
     network: FakeNetwork,
     server: Any,
     session_factory: Sessions,
+    monkeypatch: pytest.MonkeyPatch,
     url: str,
     reranker: str,
     key: str | None,
 ) -> None:
+    monkeypatch.setattr(bge_rerank, "can_run", lambda name, revision: False)
     server(reranker, key=key)
     field = "query" if url == SEARCH else "question"
 
@@ -212,13 +215,43 @@ async def test_a_choice_that_cannot_work_is_an_error_and_nothing_is_sent(
 async def test_without_a_login_the_answer_is_401_also_when_misconfigured(
     client: httpx.AsyncClient, network: FakeNetwork, server: Any, url: str
 ) -> None:
-    server("bge")
+    server("cohere", key=None)
     field = "query" if url == SEARCH else "question"
 
     response = await client.post(url, json={field: "q"})
 
     assert response.status_code == 401
     assert (network.embedded, network.reranked) == ([], [])
+
+
+async def test_search_uses_bge_when_it_can_run(
+    client: httpx.AsyncClient,
+    auth_headers: dict[str, str],
+    network: FakeNetwork,
+    server: Any,
+    session_factory: Sessions,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    asked: list[tuple[str, list[str]]] = []
+
+    def score(question: str, texts: Sequence[str]) -> list[float]:
+        asked.append((question, sorted(texts)))
+        return [int(text.split()[-1]) / 10 for text in texts]  # "fact 3" scores 0.3
+
+    local = bge_rerank.BgeReranker(lambda: score, batch_size=8)
+    monkeypatch.setattr(bge_rerank, "can_run", lambda name, revision: True)
+    monkeypatch.setattr(bge_rerank, "bge_reranker", lambda *settings: local)
+    server("bge", key=None)  # it needs no key
+    await add_facts(client, auth_headers, session_factory)
+
+    response = await client.post(
+        SEARCH, headers=auth_headers, json={"query": "which fact?", "limit": 2}
+    )
+
+    assert texts(response) == ["fact 3", "fact 2"]
+    assert [item["score"] for item in response.json()["results"]] == [0.3, 0.2]
+    assert asked == [("which fact?", [f"fact {n}" for n in range(4)])]
+    assert network.reranked == []  # nothing went to Cohere
 
 
 async def test_only_the_askers_own_text_is_sent_to_the_reranker(

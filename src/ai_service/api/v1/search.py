@@ -68,5 +68,11 @@ async def search_documents(
         threshold=body.threshold,
         other_wordings=plan.other_wordings,
         rerank_question=body.query,  # a rewritten question is only for searching
+        log_context={
+            "request_id": getattr(request.state, "request_id", None),
+            "tenant_id": str(user.tenant_id),
+            "user_id": str(user.id),
+            "feature": "search",
+        },
     )
     return SearchResponse(query=body.query, results=results, total=len(results))
