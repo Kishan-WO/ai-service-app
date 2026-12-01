@@ -717,3 +717,25 @@ the question cannot          the request fails, as before
 ```
 After that: tests for the routes with both flags on, then measuring with the flags off and on (real calls, only after my approval).
 **Also open:** `.dockerignore` does not list `.eval-cache/`, so the api image contains it.
+
+### Task 3, step 6. `/search` and `/ask` use the two flags (fakes only, nothing sent)
+I asked for this step to be written for me, from the draft tried on 30 November. It was tried again on a temporary copy before it was applied.
+
+**Changes:** new `services/search_plan.py` (`plan_search`: what to search), `api/v1/search.py` and `api/v1/ask.py`.
+- Flags off: only the question is searched, and `/search` asks for no chat model.
+- `QUERY_REWRITE`: the rewrite is searched. A follow-up that `/ask` already rewrote is not rewritten again. The answer and the re-ranker get the user's question (after the follow-up rewrite).
+- `MULTI_QUERY`: the other wordings are searched too. With both flags, the user's question is also one of the searches.
+- A failing helper call, or an extra wording that cannot be embedded, is left out. If the question itself cannot be embedded, the request fails as before, before a multi-query call is made.
+- In `/ask`, `search_query` in the `start` event is now the main text that was searched. `/search` now commits before it waits for other services.
+
+**Tests** (new file `tests/test_query_routes.py`, 19 tests; fake chat model, fake network for the embeddings and Cohere that fails on any other address, fake keyword search, SQLite). Broken on purpose three times and restored:
+```
+a follow-up is rewritten twice               -> 1 failed
+the re-ranker gets the rewritten query       -> 1 failed
+/search drops the other wordings             -> 3 failed
+both routes restored, identical
+full suite: 984 passed | mypy src tests: no issues in 141 source files
+```
+**Not checked:** Docker Desktop was not running, so the running API, PostgreSQL and the old-corpus check were not tried for this step. The real chat model has not been used with the two prompts, and the flags have not been measured.
+
+**Task 3 is built. Next:** measure with the flags off and on (real calls, only after my approval). Then tasks 6 and 5, and `bge`.
