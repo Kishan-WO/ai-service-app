@@ -1,0 +1,40 @@
+{
+ "note": "round 1 verdicts unchanged; my label C21 correct changed fail->pass by my written rule",
+ "labels_sha256": "e239abebc3d1d1f3",
+ "results": {
+  "correct": {
+   "answers": 30,
+   "agree": 29,
+   "agreement": 0.967,
+   "judge_errors": 0,
+   "kappa": 0.93,
+   "table": {
+    "me pass / judge pass": 14,
+    "me pass / judge fail": 0,
+    "me fail / judge pass": 1,
+    "me fail / judge fail": 15
+   },
+   "my_fails_the_judge_passed": 1,
+   "my_passes_the_judge_failed": 0,
+   "my_fails": 16,
+   "my_fails_the_judge_failed": 15
+  },
+  "faithful": {
+   "answers": 30,
+   "agree": 29,
+   "agreement": 0.967,
+   "judge_errors": 0,
+   "kappa": 0.93,
+   "table": {
+    "me pass / judge pass": 18,
+    "me pass / judge fail": 1,
+    "me fail / judge pass": 0,
+    "me fail / judge fail": 11
+   },
+   "my_fails_the_judge_passed": 0,
+   "my_passes_the_judge_failed": 1,
+   "my_fails": 11,
+   "my_fails_the_judge_failed": 11
+  }
+ }
+}

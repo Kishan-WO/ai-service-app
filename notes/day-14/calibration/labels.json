@@ -80,7 +80,7 @@
   "faithful": "pass"
  },
  "C21": {
-  "correct": "fail",
+  "correct": "pass",
   "faithful": "fail"
  },
  "C22": {

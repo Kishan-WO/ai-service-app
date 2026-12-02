@@ -1,5 +1,7 @@
 # Judge calibration: scoring sheet, part 3 of 3
 
+> Passages quoted in this sheet come from third-party documents and keep their own licences (the chemistry textbook: CC BY-NC-SA 4.0, OpenStax; two arXiv papers: CC BY 4.0 and CC0 1.0; FastAPI and Pydantic docs: MIT). Attributions and terms: [NOTICE.md](NOTICE.md).
+
 ## How to score
 For each answer write `pass` or `fail` **twice**. Score it by these rules (they are the judge's rules):
 

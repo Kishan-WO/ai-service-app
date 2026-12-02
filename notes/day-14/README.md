@@ -878,3 +878,136 @@ a second build gave the same files
 ## What is not committed
 
 The three scoring sheets (`calibration/part-1.md` to `part-3.md`) stay on my PC. They hold long passages of the chemistry book (CC BY-NC-SA 4.0) and of research papers (CC BY 4.0 and CC0), and so far I have decided to put only FastAPI and Pydantic text into the public repository. My labels are committed. The answers and sources behind the labels are in `.eval-cache/`, which is not in git, so on a fresh clone the calibration script cannot run again; its saved results are committed. Links to the sheets in this log do not work on a fresh clone.
+
+## Task 4, step 6: the real run, first try (2 December, 10:27)
+
+I moved the retrieval script to `scripts/day14_retrieval_eval.py` (same as the rehearsed draft, plus two lines made shorter) and started `--send`. It stopped after 9 seconds: `ConnectionRefusedError`, PostgreSQL on port 5433 did not answer, because **Docker Desktop was not running** (`failed to connect to the docker API`). The script reads the database before it calls any service, so **nothing was sent**: no Jina, Gemini or Cohere call, and no saved reply was created.
+
+## Task 6, step 2: the smoke eval script and the CI workflow (written, not run)
+
+Written while the real comparison of task 4 runs, and **not run yet**, so that extra database work does not disturb the response times that run measures.
+
+- `scripts/ci_smoke_eval.py`: loads `evals/fixture/` into an **empty** database whose name ends in `_smoke` (anything else stops it, so it cannot touch real data), runs the 15 questions through the real `find_chunks` in `vector` and `hybrid` mode with the saved question vectors, scores them with `report.py`, and checks the answer step with a fake model (sources in the prompt, numbering, the citation check, the refusal sentence). It **fails** when a mean score is more than one question (1/15) below `evals/fixture/baseline.json`, or when a wiring check fails. `--write-baseline` measures and saves that file; it does not exist yet. ruff and `mypy --strict` pass.
+- `.github/workflows/smoke-eval.yml`: runs on every push and pull request with a throw-away `pgvector/pgvector:pg16` service, `uv sync --locked`, `alembic upgrade head`, then the script. No secret is used. `SECRET_KEY` is a placeholder that only lets the settings load. The YAML parses; it has **not** run on GitHub. The action versions (`actions/checkout@v4`, `astral-sh/setup-uv@v5`) were written from memory and are not checked.
+
+**Left:** run it locally on a throw-away database (after the comparison ends), measure the baseline and how stable it is, and check that it fails when search is broken on purpose. Nothing was pushed; the workflow starts running when it is pushed.
+
+## Task 4, step 7: the real run of the four setups (2 December)
+
+`scripts/day14_retrieval_eval.py --send`, 39 answerable `dev` questions, results in `scripts/results/day14_retrieval_dev.json`. It needed several tries (Docker was off; two rewrite calls timed out at the app's 5 s; one stalled for 30 s); each try used the saved replies. Setup 4 ran with 30 s for the rewrite step instead of the app's 5.
+```
+setup         n        hit@5    recall@5 precision@5        rr@5      ndcg@5   recall@10     ndcg@10   median ms  p95 ms
+1 baseline   39        0.667       0.628       0.138       0.459       0.486       0.733       0.521       535.7   918.7
+2 +hybrid    39        0.769       0.699       0.164       0.583       0.578       0.763       0.601       842.3  1493.6
+3 +reranker  39        0.846       0.786       0.190       0.677       0.680       0.868       0.711      1419.0  2387.4
+4 +rewrite   39        0.821       0.760       0.185       0.672       0.670       0.842       0.701      2392.1 17272.4
+2 -> 3 | recall@5: better 8, worse 3, same 28 | ndcg@5: better 16, worse 5, same 18
+4 +rewrite: the app rejected the rewrite for 3: ['N02', 'Q7', 'L9']
+sent in this run: {'embed': 4, 'llm': 20, 'rerank': 4}   saved replies: {'embed': 51, 'llm': 39, 'rerank': 51}
+```
+**The answer to "did the re-ranker help?":** on these 39 questions it raised recall@5 from 0.699 to 0.786 and nDCG@5 from 0.578 to 0.680, and it cost about +0.6 s at the median and +0.9 s at p95 (my budget was 300 ms at p95). The ranking gain passes a sign test (p about 0.03); the recall@5 gain does not (p about 0.23). Most of the gain is on the 5 table questions.
+
+**Also:** hybrid search improved nDCG@5 (0.486 to 0.578, better on 14, worse on 4). Query rewriting did not help (0.786 to 0.760 in recall@5), and its step stalled: 5 of 39 rewrite replies took over 5 s (up to 26 s), which the live app would skip silently. L1, L16 and L8 have no needed source in the first 5 in any setup.
+
+**Calls:** 51 Jina embeddings, 51 Cohere re-rankings (about 77 Cohere requests used on this key in all since Day 13, of 1,000 a month) and 42 requests to the rewriting model (39 saved plus 3 that timed out), against the approved 77, 78 and 39: the model calls were 3 over, because of the retries.
+
+**Limits:** one run each, development questions only, free-tier times, several measures compared. The held-out questions and the answers of the model were not used. Full table and details: `testing-results.md`, section F.
+
+## Day 14 files written while the run was going
+
+`feature-development.md` (what exists), `testing-results.md` (what was tested and the conclusions), and `READING-ORDER.md` for this branch. The learning repository: Day 14's README no longer says that no code exists, `READING-ORDER.md` has the Day 14 and Day 15 lines, and `day-15/` has the learning notes for observability.
+
+## Task 6, step 3: the smoke check run, baseline, and deliberate breaks (2 December)
+
+Run on a **throw-away** PostgreSQL (`pgvector/pgvector:pg16`, a container on port 5441, image already on my PC, removed afterwards). I checked that the settings pointed at it (`localhost 5441 ai_service_smoke`), applied my migrations (vector extension, HNSW index and full-text index present), and the script refuses anything that is not an empty database named `*_smoke`.
+
+**A bug that running it found:** the first run failed with `null value in column "document_id"`, because I read each document's id before the database had given one. Documents now get ids made from their source, and the script loads.
+```
+mode           hit@5   recall@5       rr@5     ndcg@5  recall@10
+vector         0.667      0.614      0.438      0.466      0.793
+hybrid         0.800      0.717      0.624      0.607      0.893
+baseline written to evals/fixture/baseline.json | runs 2 and 3: identical numbers, "smoke eval: passed"
+```
+The vector line equals the exact search in Python of the fixture step (recall@5 0.614).
+
+**Three deliberate breaks, in copies of `src`:**
+```
+vector order reversed           -> FAILED (8 scores below baseline; vector recall@5 0.188 against 0.614)
+keyword search returns nothing  -> FAILED (hybrid fell to the vector numbers)
+sources numbered from 0         -> FAILED by an error (the citation model refuses number 0)
+no break                        -> passed
+```
+**Limits:** the threshold is one question of 15; the workflow has not run on GitHub; the check says nothing about real answers. Details: `testing-results.md`, section G.
+
+## Task 6, step 4: local only (2 December)
+
+I decided that running the smoke check on my PC is enough, so GitHub Actions is **not** used. I had deleted the workflow file for a short time, then put it back as it was (the same content; it parses). It stays as an unused file: it has never run, and if it is pushed, GitHub will start running it.
+
+Added `scripts/run_smoke_eval.ps1`: starts the throw-away database in Docker (port 5441), applies the migrations, runs `scripts/ci_smoke_eval.py`, removes the container and restores `DATABASE_URL` and `SECRET_KEY` in the terminal.
+```
+normal run                        -> the same numbers as the baseline, "smoke eval: passed", exit code 0
+a copy of src with the vector order reversed -> FAIL lines, "smoke eval: FAILED", exit code 1
+containers left after both runs   -> 0
+```
+**Task 6 is done as a local check.** Not covered: any run on GitHub, real model answers.
+
+## Task 6, step 5: the GitHub workflow ran, and passed (2 December)
+
+I said that the workflow could be used if it is free. The repository is **public** (checked on GitHub's public interface), and GitHub's documentation says that its standard runners are free for public repositories. I committed only what the workflow needs (`.github/workflows/smoke-eval.yml`, `scripts/ci_smoke_eval.py`, `scripts/run_smoke_eval.ps1`, `evals/fixture/baseline.json`; secret scan clean) as `c3abf1b` and pushed `day-14`. `gh` is not installed on my PC, so I watched the run through GitHub's public information.
+```
+run 46819292408 | event push | completed | success
+job smoke-eval: success | started 05:44:19Z | completed 05:44:47Z | ubuntu-latest
+steps: set up job, initialize containers, checkout@v4, setup-uv@v5, uv sync --locked,
+       alembic upgrade head, scripts/ci_smoke_eval.py: all success
+```
+So the migrations, `uv sync --locked` (with Python 3.14) and the check all worked on GitHub the first time, although I wrote the action versions from memory.
+
+**Limits:** the log is not readable without a login, so I saw no numbers; "success" means exit code 0. I did not check that it **fails** on GitHub when search is broken. From now on, a push to any branch that holds the file runs it, and a failing run can send me a notice.
+
+**The numbers of the GitHub run** (I pasted them here from the log; I could not open the log myself):
+```
+fixture questions: 15
+mode           hit@5   recall@5       rr@5     ndcg@5  recall@10
+vector         0.667      0.614      0.438      0.466      0.793
+hybrid         0.800      0.717      0.624      0.607      0.893
+smoke eval: passed
+```
+They are the same as my baseline and my local runs, to the last digit. Not checked: that the workflow fails on GitHub when search is broken.
+
+## Task 4, step 8: the answers and the judge for the four setups (2 December)
+
+`scripts/day14_generation_eval.py --send`: 119 different prompts (156 answers needed, setups that retrieve the same 5 chunks share one call), 220 judge calls, 0 judge errors. It restarted twice (a timeout, then a 503) and used its saved results each time.
+```
+setup          n  recall@5 nDCG@5 | refused  correct  faithful  | usd/query  ms median  ms p95
+1 baseline    39     0.628  0.486 |       7   31/39    32/32    |   0.00054     1975.7 19155.6
+2 +hybrid     39     0.699  0.578 |       2   31/39    36/37    |   0.00058     2012.2  4736.9
+3 +reranker   39     0.786  0.680 |       0   36/39    39/39    |   0.00060     2862.8 44626.6
+4 +rewrite    39     0.760  0.670 |       0   35/39    39/39    |   0.00060     4981.3 68011.9
+2 -> 3 | correct: better 5 ['L14', 'L16', 'L4', 'L7', 'Q1'] | worse 0 | same 34
+quotes not found exactly: 154 of 418 | judge tokens in 235,595, out 42,486
+```
+**Did the re-ranker help?** On the 39 `dev` questions, yes: correct answers 31 to 36 (5 better, 0 worse; sign test p about 0.06, just short of 0.05), no refusal of an answerable question left, all answers given judged faithful, at about +0.6 s median for the search. **Do not read the p95 columns:** 6 of 119 answer calls took over 20 s (up to 65 s) because of free-tier timeouts and retries. Hybrid search cut the refusals from 7 to 2 but left the correct answers at 31; query rewriting did not help. Full table, questions that changed and limits: `testing-results.md`, section F2.
+
+**Calls:** about 119 answer requests and 220 judge requests (both within the free daily limits), plus retries after timeouts and 503 errors.
+
+**Task 4 is done for the development questions.** Not done: the held-out questions (one run, at the end), and the six `dev` questions with no answer.
+
+## Task 5, step 1: one file with the results and my decisions
+
+[`decisions-to-take.md`](decisions-to-take.md) holds the results (search, answers, time, the Cohere terms) and each decision with options, evidence and a suggestion: D1 hybrid search by default, D2 the re-ranker by default, D3 query rewriting, D4 freezing the judge, D5 the held-out run, D6 working rules, D7 the smoke check; and five open points (C21, how the labels were made, the public scoring sheets, the commit, the Day 15 branch). `decisions.md` is **not** changed yet: the entries 64 onward are written after I fill the file in.
+
+## Task 5, step 2: my decisions, and what changed because of them
+
+I filled in `decisions-to-take.md`: D1 hybrid default (approve), D2 re-ranker off with the gain recorded (option A), D3 rewriting off, D4 judge frozen, D5 held-out run once (not run yet), D6 rules, D7 smoke check.
+
+- **C21 relabelled.** My written rule fails an answer only for a missing key point or a false statement. C21 and C01 both have one extra sentence that is not in the sources and is not shown to be false (`LangChain ... splitters`; `public leaderboard`). C01 was `pass`, C21 was `fail`; I changed C21 to `pass`. The judge's verdicts are unchanged (saved in `scripts/results/day14_calibration_round1.json`); the recomputed numbers are in `scripts/results/day14_calibration_round1_relabelled.json`.
+
+| Check | Before | After |
+|---|---|---|
+| correctness | 28 of 30, kappa 0.87 (me fail / judge pass: 2) | **29 of 30, kappa 0.93** (me fail / judge pass: 1, C04) |
+| faithfulness | 29 of 30, kappa 0.93 | 29 of 30, kappa 0.93 |
+
+  The change made the judge look better, and it came after I saw its verdict; the rule was written before labelling, which is why I used it. This is a limit and I say so in entry 66.
+- **Labelling:** whether anything helped me while I labelled is not written down yet. Only I can say; if something helped, the 29 and 29 are inflated and the calibration is repeated on fresh items.
+- **Sheets:** `calibration/NOTICE.md` lists the licences (textbook CC BY-NC-SA 4.0, papers CC BY 4.0 and CC0 1.0, FastAPI and Pydantic MIT) and a line in each sheet points to it. The repository has no licence file. Not legal advice.
+- **`decisions.md`:** entries 64 to 71 written (new section "Day 14"). Entry 72 waits for the held-out run. The hybrid default in `core/config.py` is not changed yet.
