@@ -64,6 +64,11 @@ class FakeOpenObservation:
             raise RuntimeError("update broke")
         self.record.setdefault("updates", []).append(fields)
 
+    def score(self, **fields: Any) -> None:
+        if self.fail_update:
+            raise RuntimeError("score broke")
+        self.record.setdefault("scores", []).append(fields)
+
     def end(self) -> None:
         if self.fail_end:
             raise RuntimeError("end broke")
@@ -338,3 +343,13 @@ def test_clip_cuts_long_text_and_can_hide_it_completely() -> None:
     cut = Tracer(None, max_chars=100).clip("x" * 130)
     assert cut.startswith("x" * 100) and cut.endswith("[... 30 more characters]")
     assert Tracer(None, record_prompts=False).clip("secret text") == "[11 characters, not recorded]"
+
+
+def test_a_score_goes_to_the_span_and_a_failure_of_it_is_ignored() -> None:
+    client = FakeClient()
+    span = Tracer(client).start("x")
+    span.score(name="refusal", value=1.0, data_type="BOOLEAN")
+    assert client.spans[0]["scores"] == [{"name": "refusal", "value": 1.0, "data_type": "BOOLEAN"}]
+    broken = Tracer(FakeClient(fail_update=True)).start("x")
+    broken.score(name="refusal", value=0.0)
+    Tracer(None).start("x").score(name="refusal", value=0.0)

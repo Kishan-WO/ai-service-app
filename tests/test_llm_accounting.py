@@ -12,6 +12,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 from ai_service.core.config import ModelPrice, Settings
 from ai_service.core.tracing import Tracer
 from ai_service.db.models import LLMCall
+from ai_service.services.ask_service import NO_ANSWER
 from ai_service.services.llm_accounting import AccountingClient, DbCallRecorder, LLMCallRecord
 from ai_service.services.llm_cost import compute_cost
 from ai_service.services.llm_types import (
@@ -340,3 +341,65 @@ async def test_a_broken_trace_never_breaks_the_call(monkeypatch: pytest.MonkeyPa
     answer = LLMResponse("ok", "stop", Usage(1, 1), "m", "hosted")
     result = await AccountingClient(Scripted([answer]), prices=PRICES).generate(REQUEST)
     assert result.text == "ok"
+
+
+# ---------- the refusal score of /ask (Day 15)
+
+
+async def stream_answer(
+    monkeypatch: pytest.MonkeyPatch, text: str, feature: str = "ask", operation: str = "stream"
+) -> FakeClient:
+    traces = trace_with(monkeypatch)
+    request = LLMRequest([ChatMessage("user", "hi")], context=CallContext(feature=feature))
+    if operation == "stream":
+        events = [StreamStart("m", "hosted"), TextDelta(text), Finish("stop", Usage(10, 5))]
+        client = AccountingClient(Scripted([events]), prices=PRICES)
+        _ = [e async for e in client.stream(request)]
+    else:
+        answer = LLMResponse(text, "stop", Usage(10, 5), "m", "hosted")
+        await AccountingClient(Scripted([answer]), prices=PRICES).generate(request)
+    return traces
+
+
+REFUSAL_SCORE = {"name": "refusal", "value": 1.0, "data_type": "BOOLEAN"}
+
+
+async def test_the_refusal_sentence_scores_yes(monkeypatch: pytest.MonkeyPatch) -> None:
+    traces = await stream_answer(monkeypatch, NO_ANSWER)
+    assert traces.spans[0]["scores"] == [REFUSAL_SCORE]
+
+
+async def test_the_sentence_with_spaces_around_it_is_still_a_refusal(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    traces = await stream_answer(monkeypatch, f"  {NO_ANSWER}  ")
+    assert traces.spans[0]["scores"] == [REFUSAL_SCORE]
+
+
+async def test_an_answer_scores_no(monkeypatch: pytest.MonkeyPatch) -> None:
+    traces = await stream_answer(monkeypatch, "An origin has three parts. [1]")
+    assert traces.spans[0]["scores"] == [{**REFUSAL_SCORE, "value": 0.0}]
+
+
+async def test_an_answer_that_only_contains_the_sentence_is_not_a_refusal(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    traces = await stream_answer(monkeypatch, f"{NO_ANSWER} But the sources mention CORS.")
+    assert traces.spans[0]["scores"] == [{**REFUSAL_SCORE, "value": 0.0}]
+
+
+async def test_other_features_and_the_rewrite_call_have_no_refusal_score(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    chat = await stream_answer(monkeypatch, NO_ANSWER, feature="chat")
+    rewrite = await stream_answer(monkeypatch, NO_ANSWER, operation="generate")
+    assert "scores" not in chat.spans[0] and "scores" not in rewrite.spans[0]
+
+
+async def test_a_failed_answer_has_no_refusal_score(monkeypatch: pytest.MonkeyPatch) -> None:
+    traces = trace_with(monkeypatch)
+    request = LLMRequest([ChatMessage("user", "hi")], context=CallContext(feature="ask"))
+    client = AccountingClient(Scripted([[RateLimitedError("429")]]), prices=PRICES)
+    with pytest.raises(RateLimitedError):
+        _ = [e async for e in client.stream(request)]
+    assert "scores" not in traces.spans[0]

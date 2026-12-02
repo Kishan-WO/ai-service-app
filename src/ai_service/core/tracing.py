@@ -52,6 +52,19 @@ class OpenSpan(Span):
     """A span that is ended by hand, for work that does not fit in a `with` block (a streamed
     answer: the block would end at the first byte, and a context cannot be held across it)."""
 
+    def __init__(self, inner: Any | None = None) -> None:
+        super().__init__(inner)
+        self.meta: dict[str, Any] = {}  # what the code that made the span wants to remember
+
+    def score(self, *, name: str, value: float, data_type: str = "NUMERIC") -> None:
+        """A score on this span, for example a yes or no (data_type BOOLEAN: 1 or 0)."""
+        if self._inner is None:
+            return
+        try:
+            self._inner.score(name=name, value=value, data_type=data_type)
+        except Exception:
+            warn_once("score of a span")
+
     def end(self) -> None:
         if self._inner is None:
             return

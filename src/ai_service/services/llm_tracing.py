@@ -17,7 +17,7 @@ def start_generation(*, backend: str, model: str, operation: str, request: LLMRe
         return OpenSpan(None)
     try:
         context = request.context
-        return tracer.start(
+        span = tracer.start(
             f"llm {operation}",
             as_type="generation",
             model=model,
@@ -31,6 +31,8 @@ def start_generation(*, backend: str, model: str, operation: str, request: LLMRe
             },
             version=context.prompt_version,
         )
+        span.meta = {"feature": context.feature, "operation": operation}
+        return span
     except Exception:
         warn_once("start of a model span")
         return OpenSpan(None)
@@ -72,9 +74,25 @@ def end_generation(
             fields["level"] = "ERROR" if error_type else "WARNING"
             fields["status_message"] = error_type or status
         span.update(**fields)
+        _score_refusal(span, status, output)
     except Exception:
         warn_once("end of a model span")
     span.end()
+
+
+def _score_refusal(span: OpenSpan, status: str, output: str | None) -> None:
+    """A yes or no score `refusal` on each answer of /ask: is it the refusal sentence?
+
+    Only the streamed answer counts (the rewrite of a follow-up question is another call of
+    the same feature), and only when the call finished: a failed call has no answer.
+    """
+    if status != "ok" or output is None:
+        return
+    if span.meta.get("feature") != "ask" or span.meta.get("operation") != "stream":
+        return
+    from ai_service.services.ask_service import NO_ANSWER  # here: ask_service imports the llm layer
+
+    span.score(name="refusal", value=float(output.strip() == NO_ANSWER), data_type="BOOLEAN")
 
 
 def now() -> datetime:
