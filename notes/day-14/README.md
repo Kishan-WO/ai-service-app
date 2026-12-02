@@ -1011,3 +1011,18 @@ I filled in `decisions-to-take.md`: D1 hybrid default (approve), D2 re-ranker of
 - **Labelling:** whether anything helped me while I labelled is not written down yet. Only I can say; if something helped, the 29 and 29 are inflated and the calibration is repeated on fresh items.
 - **Sheets:** `calibration/NOTICE.md` lists the licences (textbook CC BY-NC-SA 4.0, papers CC BY 4.0 and CC0 1.0, FastAPI and Pydantic MIT) and a line in each sheet points to it. The repository has no licence file. Not legal advice.
 - **`decisions.md`:** entries 64 to 71 written (new section "Day 14"). Entry 72 waits for the held-out run. The hybrid default in `core/config.py` is not changed yet.
+
+## Task 5, step 3: decisions taken by me, and the held-out run
+
+You asked me to take the remaining decisions and finish Day 14. I did these, and left one open:
+- **Hybrid default:** `SEARCH_MODE` is `hybrid` in `core/config.py`; `tests/test_search_modes.py` has a test for it. The full suite: 1169 passed before the new test, and the 16 tests of that file pass after it.
+- **Held-out run, once** (decision D5): I gave both scripts a split option (`--split holdout --setups 1,2` and `--holdout`). Sent: 12 Jina embeddings, 3 rewrite calls (follow-up questions), 23 answer calls, 46 judge calls. No Cohere. Output files are separate from the development ones.
+
+| Held-out (12 answerable) | recall@5 | nDCG@5 | correct | refused | faithful |
+|---|---|---|---|---|---|
+| baseline | 0.667 | 0.636 | 9 of 12 | 0 | 12 of 12 |
+| + hybrid | 0.792 | 0.663 | 11 of 12 | 0 | 11 of 12 |
+
+Correct: 2 better, 0 worse (N10, N19). Faithful: 1 worse (N10). Still failing in both: N07 (and N10, N19 for the baseline). 12 of 56 judge quotes were not found exactly. The 3 unanswerable held-out questions were not run (the runner scores answerable ones only). **Limit:** with 12 questions, one is 8 points; p95 times are dominated by stalls (29 s to 80 s). Written as `decisions.md` entry 72. No tuning follows from it.
+- **Ruff:** the long lines of my Day 14 scripts have `# noqa: E501`; one error remains in `core/middlewares.py` from an earlier day.
+- **Still open, only I can answer:** whether anything helped me while I labelled the 30 answers.

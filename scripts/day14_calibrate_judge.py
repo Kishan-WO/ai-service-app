@@ -149,7 +149,7 @@ async def main(round_number: int, send: bool) -> None:
         )
         r = results[check]
         print(
-            f"\n{check}: agrees {r['agree']}/{r['answers']} = {r['agreement']:.1%} | kappa {r['kappa']}"
+            f"\n{check}: agrees {r['agree']}/{r['answers']} = {r['agreement']:.1%} | kappa {r['kappa']}"  # noqa: E501
             f" | judge errors {r['judge_errors']}"
         )
         print(f"  {r['table']}")
@@ -162,7 +162,7 @@ async def main(round_number: int, send: bool) -> None:
             v = verdicts[f"{c} {check}"]
             if v["verdict"] != labels[c][check]:
                 print(
-                    f"  DIFFERS {c}: me {labels[c][check]}, judge {v['verdict']} | {v['error'] or v['reason']}"
+                    f"  DIFFERS {c}: me {labels[c][check]}, judge {v['verdict']} | {v['error'] or v['reason']}"  # noqa: E501
                 )
     used = [v["usage"] for v in verdicts.values() if v["usage"]]
     unverified = sum(len(v["unverified_quotes"]) for v in verdicts.values())

@@ -1,7 +1,8 @@
 """Day 14, task 4, the answer half: answers and judge verdicts for the four setups.
 
-    uv run python scripts/day14_generation_eval.py            what it would send (database read only)
+    uv run python scripts/day14_generation_eval.py            shows what it would send
     uv run python scripts/day14_generation_eval.py --send     REAL model and REAL judge
+    add --holdout for the held-out questions (the retrieval file day14_retrieval_holdout.json)
 
 Input: scripts/results/day14_retrieval_dev.json (the first 5 results of each setup, as the app
 uses 5) and the golden dataset. It rebuilds the numbered sources from the database (read only)
@@ -44,9 +45,16 @@ from ai_service.services.llm_cost import compute_cost
 from ai_service.services.llm_types import ChatMessage, LLMRequest, Usage
 
 ROOT = Path(__file__).resolve().parents[1]
-RETRIEVAL = ROOT / "scripts" / "results" / "day14_retrieval_dev.json"
-OUT = ROOT / "scripts" / "results" / "day14_generation_dev.json"
-ANSWERS = ROOT / ".eval-cache" / "day14" / "task4" / "answers.json"
+SPLIT = "holdout" if "--holdout" in sys.argv else "dev"
+RETRIEVAL = ROOT / "scripts" / "results" / f"day14_retrieval_{SPLIT}.json"
+OUT = ROOT / "scripts" / "results" / f"day14_generation_{SPLIT}.json"
+ANSWERS = (
+    ROOT
+    / ".eval-cache"
+    / "day14"
+    / "task4"
+    / ("answers.json" if SPLIT == "dev" else f"answers_{SPLIT}.json")  # noqa: E501
+)
 TENANT = uuid.UUID("beb99e9d-a673-4112-8a37-635f6c30e3e9")  # Day 11 Corpus
 SOURCES_SENT = 5  # what /ask sends by default
 JUDGE_MODEL = "gemini-3.5-flash-lite"
@@ -121,7 +129,7 @@ async def main(send: bool) -> None:
     assert not retrieval["rehearsal"], "the retrieval file is a rehearsal"
     items = {i.id: i for i in load_golden(ROOT / "evals" / "golden.jsonl")}
     assert all(
-        items[r["id"]].split == "dev" for rows in retrieval["questions"].values() for r in rows
+        items[r["id"]].split == SPLIT for rows in retrieval["questions"].values() for r in rows
     )
     places = {
         (d, i)
@@ -137,13 +145,13 @@ async def main(send: bool) -> None:
     asked = sum(len(v) for v in by_setup.values())
     to_answer = [k for k in prompts if k not in answers]
     print(
-        f"setups: {len(by_setup)} | questions: {asked // len(by_setup)} each | answers needed: {asked}"
+        f"setups: {len(by_setup)} | questions: {asked // len(by_setup)} each | answers needed: {asked}"  # noqa: E501
     )
     print(
-        f"different prompts (the others share a call): {len(prompts)} | already answered: {len(prompts) - len(to_answer)}"
+        f"different prompts (the others share a call): {len(prompts)} | already answered: {len(prompts) - len(to_answer)}"  # noqa: E501
     )
     print(
-        f"answer calls to send: {len(to_answer)} to the answer model; judge calls: at most {2 * len(prompts)} (an exact refusal needs none)"
+        f"answer calls to send: {len(to_answer)} to the answer model; judge calls: at most {2 * len(prompts)} (an exact refusal needs none)"  # noqa: E501
     )
     if not send:
         print("nothing sent (add --send)")
@@ -236,7 +244,7 @@ def report(
     table: dict[str, Any] = {}
     per_question: dict[str, list[QuestionScore]] = {}
     print(
-        "\nsetup          n  recall@5 nDCG@5 | refused  correct  faithful (of judged) errors | usd/query  ms median  ms p95"
+        "\nsetup          n  recall@5 nDCG@5 | refused  correct  faithful (of judged) errors | usd/query  ms median  ms p95"  # noqa: E501
     )
     for setup, keys in by_setup.items():
         rows = {r["id"]: r for r in retrieval["questions"][setup]}
@@ -276,7 +284,7 @@ def report(
         }
         t = table[setup]
         print(
-            f"{setup:<13}{n:>3}  {t['recall@5']:>8.3f} {t['ndcg@5']:>6.3f} | {len(refused):>7}  {t['correct_pass']:>3}/{n}   {t['faithful_pass']:>3}/{len(faithful)}            {t['correct_errors'] + t['faithful_errors']:>3}  | "
+            f"{setup:<13}{n:>3}  {t['recall@5']:>8.3f} {t['ndcg@5']:>6.3f} | {len(refused):>7}  {t['correct_pass']:>3}/{n}   {t['faithful_pass']:>3}/{len(faithful)}            {t['correct_errors'] + t['faithful_errors']:>3}  | "  # noqa: E501
             f"{(t['usd_per_query'] or 0):>9.5f}  {t['median_ms']:>9} {t['p95_ms']:>7}"
         )
         per_question[setup] = [
@@ -317,7 +325,7 @@ def report(
     statements = sum(sum(s["supported"] for s in v["statements"]) for v in verdicts.values())
     used = [v["usage"] for v in verdicts.values() if v["usage"]]
     print(
-        f"\njudge calls: {len(verdicts)} | quotes not found exactly: {unverified} of {statements} | tokens in {sum(u['input_tokens'] + u['cache_read_tokens'] for u in used):,}, out {sum(u['output_tokens'] for u in used):,}"
+        f"\njudge calls: {len(verdicts)} | quotes not found exactly: {unverified} of {statements} | tokens in {sum(u['input_tokens'] + u['cache_read_tokens'] for u in used):,}, out {sum(u['output_tokens'] for u in used):,}"  # noqa: E501
     )
     OUT.write_text(
         json.dumps(
@@ -332,4 +340,5 @@ def report(
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--send", action="store_true")
+    parser.add_argument("--holdout", action="store_true", help="the held-out split, once")
     asyncio.run(main(parser.parse_args().send))

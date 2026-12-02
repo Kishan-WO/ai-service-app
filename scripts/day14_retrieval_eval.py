@@ -399,12 +399,20 @@ def main() -> None:
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--send", action="store_true")
     mode.add_argument("--rehearse", metavar="OUT")
+    parser.add_argument("--split", choices=["dev", "holdout"], default="dev")
+    parser.add_argument(
+        "--setups", help="comma-separated numbers of the setups to run, for example 1,2"
+    )
     args = parser.parse_args()
-    items = [i for i in load_golden(ROOT / "evals" / "golden.jsonl") if i.split == "dev"]
+    if args.setups:
+        wanted = set(args.setups.split(","))
+        for name in [n for n in SETUPS if n.split()[0] not in wanted]:
+            del SETUPS[name]
+    items = [i for i in load_golden(ROOT / "evals" / "golden.jsonl") if i.split == args.split]
     answerable = [i for i in items if i.answerable]
     follow_ups = sum(bool(i.history) for i in answerable)
     print(
-        f"dev questions: {len(items)} | with a retrieval score: {len(answerable)} | "
+        f"{args.split} questions: {len(items)} | setups: {list(SETUPS)} | with a retrieval score: {len(answerable)} | "  # noqa: E501
         f"follow-ups among them: {follow_ups}"
     )
     if args.rehearse:
@@ -414,17 +422,23 @@ def main() -> None:
         asyncio.run(
             run(
                 items,
-                ROOT / "scripts" / "results" / "day14_retrieval_dev.json",
+                ROOT / "scripts" / "results" / f"day14_retrieval_{args.split}.json",
                 False,
-                ROOT / ".eval-cache" / "day14" / "task4" / "cache.json",
+                ROOT
+                / ".eval-cache"
+                / "day14"
+                / "task4"
+                / ("cache.json" if args.split == "dev" else f"cache_{args.split}.json"),
             )
         )
     else:
-        rewrites = len(answerable) - follow_ups
+        uses_rewrite = any(s["rewrite"] for s in SETUPS.values())
+        rewrites = (len(answerable) - follow_ups) if uses_rewrite else 0
+        reranks = len(answerable) * sum(bool(s["rerank"]) for s in SETUPS.values())
         print(
             f"at most: {len(answerable) + rewrites} question embeddings | "
             f"{follow_ups + rewrites} calls to the rewriting model | "
-            f"{2 * len(answerable)} re-rankings"
+            f"{reranks} re-rankings"
         )
         print("nothing sent (add --send)")
 

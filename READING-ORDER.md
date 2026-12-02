@@ -9,7 +9,7 @@ This branch is the project at **Day 14**: the RAG system, plus the tools to **me
 | 2. Retrieval scores | hit, recall@k, precision@k, MRR and nDCG, matched on document and text, with unit tests |
 | 3. Judge | correctness and faithfulness with a model, refusals by code; against my 30 labels it agreed on 28 and 29 |
 | 4. Four setups | the scoring code is done; the retrieval runner ran on the real services for the 39 answerable development questions. The re-ranker raised recall@5 from 0.699 to 0.786 and nDCG@5 from 0.578 to 0.680, at +0.6 s median and +0.9 s p95; query rewriting did not help. The answers were judged too: correct 31, 31, 36 and 35 of 39 for the four setups (the re-ranker: 5 better, 0 worse). Development questions only; the held-out 15 were not run |
-| 5. `decisions.md` | entries 64 to 71 written from my decisions in `notes/day-14/decisions-to-take.md` (hybrid default; re-ranker off, gain recorded; rewriting off; judge frozen). Entry 72 (held-out result) waits for the held-out run |
+| 5. `decisions.md` | entries 64 to 71 written from my decisions in `notes/day-14/decisions-to-take.md` (hybrid default; re-ranker off, gain recorded; rewriting off; judge frozen). Entry 72 is the held-out run (12 answerable questions, baseline against hybrid: correct 9 to 11 of 12; a sanity check, not a score) |
 | 6. Smoke check | test data, script, baseline and a one-command local runner (`scripts/run_smoke_eval.ps1`). It was stable and failed on three deliberate breaks of search. The GitHub workflow ran once (commit `c3abf1b`) and passed, in about 28 seconds |
 
 The limits of each result are in `notes/day-14/testing-results.md`.
@@ -55,7 +55,7 @@ uv run pytest -q                    # the last full run: 1169 passed
 
 ## Not done or not proved
 - "Did the re-ranker help?" is answered in `testing-results.md`, section F, for the development questions only, in one run. The held-out 15 questions were not run.
-- The held-out run (decided, not yet run), and the default change for hybrid search in `core/config.py` (decided, not yet made). The answer times in the table are dominated by a few stalled free-tier calls.
+- The held-out run was done once, on the 12 answerable questions only, for the baseline and hybrid; its limits are in `decisions.md` entry 72. The answer times in the table are dominated by a few stalled free-tier calls.
 - The GitHub workflow (`.github/workflows/smoke-eval.yml`) ran once and passed. It now runs on every push to a branch that has the file. Its numbers equal the baseline. I did not check that it fails on GitHub when search is broken (that was done locally).
 - The judge was checked on 30 answers, in one run, with my labels. I changed my label C21 (correct) from fail to pass because it broke my own written rule; agreement is now 29 of 30 on both checks. Whether anything helped me while labelling is not settled; if it did, the calibration must be repeated on fresh items.
 - The judge's supporting quotes often do not match the sources exactly; the check for this is too strict.
