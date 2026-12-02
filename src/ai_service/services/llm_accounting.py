@@ -10,6 +10,7 @@ import time
 import uuid
 from collections.abc import AsyncGenerator, Mapping
 from dataclasses import dataclass
+from datetime import datetime
 from decimal import Decimal
 from typing import Any, Protocol
 
@@ -17,8 +18,10 @@ import anyio
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from ai_service.core.config import ModelPrice
+from ai_service.core.tracing import OpenSpan
 from ai_service.db.models.llm_call import CALL_CANCELLED, CALL_ERROR, CALL_OK, LLMCall
 from ai_service.services.llm_cost import compute_cost
+from ai_service.services.llm_tracing import end_generation, now, start_generation
 from ai_service.services.llm_types import (
     Finish,
     LLMClient,
@@ -26,6 +29,7 @@ from ai_service.services.llm_types import (
     LLMRequest,
     LLMResponse,
     StreamEvent,
+    TextDelta,
     Usage,
 )
 
@@ -128,14 +132,22 @@ class AccountingClient:
 
     async def stream(self, request: LLMRequest) -> AsyncGenerator[StreamEvent]:
         started = time.perf_counter()
+        trace = start_generation(
+            backend=self.backend, model=self._inner.model, operation="stream", request=request
+        )
         events = self._inner.stream(request)
         status, error_type = CALL_OK, None
         finish: Finish | None = None
         model = self._inner.model
+        answer: list[str] = []
+        first_token_at: datetime | None = None
         try:
             async for event in events:
                 if isinstance(event, Finish):
                     finish = event
+                elif isinstance(event, TextDelta):
+                    answer.append(event.text)
+                    first_token_at = first_token_at or now()
                 yield event
         except LLMError as exc:
             status, error_type = CALL_ERROR, exc.kind
@@ -157,12 +169,18 @@ class AccountingClient:
                     model=model,
                     stop_reason=finish.stop_reason if finish else None,
                     usage=finish.usage if finish else None,
+                    trace=trace,
+                    output="".join(answer),
+                    first_token_at=first_token_at,
                 )
 
     # ---------- shared
 
     async def _timed(self, operation: str, request: LLMRequest, call: Any) -> LLMResponse:
         started = time.perf_counter()
+        trace = start_generation(
+            backend=self.backend, model=self._inner.model, operation=operation, request=request
+        )
         try:
             response: LLMResponse = await call()
         except LLMError as exc:
@@ -173,6 +191,7 @@ class AccountingClient:
                 status=CALL_ERROR,
                 error_type=exc.kind,
                 model=self._inner.model,
+                trace=trace,
             )
             raise
         except asyncio.CancelledError:
@@ -183,6 +202,7 @@ class AccountingClient:
                     started,
                     status=CALL_CANCELLED,
                     model=self._inner.model,
+                    trace=trace,
                 )
             raise
         await self._finish(
@@ -193,6 +213,8 @@ class AccountingClient:
             model=response.model,
             stop_reason=response.stop_reason,
             usage=response.usage,
+            trace=trace,
+            output=response.text,
         )
         return response
 
@@ -207,9 +229,24 @@ class AccountingClient:
         error_type: str | None = None,
         stop_reason: str | None = None,
         usage: Usage | None = None,
+        trace: OpenSpan | None = None,
+        output: str | None = None,
+        first_token_at: datetime | None = None,
     ) -> None:
         latency_ms = round((time.perf_counter() - started) * 1000, 1)
         cost = compute_cost(usage, self._prices.get(model))
+        if trace is not None:
+            end_generation(
+                trace,
+                status=status,
+                model=model,
+                error_type=error_type,
+                stop_reason=stop_reason,
+                usage=usage,
+                cost=cost,
+                output=output,
+                first_token_at=first_token_at,
+            )
         context = request.context
         record = LLMCallRecord(
             request_id=context.request_id,

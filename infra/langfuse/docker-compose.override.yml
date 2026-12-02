@@ -1,0 +1,16 @@
+# Mine, not Langfuse's: the host ports of my PC. Langfuse's own compose file is not edited.
+# Everything is bound to 127.0.0.1, so no other device can reach it.
+services:
+  langfuse-web:
+    ports: !override
+      - 127.0.0.1:3001:3000    # 3000 is my ai-service front end
+  minio:
+    ports: !override
+      - 127.0.0.1:9090:9000
+      - 127.0.0.1:9091:9001
+  redis:
+    ports: !override
+      - 127.0.0.1:6390:6379    # 6379 is used by another Redis on my PC
+  postgres:
+    ports: !override
+      - 127.0.0.1:5442:5432    # 5432 is my local PostgreSQL

@@ -2,7 +2,7 @@
 
 import logging
 
-from fastapi import APIRouter, Request, Response
+from fastapi import APIRouter, Depends, Request, Response
 from fastapi.responses import StreamingResponse
 
 from ai_service.api.deps import (
@@ -14,6 +14,7 @@ from ai_service.api.deps import (
     RerankerDep,
     SessionFactory,
     VectorStoreDep,
+    trace_user,
 )
 from ai_service.core.exceptions import LLMUnavailableError
 from ai_service.schemas.ask import AskRequest
@@ -33,7 +34,7 @@ from ai_service.services.search_service import embed_query
 
 logger = logging.getLogger("ai_service.ask")
 
-router = APIRouter(prefix="/ask", tags=["ask"])
+router = APIRouter(prefix="/ask", tags=["ask"], dependencies=[Depends(trace_user)])
 
 
 @router.post(
