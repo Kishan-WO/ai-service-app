@@ -8,8 +8,9 @@ import asyncio
 import logging
 from collections.abc import Sequence
 from dataclasses import dataclass
-from typing import Protocol
+from typing import Any, Protocol
 
+from ai_service.core.tracing import traced
 from ai_service.schemas.search import SearchResultItem
 
 logger = logging.getLogger("ai_service.rerank")
@@ -47,7 +48,44 @@ def _in_new_order(
         raise ValueError("a position that was not sent")
     return [candidates[item.index].model_copy(update={"score": item.score}) for item in ranked]
 
+def _rerank_start(
+    reranker: Reranker | None,
+    question: str,
+    candidates: Sequence[SearchResultItem],
+    *,
+    limit: int,
+    timeout: float,
+) -> dict[str, Any]:
+    return {
+        "input": {"query": question, "candidates": [_trace_item(c) for c in candidates]},
+        "metadata": {
+            "reranker": type(reranker).__name__ if reranker else "none",
+            "limit": limit,
+            "timeout_seconds": timeout,
+        },
+    }
 
+
+def _trace_item(item: SearchResultItem) -> dict[str, Any]:
+    """Ids and the score only: the text of a chunk never goes into a trace."""
+    return {
+        "chunk_id": str(item.id),
+        "document_id": str(item.document_id),
+        "chunk_index": item.chunk_index,
+        "score": round(item.score, 4),
+    }
+
+
+@traced(
+    "rerank",
+    start=_rerank_start,
+    finish=lambda outcome: {
+        "output": {
+            "reranked": outcome.reranked,
+            "results": [_trace_item(r) for r in outcome.results],
+        }
+    },
+)
 async def rerank(
     reranker: Reranker | None,
     question: str,
