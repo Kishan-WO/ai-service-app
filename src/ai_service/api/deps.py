@@ -1,6 +1,7 @@
 """Shared FastAPI dependencies. The tenant always comes from the authenticated user."""
 
 import uuid
+from collections.abc import AsyncGenerator
 from typing import Annotated
 
 import httpx
@@ -12,6 +13,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 from ai_service.core.config import Settings, get_settings
 from ai_service.core.exceptions import NotAuthenticatedError, RerankerNotConfiguredError
 from ai_service.core.security import decode_access_token
+from ai_service.core.tracing import get_tracer
 from ai_service.db.models import User
 from ai_service.db.session import async_session_factory, get_db_session
 from ai_service.services import bge_rerank
@@ -57,6 +59,24 @@ async def get_current_user(
 
 
 CurrentUser = Annotated[User, Depends(get_current_user)]
+
+async def trace_user(request: Request, user: CurrentUser) -> AsyncGenerator[None]:
+    """Day 15: puts the user (and the conversation, if the body names one) on every span of
+    the request. A dependency with `yield` is left only when the response is finished, so a
+    streamed answer is inside it."""
+    conversation = None
+    try:
+        body = await request.json()  # the body is read already: this does not read it again
+        conversation = body.get("conversation_id") if isinstance(body, dict) else None
+    except Exception:
+        pass  # no JSON body: no conversation to name
+    with get_tracer().attributes(
+        user_id=str(user.id),
+        session_id=str(conversation) if conversation else None,
+        tags=[request.url.path.rstrip("/").rsplit("/", 1)[-1]],
+        metadata={"tenant_id": str(user.tenant_id)},
+    ):
+        yield
 
 
 def get_http_client(request: Request) -> httpx.AsyncClient:

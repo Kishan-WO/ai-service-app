@@ -12,6 +12,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from ai_service.core.config import Settings
 from ai_service.core.exceptions import AppError
+from ai_service.core.tracing import traced
 from ai_service.db.models import Chunk
 from ai_service.schemas.search import SearchResultItem
 
@@ -31,7 +32,15 @@ class EmbeddingServiceError(AppError):
     code = "EMBEDDING_SERVICE_ERROR"
     message = "The embedding service failed. Please try again."
 
-
+@traced(
+    "embedding",
+    as_type="embedding",
+    start=lambda query, http_client, settings: {
+        "input": query,
+        "model": settings.JINA_EMBEDDING_MODEL,
+    },
+    finish=lambda vector: {"output": {"dimensions": len(vector)}},
+)
 async def embed_query(
     query: str,
     http_client: httpx.AsyncClient,

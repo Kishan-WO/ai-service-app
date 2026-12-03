@@ -4,9 +4,9 @@ import logging
 import time
 from typing import cast
 
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, Depends, Request
 
-from ai_service.api.deps import CurrentUser, DbSession, Llm
+from ai_service.api.deps import CurrentUser, DbSession, Llm, trace_user
 from ai_service.core.middlewares import request_id_of
 from ai_service.schemas.extract import Enquiry, ExtractMeta, ExtractRequest, ExtractResponse
 from ai_service.services import extract_service
@@ -14,7 +14,7 @@ from ai_service.services.llm_types import Backend, CallContext
 
 logger = logging.getLogger("ai_service.extract")
 
-router = APIRouter(prefix="/extract", tags=["extract"])
+router = APIRouter(prefix="/extract", tags=["extract"], dependencies=[Depends(trace_user)])
 
 
 @router.post("", response_model=ExtractResponse)

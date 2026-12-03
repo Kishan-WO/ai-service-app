@@ -10,7 +10,9 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from ai_service.core.config import ModelPrice, Settings
+from ai_service.core.tracing import Tracer
 from ai_service.db.models import LLMCall
+from ai_service.services.ask_service import NO_ANSWER
 from ai_service.services.llm_accounting import AccountingClient, DbCallRecorder, LLMCallRecord
 from ai_service.services.llm_cost import compute_cost
 from ai_service.services.llm_types import (
@@ -26,6 +28,7 @@ from ai_service.services.llm_types import (
 )
 
 from .test_llm_wrappers import Scripted
+from .test_tracing import FakeClient
 
 PRICES = {"m": ModelPrice(input=0.25, output=1.5, cache_read=0.025)}
 CONTEXT = CallContext(request_id="req-1", tenant_id=str(uuid.uuid4()), feature="chat")
@@ -216,3 +219,187 @@ async def test_the_database_recorder_saves_one_row(
         0,
     )
     assert row.cost_usd == Decimal("0.000012")
+
+
+# ---------- the span of each call in Langfuse (Day 15)
+
+
+def trace_with(monkeypatch: pytest.MonkeyPatch, **tracer_settings: Any) -> FakeClient:
+    traces = FakeClient()
+    monkeypatch.setattr(
+        "ai_service.services.llm_tracing.get_tracer", lambda: Tracer(traces, **tracer_settings)
+    )
+    return traces
+
+
+async def test_a_call_makes_a_generation_span_with_prompt_answer_tokens_and_cost(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    traces = trace_with(monkeypatch)
+    request = LLMRequest(
+        [ChatMessage("system", "Be short."), ChatMessage("user", "hi")],
+        context=CallContext(feature="ask", prompt_name="ask", prompt_version="v2"),
+    )
+    answer = LLMResponse("ok", "stop", Usage(1000, 500, 2000), "m", "hosted")
+    await AccountingClient(Scripted([answer]), prices=PRICES).generate(request)
+
+    (span,) = traces.spans
+    start = span["start"]
+    assert (start["name"], start["as_type"], start["model"]) == ("llm generate", "generation", "m")
+    assert start["input"] == [
+        {"role": "system", "content": "Be short."},
+        {"role": "user", "content": "hi"},
+    ]
+    assert start["version"] == "v2" and start["metadata"]["prompt_name"] == "ask"
+    (done,) = span["updates"]
+    assert done["output"] == "ok"
+    assert (
+        done["usage_details"]["input"] == 1000 and done["usage_details"]["cache_read_input"] == 2000
+    )
+    assert done["cost_details"] == {"total": 0.00105}
+    assert "level" not in done and span["ended"] is True
+
+
+async def test_a_failed_call_ends_its_span_with_the_error_kind_only(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    traces = trace_with(monkeypatch)
+    with pytest.raises(RateLimitedError):
+        await AccountingClient(
+            Scripted([RateLimitedError("429 for key sk-secret")]), prices=PRICES
+        ).generate(REQUEST)
+    (span,) = traces.spans
+    (done,) = span["updates"]
+    assert done["level"] == "ERROR" and done["status_message"] == RateLimitedError("x").kind
+    assert "sk-secret" not in str(span) and span["ended"] is True
+
+
+async def test_a_retry_is_one_more_span(monkeypatch: pytest.MonkeyPatch) -> None:
+    traces = trace_with(monkeypatch)
+    client = AccountingClient(
+        Scripted([RateLimitedError("429"), LLMResponse("ok", "stop", None, "m", "hosted")]),
+        prices=PRICES,
+    )
+    with pytest.raises(RateLimitedError):
+        await client.generate(REQUEST)
+    await client.generate(REQUEST)
+    assert [s["start"]["name"] for s in traces.spans] == ["llm generate", "llm generate"]
+    assert [s["ended"] for s in traces.spans] == [True, True]
+
+
+async def test_a_stream_span_has_the_whole_answer_and_the_time_of_the_first_token(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    traces = trace_with(monkeypatch)
+    events = [
+        StreamStart("m", "hosted"),
+        TextDelta("Hel"),
+        TextDelta("lo"),
+        Finish("stop", Usage(10, 5)),
+    ]
+    client = AccountingClient(Scripted([events]), prices=PRICES)
+    seen = [e async for e in client.stream(REQUEST)]
+
+    assert len(seen) == 4
+    (span,) = traces.spans
+    assert span["start"]["name"] == "llm stream" and span["ended"] is True
+    (done,) = span["updates"]
+    assert done["output"] == "Hello"
+    assert done["usage_details"]["output"] == 5 and "completion_start_time" in done
+
+
+async def test_a_stream_the_reader_abandons_still_ends_its_span(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    traces = trace_with(monkeypatch)
+    events = [StreamStart("m", "hosted"), TextDelta("Hi"), TextDelta(" there")]
+    stream = AccountingClient(Scripted([events]), prices=PRICES).stream(REQUEST)
+    await anext(stream)
+    await anext(stream)
+    await stream.aclose()
+    (span,) = traces.spans
+    (done,) = span["updates"]
+    assert done["level"] == "WARNING" and done["output"] == "Hi" and span["ended"] is True
+
+
+async def test_prompts_and_answers_are_not_recorded_when_that_is_switched_off(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    traces = trace_with(monkeypatch, record_prompts=False)
+    answer = LLMResponse("an answer", "stop", None, "m", "hosted")
+    await AccountingClient(Scripted([answer]), prices=PRICES).generate(REQUEST)
+    (span,) = traces.spans
+    assert span["start"]["input"] == [{"role": "user", "content": "[2 characters, not recorded]"}]
+    assert span["updates"][0]["output"] == "[9 characters, not recorded]"
+
+
+async def test_a_broken_trace_never_breaks_the_call(monkeypatch: pytest.MonkeyPatch) -> None:
+    trace_with(monkeypatch)
+    monkeypatch.setattr(
+        "ai_service.services.llm_tracing.get_tracer", lambda: Tracer(FakeClient(fail_start=True))
+    )
+    answer = LLMResponse("ok", "stop", Usage(1, 1), "m", "hosted")
+    result = await AccountingClient(Scripted([answer]), prices=PRICES).generate(REQUEST)
+    assert result.text == "ok"
+
+
+# ---------- the refusal score of /ask (Day 15)
+
+
+async def stream_answer(
+    monkeypatch: pytest.MonkeyPatch, text: str, feature: str = "ask", operation: str = "stream"
+) -> FakeClient:
+    traces = trace_with(monkeypatch)
+    request = LLMRequest([ChatMessage("user", "hi")], context=CallContext(feature=feature))
+    if operation == "stream":
+        events = [StreamStart("m", "hosted"), TextDelta(text), Finish("stop", Usage(10, 5))]
+        client = AccountingClient(Scripted([events]), prices=PRICES)
+        _ = [e async for e in client.stream(request)]
+    else:
+        answer = LLMResponse(text, "stop", Usage(10, 5), "m", "hosted")
+        await AccountingClient(Scripted([answer]), prices=PRICES).generate(request)
+    return traces
+
+
+REFUSAL_SCORE = {"name": "refusal", "value": 1.0, "data_type": "BOOLEAN"}
+
+
+async def test_the_refusal_sentence_scores_yes(monkeypatch: pytest.MonkeyPatch) -> None:
+    traces = await stream_answer(monkeypatch, NO_ANSWER)
+    assert traces.spans[0]["scores"] == [REFUSAL_SCORE]
+
+
+async def test_the_sentence_with_spaces_around_it_is_still_a_refusal(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    traces = await stream_answer(monkeypatch, f"  {NO_ANSWER}  ")
+    assert traces.spans[0]["scores"] == [REFUSAL_SCORE]
+
+
+async def test_an_answer_scores_no(monkeypatch: pytest.MonkeyPatch) -> None:
+    traces = await stream_answer(monkeypatch, "An origin has three parts. [1]")
+    assert traces.spans[0]["scores"] == [{**REFUSAL_SCORE, "value": 0.0}]
+
+
+async def test_an_answer_that_only_contains_the_sentence_is_not_a_refusal(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    traces = await stream_answer(monkeypatch, f"{NO_ANSWER} But the sources mention CORS.")
+    assert traces.spans[0]["scores"] == [{**REFUSAL_SCORE, "value": 0.0}]
+
+
+async def test_other_features_and_the_rewrite_call_have_no_refusal_score(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    chat = await stream_answer(monkeypatch, NO_ANSWER, feature="chat")
+    rewrite = await stream_answer(monkeypatch, NO_ANSWER, operation="generate")
+    assert "scores" not in chat.spans[0] and "scores" not in rewrite.spans[0]
+
+
+async def test_a_failed_answer_has_no_refusal_score(monkeypatch: pytest.MonkeyPatch) -> None:
+    traces = trace_with(monkeypatch)
+    request = LLMRequest([ChatMessage("user", "hi")], context=CallContext(feature="ask"))
+    client = AccountingClient(Scripted([[RateLimitedError("429")]]), prices=PRICES)
+    with pytest.raises(RateLimitedError):
+        _ = [e async for e in client.stream(request)]
+    assert "scores" not in traces.spans[0]

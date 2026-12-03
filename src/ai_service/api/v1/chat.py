@@ -4,10 +4,10 @@ import logging
 import uuid
 from typing import Annotated
 
-from fastapi import APIRouter, Query, Request, Response, status
+from fastapi import APIRouter, Depends, Query, Request, Response, status
 from fastapi.responses import StreamingResponse
 
-from ai_service.api.deps import AppSettings, CurrentUser, DbSession, Llm, SessionFactory
+from ai_service.api.deps import AppSettings, CurrentUser, DbSession, Llm, SessionFactory, trace_user
 from ai_service.core.exceptions import LLMUnavailableError
 from ai_service.schemas.chat import (
     ChatRequest,
@@ -27,7 +27,7 @@ from ai_service.services.llm import (
 
 logger = logging.getLogger("ai_service.chat")
 
-router = APIRouter(prefix="/chat", tags=["chat"])
+router = APIRouter(prefix="/chat", tags=["chat"], dependencies=[Depends(trace_user)])
 
 
 @router.post(

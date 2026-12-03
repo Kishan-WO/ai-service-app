@@ -1,5 +1,6 @@
 """FastAPI application factory."""
 
+import asyncio
 import logging
 from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
@@ -17,6 +18,7 @@ from ai_service.core.middlewares import (
     RequestContextMiddleware,
     register_error_handlers,
 )
+from ai_service.core.tracing import get_tracer
 from ai_service.db.session import async_session_factory, engine
 from ai_service.services.job_queue import JobQueue
 from ai_service.services.llm import SettingsLLMRegistry
@@ -46,6 +48,8 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None]:
             await app.state.qdrant.close()
         await app.state.llm.aclose()
         await app.state.http_client.aclose()
+        # send the spans that are still waiting; it can take a few seconds, so off the event loop
+        await asyncio.to_thread(get_tracer().flush)
         await engine.dispose()
 
 

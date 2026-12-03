@@ -14,12 +14,14 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from ai_service.api.deps import get_http_client
+from ai_service.core import tracing
 from ai_service.core.config import get_settings
 from ai_service.db.models import Chunk, Conversation, Document, Message
 from ai_service.services.ask_service import NO_ANSWER
 
 from .conftest import Registrar
 from .fakes import FakeProvider, FakeRegistry
+from .test_tracing import FakeClient
 
 URL = "/api/v1/ask"
 Sessions = async_sessionmaker[AsyncSession]
@@ -350,3 +352,56 @@ async def test_a_chat_answer_has_no_ask_fields(
     response = await client.post("/api/v1/chat", headers=auth_headers, json={"message": "hi"})
     events = events_of(response)
     assert "search_query" not in events[0][1] and "citations" not in events[-1][1]
+
+
+async def test_an_ask_makes_one_trace_with_a_span_for_each_stage(
+    client: httpx.AsyncClient,
+    auth_headers: dict[str, str],
+    model: FakeProvider,
+    embeddings: FakeEmbeddings,
+    session_factory: Sessions,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    traces = FakeClient()
+    monkeypatch.setattr(tracing, "build_client", lambda settings: traces)
+    tracing.get_tracer.cache_clear()
+    try:
+        _, chunk = await add_chunk(
+            client, auth_headers, session_factory, "CORS", "An origin is ..."
+        )
+        response = await client.post(
+            URL, headers=auth_headers, json={"question": "What is an origin?"}
+        )
+        events_of(response)
+    finally:
+        tracing.get_tracer.cache_clear()
+
+    by_name = {span["start"]["name"]: span for span in traces.spans}
+    root = by_name["POST /api/v1/ask"]
+    assert root["parent"] is None
+    assert root["updates"][-1]["output"]["status_code"] == 200
+    assert by_name["embedding"]["parent"] == root["start"]["name"]
+    assert by_name["retrieval"]["parent"] == root["start"]["name"]
+    assert by_name["rerank"]["parent"] == "retrieval"
+    # what a person debugging a bad answer needs: the query and the chunks that were found
+    assert by_name["retrieval"]["start"]["input"]["query"] == "What is an origin?"
+    found = [item["chunk_id"] for item in by_name["retrieval"]["updates"][0]["output"]]
+    assert found == [str(chunk)]
+    # ids and scores only: no text of a chunk is in any span
+    assert "An origin is" not in str([span for span in traces.spans if span is not root])
+
+
+async def test_other_routes_are_not_traced(
+    client: httpx.AsyncClient,
+    auth_headers: dict[str, str],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    traces = FakeClient()
+    monkeypatch.setattr(tracing, "build_client", lambda settings: traces)
+    tracing.get_tracer.cache_clear()
+    try:
+        await client.get("/health")
+        await client.get("/api/v1/auth/me", headers=auth_headers)
+    finally:
+        tracing.get_tracer.cache_clear()
+    assert traces.spans == []

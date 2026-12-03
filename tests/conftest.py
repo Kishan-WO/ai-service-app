@@ -14,6 +14,7 @@ os.environ.setdefault(
 # tests call the real service with the real key.
 os.environ["SEARCH_MODE"] = "vector"
 os.environ["RERANKER"] = "none"
+os.environ["LANGFUSE_ENABLED"] = "false"  # no test sends a trace to the Langfuse of .env
 os.environ["QUERY_REWRITE"] = "false"  # the same for the calls to the chat model
 os.environ["MULTI_QUERY"] = "false"
 

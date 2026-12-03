@@ -9,10 +9,12 @@ import logging
 import uuid
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
+from typing import Any
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from ai_service.core.config import Settings
+from ai_service.core.tracing import get_tracer, traced
 from ai_service.schemas.search import SearchResultItem
 from ai_service.services.fusion import reciprocal_rank_fusion
 from ai_service.services.hybrid_search import hybrid_search
@@ -97,8 +99,55 @@ def log_top_result(
             ),
         }
     logger.info("retrieval top result", extra=fields)
+    # the same facts on the retrieval span, so a trace shows which search found the top chunk
+    get_tracer().update_current(metadata={k: v for k, v in fields.items() if v is not None})
+
+def _retrieval_start(
+    session: AsyncSession,
+    store: VectorStore,
+    reranker: Reranker | None,
+    settings: Settings,
+    *,
+    tenant_id: uuid.UUID,
+    question: str,
+    query_vector: list[float],
+    limit: int,
+    hybrid: bool,
+    threshold: float | None = None,
+    other_wordings: Sequence[Wording] = (),
+    rerank_question: str | None = None,
+    log_context: Mapping[str, object] | None = None,
+) -> dict[str, Any]:
+    return {
+        "input": {
+            "query": question,
+            "rerank_query": rerank_question,
+            "other_wordings": [wording.text for wording in other_wordings],
+        },
+        "metadata": {
+            "mode": "hybrid" if hybrid else "vector",
+            "limit": limit,
+            "reranker": type(reranker).__name__ if reranker else "none",
+        },
+    }
 
 
+@traced(
+    "retrieval",
+    as_type="retriever",
+    start=_retrieval_start,
+    finish=lambda found: {
+        "output": [
+            {
+                "chunk_id": str(item.id),
+                "document_id": str(item.document_id),
+                "chunk_index": item.chunk_index,
+                "score": round(item.score, 4),
+            }
+            for item in found
+        ]
+    },
+)
 async def find_chunks(
     session: AsyncSession,
     store: VectorStore,

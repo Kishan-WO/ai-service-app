@@ -178,12 +178,29 @@ class Settings(BaseSettings):
             "gemma3:270m": ModelPrice(),  # local: no per-token price
         }
     )
+    # Day 15: tracing with Langfuse. Off when LANGFUSE_ENABLED is false or a key is missing;
+    # request never fails because of it. The SDK does not read this class, so core/tracing.py
+    # passes these values to it.
+    LANGFUSE_ENABLED: bool = True
+    LANGFUSE_PUBLIC_KEY: str | None = None
+    LANGFUSE_SECRET_KEY: SecretStr | None = None
+    LANGFUSE_BASE_URL: str = "http://localhost:3001"
+    # the share of requests whose trace is sent: 1.0 is all, 0.1 is one in ten
+    LANGFUSE_SAMPLE_RATE: float = Field(default=1.0, ge=0, le=1)
+    LANGFUSE_TIMEOUT_SECONDS: int = Field(default=5, ge=1)
+    # the prompts sent to the model and its answers go into the traces (cut to this many
+    # characters each), because without them a bad answer cannot be explained. Set it to false
+    # where a trace must not hold what a user or a document said.
+    LANGFUSE_RECORD_PROMPTS: bool = True
+    LANGFUSE_MAX_TEXT_CHARS: int = Field(default=6000, ge=100)
 
     @field_validator(
         "LLM_API_KEY",
         "ANTHROPIC_API_KEY",
         "JINA_API_KEY",
         "COHERE_API_KEY",
+        "LANGFUSE_PUBLIC_KEY",
+        "LANGFUSE_SECRET_KEY",
         "TOKENIZER_PATH",
         "LLM_FALLBACK_BACKEND",
         mode="before",

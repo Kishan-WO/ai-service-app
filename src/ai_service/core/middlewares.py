@@ -18,6 +18,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from ai_service.core.exceptions import AppError
+from ai_service.core.tracing import Tracer, get_tracer
 from ai_service.schemas.common import ErrorDetail, ErrorResponse
 
 logger = logging.getLogger("ai_service.request")
@@ -25,7 +26,9 @@ logger = logging.getLogger("ai_service.request")
 REQUEST_ID_HEADER = "X-Request-ID"
 # Only accept a client-supplied id that is short and harmless (it ends up in logs and headers).
 _SAFE_REQUEST_ID = re.compile(r"[A-Za-z0-9._-]{1,64}")
-
+# POST requests whose last path part is one of these get a trace (Day 15): the three stages of
+# the plan. Health checks, login and the document routes are not traced.
+_TRACED = {"ask", "chat", "extract"}
 _HTTP_CODES = {
     400: "BAD_REQUEST",
     401: "NOT_AUTHENTICATED",
@@ -45,6 +48,7 @@ class RequestContextMiddleware:
 
     def __init__(self, app: ASGIApp) -> None:
         self.app = app
+
 
     # scope = req, receive = req.on('data'), send = req.write()/req.end(), self.app = next()
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
@@ -70,27 +74,41 @@ class RequestContextMiddleware:
                 headers["X-Process-Time"] = f"{(time.perf_counter() - start) * 1000:.2f}ms"
             await send(message)
 
-        try:
-            # in Express term, its next()
-            await self.app(scope, receive, send_with_headers)
-        finally:
-            # After route has returned (whether successful or not), we calculate the duration.
-            duration_ms = round((time.perf_counter() - start) * 1000, 2)
-            logger.info(
-                "%s %s -> %s",
-                scope["method"],
-                scope["path"],
-                status_code,
-                extra={
-                    "request_id": request_id,
-                    "tenant_id": state.get("tenant_id"),
-                    "user_id": state.get("user_id"),
-                    "method": scope["method"],
-                    "path": scope["path"],
-                    "status_code": status_code,
-                    "duration_ms": duration_ms,
-                },
-            )
+        traced = (
+            scope["method"] == "POST" and scope["path"].rstrip("/").rsplit("/", 1)[-1] in _TRACED
+        )
+        tracer = get_tracer() if traced else Tracer(None)
+        with tracer.span(
+            f"{scope['method']} {scope['path']}",
+            as_type="chain",
+            metadata={"request_id": request_id},
+        ) as span:
+            try:
+                # in Express term, its next()
+                await self.app(scope, receive, send_with_headers)
+            finally:
+                # After route has returned (whether successful or not), we calculate the duration.
+                duration_ms = round((time.perf_counter() - start) * 1000, 2)
+                logger.info(
+                    "%s %s -> %s",
+                    scope["method"],
+                    scope["path"],
+                    status_code,
+                    extra={
+                        "request_id": request_id,
+                        "tenant_id": state.get("tenant_id"),
+                        "user_id": state.get("user_id"),
+                        "method": scope["method"],
+                        "path": scope["path"],
+                        "status_code": status_code,
+                        "duration_ms": duration_ms,
+                    },
+                )
+                span.update(
+                    output={"status_code": status_code, "duration_ms": duration_ms},
+                    metadata={"request_id": request_id, "tenant_id": state.get("tenant_id")},
+                    level="ERROR" if status_code >= 500 else "DEFAULT",
+                )
 
 
 def request_id_of(request: Request) -> str | None:
@@ -163,3 +181,53 @@ def register_error_handlers(app: FastAPI) -> None:
     app.add_exception_handler(StarletteHTTPException, handle_http_exception)
     app.add_exception_handler(RequestValidationError, handle_validation_error)
     app.add_exception_handler(Exception, handle_unexpected_error)
+
+
+# this is old call which is replaced by new one due to below reason
+# FastAPI 0.162 makes its own OpenTelemetry spans. They sat between mine, and Langfuse dropped them, so embedding and retrieval ended up with a parent that didn't exist. The fix is to give the Langfuse client its own tracer provider.
+# My first way of setting the user (entering a context manager and never leaving it) lost the user on the child spans. The user was only on the root. It's now a real context manager, used by a FastAPI dependency (trace_user) that runs for the whole request, including a streamed answer.
+ 
+ # async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+    #     if scope["type"] != "http":
+    #         await self.app(scope, receive, send)
+    #         return
+
+    #     incoming = MutableHeaders(scope=scope).get(REQUEST_ID_HEADER, "")
+    #     request_id = incoming if _SAFE_REQUEST_ID.fullmatch(incoming) else str(uuid.uuid4())
+    #     state: dict[str, Any] = scope.setdefault("state", {})
+    #     state["request_id"] = request_id
+
+    #     start = time.perf_counter()
+    #     status_code = 500
+
+    #     async def send_with_headers(message: Message) -> None:
+    #         # Modify the status_code variable from the outer function so our logger can use it later!
+    #         nonlocal status_code
+    #         if message["type"] == "http.response.start":
+    #             status_code = message["status"]
+    #             headers = MutableHeaders(scope=message)
+    #             headers[REQUEST_ID_HEADER] = request_id
+    #             headers["X-Process-Time"] = f"{(time.perf_counter() - start) * 1000:.2f}ms"
+    #         await send(message)
+
+    #     try:
+    #         # in Express term, its next()
+    #         await self.app(scope, receive, send_with_headers)
+    #     finally:
+    #         # After route has returned (whether successful or not), we calculate the duration.
+    #         duration_ms = round((time.perf_counter() - start) * 1000, 2)
+    #         logger.info(
+    #             "%s %s -> %s",
+    #             scope["method"],
+    #             scope["path"],
+    #             status_code,
+    #             extra={
+    #                 "request_id": request_id,
+    #                 "tenant_id": state.get("tenant_id"),
+    #                 "user_id": state.get("user_id"),
+    #                 "method": scope["method"],
+    #                 "path": scope["path"],
+    #                 "status_code": status_code,
+    #                 "duration_ms": duration_ms,
+    #             },
+    #         )
