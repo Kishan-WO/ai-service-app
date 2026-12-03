@@ -1,0 +1,122 @@
+{
+ "C01": {
+  "correct": "pass",
+  "faithful": "fail"
+ },
+ "C02": {
+  "correct": "fail",
+  "faithful": "fail"
+ },
+ "C03": {
+  "correct": "fail",
+  "faithful": "pass"
+ },
+ "C04": {
+  "correct": "fail",
+  "faithful": "pass"
+ },
+ "C05": {
+  "correct": "fail",
+  "faithful": "pass"
+ },
+ "C06": {
+  "correct": "pass",
+  "faithful": "pass"
+ },
+ "C07": {
+  "correct": "fail",
+  "faithful": "fail"
+ },
+ "C08": {
+  "correct": "pass",
+  "faithful": "pass"
+ },
+ "C09": {
+  "correct": "fail",
+  "faithful": "fail"
+ },
+ "C10": {
+  "correct": "fail",
+  "faithful": "fail"
+ },
+ "C11": {
+  "correct": "fail",
+  "faithful": "pass"
+ },
+ "C12": {
+  "correct": "pass",
+  "faithful": "pass"
+ },
+ "C13": {
+  "correct": "pass",
+  "faithful": "pass"
+ },
+ "C14": {
+  "correct": "pass",
+  "faithful": "pass"
+ },
+ "C15": {
+  "correct": "pass",
+  "faithful": "pass"
+ },
+ "C16": {
+  "correct": "fail",
+  "faithful": "fail"
+ },
+ "C17": {
+  "correct": "fail",
+  "faithful": "pass"
+ },
+ "C18": {
+  "correct": "pass",
+  "faithful": "pass"
+ },
+ "C19": {
+  "correct": "fail",
+  "faithful": "pass"
+ },
+ "C20": {
+  "correct": "pass",
+  "faithful": "pass"
+ },
+ "C21": {
+  "correct": "pass",
+  "faithful": "fail"
+ },
+ "C22": {
+  "correct": "pass",
+  "faithful": "pass"
+ },
+ "C23": {
+  "correct": "pass",
+  "faithful": "pass"
+ },
+ "C24": {
+  "correct": "fail",
+  "faithful": "fail"
+ },
+ "C25": {
+  "correct": "fail",
+  "faithful": "fail"
+ },
+ "C26": {
+  "correct": "fail",
+  "faithful": "fail"
+ },
+ "C27": {
+  "correct": "pass",
+  "faithful": "pass"
+ },
+ "C28": {
+  "correct": "fail",
+  "faithful": "pass"
+ },
+ "C29": {
+  "correct": "fail",
+  "faithful": "fail"
+ },
+ "C30": {
+  "correct": "pass",
+  "faithful": "pass"
+ }
+}

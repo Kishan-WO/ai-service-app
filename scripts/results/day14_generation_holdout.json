@@ -1,0 +1,1222 @@
+{
+ "verdicts": {
+  "4ab1b70c71dbf2733b6f1bbf47fbb67d17640caa3615e3d78dc88b30bcf4b29e correct": {
+   "verdict": "pass",
+   "reason": "The answer correctly identifies that a base class field is overridden by a non-annotated attribute, matching all key points.",
+   "error": null,
+   "statements": [],
+   "unverified_quotes": [],
+   "model": "gemini-3.5-flash-lite",
+   "prompt": "judge_correctness@v1",
+   "prompt_sha256": "9c144f87ad2a2fb2",
+   "usage": {
+    "input_tokens": 341,
+    "output_tokens": 42,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "at": "2026-12-02T11:56:08"
+  },
+  "4ab1b70c71dbf2733b6f1bbf47fbb67d17640caa3615e3d78dc88b30bcf4b29e faithful": {
+   "verdict": "pass",
+   "reason": "The single statement made in the answer is directly supported by the text in the first source.",
+   "error": null,
+   "statements": [
+    {
+     "text": "The model-field-overridden error is raised when a field that was defined on a base class is overridden by a non-annotated attribute.",
+     "supported": true,
+     "quote": "This error is raised when a field defined on a base class was overridden by a non-annotated attribute."
+    }
+   ],
+   "unverified_quotes": [],
+   "model": "gemini-3.5-flash-lite",
+   "prompt": "judge_faithfulness@v1",
+   "prompt_sha256": "9a7f0b2f9b1b9c3b",
+   "usage": {
+    "input_tokens": 1048,
+    "output_tokens": 122,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "at": "2026-12-02T11:56:14"
+  },
+  "ae4516a8ebc1142d30bd37db85d3f3b4840ecb2f2d26bdef979a0e184fb35c21 correct": {
+   "verdict": "pass",
+   "reason": "The answer correctly identifies the method make_not_authenticated_error to override.",
+   "error": null,
+   "statements": [],
+   "unverified_quotes": [],
+   "model": "gemini-3.5-flash-lite",
+   "prompt": "judge_correctness@v1",
+   "prompt_sha256": "9c144f87ad2a2fb2",
+   "usage": {
+    "input_tokens": 342,
+    "output_tokens": 34,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "at": "2026-12-02T11:56:20"
+  },
+  "ae4516a8ebc1142d30bd37db85d3f3b4840ecb2f2d26bdef979a0e184fb35c21 faithful": {
+   "verdict": "pass",
+   "reason": "The statement in the answer is fully supported by the source text.",
+   "error": null,
+   "statements": [
+    {
+     "text": "To return a 403 Forbidden error when authentication fails, you can override the make_not_authenticated_error method in your security classes.",
+     "supported": true,
+     "quote": "you can revert to it by overriding the method make_not_authenticated_error in your security classes."
+    }
+   ],
+   "unverified_quotes": [
+    "To return a 403 Forbidden error when authentication fails, you can override the make_not_authenticated_error method in your security classes."
+   ],
+   "model": "gemini-3.5-flash-lite",
+   "prompt": "judge_faithfulness@v1",
+   "prompt_sha256": "9a7f0b2f9b1b9c3b",
+   "usage": {
+    "input_tokens": 1234,
+    "output_tokens": 116,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "at": "2026-12-02T11:56:26"
+  },
+  "8e0e5d5655c171bb89aae4a5178528563bde4bfe38c522ffa0fe00519ffe8cc5 correct": {
+   "verdict": "fail",
+   "reason": "The answer states that the provided sources do not specify the default HTTP methods, which fails to answer the question.",
+   "error": null,
+   "statements": [],
+   "unverified_quotes": [],
+   "model": "gemini-3.5-flash-lite",
+   "prompt": "judge_correctness@v1",
+   "prompt_sha256": "9c144f87ad2a2fb2",
+   "usage": {
+    "input_tokens": 384,
+    "output_tokens": 40,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "at": "2026-12-02T11:56:32"
+  },
+  "8e0e5d5655c171bb89aae4a5178528563bde4bfe38c522ffa0fe00519ffe8cc5 faithful": {
+   "verdict": "pass",
+   "reason": "All statements made in the answer are supported by the text in the sources.",
+   "error": null,
+   "statements": [
+    {
+     "text": "The provided sources do not specify which HTTP methods are allowed by default",
+     "supported": true,
+     "quote": "The default parameters used by the `CORSMiddleware` implementation are restrictive by default, so you'll need to explicitly enable particular origins, methods, or headers, in order for browsers to be permitted to use them in a Cross-Domain context."
+    },
+    {
+     "text": "they only state that you must explicitly enable particular methods or headers for browsers to be permitted to use them in a Cross-Domain context",
+     "supported": true,
+     "quote": "you'll need to explicitly enable particular origins, methods, or headers, in order for browsers to be permitted to use them in a Cross-Domain context."
+    }
+   ],
+   "unverified_quotes": [],
+   "model": "gemini-3.5-flash-lite",
+   "prompt": "judge_faithfulness@v1",
+   "prompt_sha256": "9a7f0b2f9b1b9c3b",
+   "usage": {
+    "input_tokens": 1100,
+    "output_tokens": 216,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "at": "2026-12-02T11:56:39"
+  },
+  "89ca26a3fcd9a54365062345b71d61fc1f9194dd72cc30d578bbe98123b6ca59 correct": {
+   "verdict": "pass",
+   "reason": "The answer correctly identifies that a WebSocketDisconnect exception is raised and that it can be caught, covering all key points without any false statements.",
+   "error": null,
+   "statements": [],
+   "unverified_quotes": [],
+   "model": "gemini-3.5-flash-lite",
+   "prompt": "judge_correctness@v1",
+   "prompt_sha256": "9c144f87ad2a2fb2",
+   "usage": {
+    "input_tokens": 395,
+    "output_tokens": 45,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "at": "2026-12-02T11:56:44"
+  },
+  "89ca26a3fcd9a54365062345b71d61fc1f9194dd72cc30d578bbe98123b6ca59 faithful": {
+   "verdict": "pass",
+   "reason": "All statements made in the answer are directly supported by the provided sources.",
+   "error": null,
+   "statements": [
+    {
+     "text": "When a client disconnects, a `WebSocketDisconnect` exception is raised.",
+     "supported": true,
+     "quote": "When a client disconnects, a `WebSocketDisconnect` exception is raised, you can catch it."
+    },
+    {
+     "text": "You can catch this exception to handle the disconnection.",
+     "supported": true,
+     "quote": "When a WebSocket connection is closed, the `await websocket.receive_text()` will raise a `WebSocketDisconnect` exception, which you can then catch and handle like in this example."
+    }
+   ],
+   "unverified_quotes": [],
+   "model": "gemini-3.5-flash-lite",
+   "prompt": "judge_faithfulness@v1",
+   "prompt_sha256": "9a7f0b2f9b1b9c3b",
+   "usage": {
+    "input_tokens": 1236,
+    "output_tokens": 173,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "at": "2026-12-02T11:56:50"
+  },
+  "2c4bb4476c122f6828c99d24cd1a4561186d404c5c0793e0dc83494f5b684b95 correct": {
+   "verdict": "fail",
+   "reason": "The answer misses the key explanation that UploadFile stores data in memory up to a limit and then on disk, thereby preventing large files from exhausting memory.",
+   "error": null,
+   "statements": [],
+   "unverified_quotes": [],
+   "model": "gemini-3.5-flash-lite",
+   "prompt": "judge_correctness@v1",
+   "prompt_sha256": "9c144f87ad2a2fb2",
+   "usage": {
+    "input_tokens": 438,
+    "output_tokens": 48,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "at": "2026-12-02T11:56:56"
+  },
+  "2c4bb4476c122f6828c99d24cd1a4561186d404c5c0793e0dc83494f5b684b95 faithful": {
+   "verdict": "pass",
+   "reason": "The answer correctly states that using bytes stores the whole contents in memory, which works for small files, and that UploadFile has benefits in several cases, all of which are supported by the sources.",
+   "error": null,
+   "statements": [
+    {
+     "text": "bytes ka upyog karne par file ka pura content memory mein store hota hai, jo chhote files ke liye toh theek hai, lekin UploadFile bade files ke liye zyada faydemand ho sakta hai",
+     "supported": true,
+     "quote": "Keep in mind that this means that the whole contents will be stored in memory. This will work well for small files. But there are several cases in which you might benefit from using UploadFile."
+    }
+   ],
+   "unverified_quotes": [
+    "bytes ka upyog karne par file ka pura content memory mein store hota hai, jo chhote files ke liye toh theek hai, lekin UploadFile bade files ke liye zyada faydemand ho sakta hai"
+   ],
+   "model": "gemini-3.5-flash-lite",
+   "prompt": "judge_faithfulness@v1",
+   "prompt_sha256": "9a7f0b2f9b1b9c3b",
+   "usage": {
+    "input_tokens": 1287,
+    "output_tokens": 172,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "at": "2026-12-02T11:57:02"
+  },
+  "cfacdfd734715a337768e6357a8745081d795acf924670ea18b5acda8d0a7265 correct": {
+   "verdict": "pass",
+   "reason": "The answer mentions both key points: it contains a weak conjugate acid-base pair in good amount, and it resists a change in pH upon addition of acid or base.",
+   "error": null,
+   "statements": [],
+   "unverified_quotes": [],
+   "model": "gemini-3.5-flash-lite",
+   "prompt": "judge_correctness@v1",
+   "prompt_sha256": "9c144f87ad2a2fb2",
+   "usage": {
+    "input_tokens": 487,
+    "output_tokens": 52,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "at": "2026-12-02T11:57:08"
+  },
+  "cfacdfd734715a337768e6357a8745081d795acf924670ea18b5acda8d0a7265 faithful": {
+   "verdict": "pass",
+   "reason": "All statements made in the answer are directly supported by the provided text sources.",
+   "error": null,
+   "statements": [
+    {
+     "text": "Buffer solution ek aisa mixture hota hai jisme ek weak acid aur uska salt (jaise acetic acid aur sodium acetate) ya ek weak base aur uska salt (jaise ammonia aur ammonium chloride) hota hai",
+     "supported": true,
+     "quote": "A solution of acetic acid and sodium acetate (CH3COOH + CH3COONa) is an example of a buffer that consists of a weak acid and its salt. An example of a buffer that consists of a weak base and its salt is a solution of ammonia and ammonium chloride (NH3(aq) + NH4Cl(aq))."
+    },
+    {
+     "text": "Ismein ek weak conjugate acid-base pair maujood hota hai, jo thodi matra mein dale gaye strong acid ya base ko neutralize karne ki kshamta rakhta hai",
+     "supported": true,
+     "quote": "The presence of a weak conjugate acid-base pair in the solution imparts the ability to neutralize modest amounts of added strong acid or base."
+    },
+    {
+     "text": "Iska mukhya karya yeh hai ki yeh dale gaye strong acid aur base ko apne conjugate pair ke weak acid aur base mein badal deta hai, jisse solution ka pH unbuffered solution ki tulna mein bahut kam badalta hai",
+     "supported": true,
+     "quote": "The buffering action of the solution is essentially a result of the added strong acid and base being converted to the weak acid and base that make up the buffer's conjugate pair. The weaker acid and base undergo only slight ionization, as compared with the complete ionization of the strong acid and base, and the solution pH, therefore, changes much less drastically than it would in an unbuffered solution."
+    },
+    {
+     "text": "Buffer capacity is baat par nirbhar karti hai ki mixture mein weak acid aur uske conjugate base ki kitni matra hai",
+     "supported": true,
+     "quote": "Buffer capacity depends on the amounts of the weak acid and its conjugate base that are in a buffer mixture."
+    }
+   ],
+   "unverified_quotes": [],
+   "model": "gemini-3.5-flash-lite",
+   "prompt": "judge_faithfulness@v1",
+   "prompt_sha256": "9a7f0b2f9b1b9c3b",
+   "usage": {
+    "input_tokens": 1974,
+    "output_tokens": 495,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "at": "2026-12-02T11:57:15"
+  },
+  "a5cda94e186be5fa9db983b30a2e654da4fc0577d09434ade9938435fce4ba9b correct": {
+   "verdict": "pass",
+   "reason": "The answer correctly captures all key points, stating that the reaction is slow and that only a few molecules have enough energy, without containing any false information.",
+   "error": null,
+   "statements": [],
+   "unverified_quotes": [],
+   "model": "gemini-3.5-flash-lite",
+   "prompt": "judge_correctness@v1",
+   "prompt_sha256": "9c144f87ad2a2fb2",
+   "usage": {
+    "input_tokens": 372,
+    "output_tokens": 48,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "at": "2026-12-02T11:57:20"
+  },
+  "a5cda94e186be5fa9db983b30a2e654da4fc0577d09434ade9938435fce4ba9b faithful": {
+   "verdict": "pass",
+   "reason": "The answer translates the exact statement found in sources 1 and 3 regarding activation energy and reaction rate.",
+   "error": null,
+   "statements": [
+    {
+     "text": "यदि सक्रियण ऊर्जा अणुओं की औसत गतिज ऊर्जा से बहुत अधिक होती है, तो अभिक्रिया धीमी गति से होती है क्योंकि केवल कुछ ही तेज़ गति वाले अणुओं के पास प्रतिक्रिया करने के लिए पर्याप्त ऊर्जा होती है",
+     "supported": true,
+     "quote": "If the activation energy is much larger than the average kinetic energy of the molecules, the reaction will occur slowly since only a few fast-moving molecules will have enough energy to react."
+    }
+   ],
+   "unverified_quotes": [
+    "यदि सक्रियण ऊर्जा अणुओं की औसत गतिज ऊर्जा से बहुत अधिक होती है, तो अभिक्रिया धीमी गति से होती है क्योंकि केवल कुछ ही तेज़ गति वाले अणुओं के पास प्रतिक्रिया करने के लिए पर्याप्त ऊर्जा होती है"
+   ],
+   "model": "gemini-3.5-flash-lite",
+   "prompt": "judge_faithfulness@v1",
+   "prompt_sha256": "9a7f0b2f9b1b9c3b",
+   "usage": {
+    "input_tokens": 1986,
+    "output_tokens": 151,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "at": "2026-12-02T11:57:26"
+  },
+  "a0bff887310ce092a0f08313bb35b453373f3bebb23367e9c372740bbb4e82fe correct": {
+   "verdict": "pass",
+   "reason": "The answer includes both key points (alternative pathway and lower activation energy) and has no false information.",
+   "error": null,
+   "statements": [],
+   "unverified_quotes": [],
+   "model": "gemini-3.5-flash-lite",
+   "prompt": "judge_correctness@v1",
+   "prompt_sha256": "9c144f87ad2a2fb2",
+   "usage": {
+    "input_tokens": 353,
+    "output_tokens": 38,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "at": "2026-12-02T11:57:33"
+  },
+  "a0bff887310ce092a0f08313bb35b453373f3bebb23367e9c372740bbb4e82fe faithful": {
+   "verdict": "pass",
+   "reason": "Both statements made in the answer are directly supported by the text.",
+   "error": null,
+   "statements": [
+    {
+     "text": "Ek catalyst reaction ki speed ko badhane ke liye ek aisa alag rasta (alternative pathway) pradan karta hai jiska activation energy kam hota hai",
+     "supported": true,
+     "quote": "A catalyst can increase the rate of a reaction by providing an alternative pathway with a lower activation energy."
+    },
+    {
+     "text": "Iske karan reaction ka rate constant badh jata hai",
+     "supported": true,
+     "quote": "resulting in a lower activation energy, Ea, and a correspondingly greater rate constant."
+    }
+   ],
+   "unverified_quotes": [],
+   "model": "gemini-3.5-flash-lite",
+   "prompt": "judge_faithfulness@v1",
+   "prompt_sha256": "9a7f0b2f9b1b9c3b",
+   "usage": {
+    "input_tokens": 2069,
+    "output_tokens": 170,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "at": "2026-12-02T11:57:38"
+  },
+  "9362cb48df0881cbb294705b72283d470bf0f75ff2599292dc624a63107b56be correct": {
+   "verdict": "pass",
+   "reason": "The answer correctly mentions creating a TestClient with the FastAPI application and writing functions whose names start with test_, fulfilling all key points without any false statements.",
+   "error": null,
+   "statements": [],
+   "unverified_quotes": [],
+   "model": "gemini-3.5-flash-lite",
+   "prompt": "judge_correctness@v1",
+   "prompt_sha256": "9c144f87ad2a2fb2",
+   "usage": {
+    "input_tokens": 429,
+    "output_tokens": 48,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "at": "2026-12-02T11:57:44"
+  },
+  "9362cb48df0881cbb294705b72283d470bf0f75ff2599292dc624a63107b56be faithful": {
+   "verdict": "pass",
+   "reason": "All statements made in the answer are directly supported by the provided sources.",
+   "error": null,
+   "statements": [
+    {
+     "text": "To test FastAPI applications with pytest, first install httpx.",
+     "supported": true,
+     "quote": "To use TestClient, first install httpx"
+    },
+    {
+     "text": "You can create a TestClient by passing your FastAPI application to it, and then write test functions that start with test_ using standard assert statements.",
+     "supported": true,
+     "quote": "Create a TestClient by passing your FastAPI application to it.  Create functions with a name that starts with test_ (this is a standard pytest convention).  Write simple assert statements with the standard Python expressions that you need to check (again, standard pytest)."
+    },
+    {
+     "text": "Testing functions should be normal def functions rather than async def, and calls to the client do not use await.",
+     "supported": true,
+     "quote": "Notice that the testing functions are normal def, not async def.  And the calls to the client are also normal calls, not using await."
+    },
+    {
+     "text": "The TestClient is based on httpx and is provided by FastAPI as a convenience, though it comes directly from Starlette.",
+     "supported": true,
+     "quote": "The TestClient is based on HTTPX... FastAPI provides the same starlette.testclient as fastapi.testclient just as a convenience for you, the developer. But it comes directly from Starlette."
+    }
+   ],
+   "unverified_quotes": [
+    "To test FastAPI applications with pytest, first install httpx.",
+    "You can create a TestClient by passing your FastAPI application to it, and then write test functions that start with test_ using standard assert statements.",
+    "Testing functions should be normal def functions rather than async def, and calls to the client do not use await.",
+    "The TestClient is based on httpx and is provided by FastAPI as a convenience, though it comes directly from Starlette."
+   ],
+   "model": "gemini-3.5-flash-lite",
+   "prompt": "judge_faithfulness@v1",
+   "prompt_sha256": "9a7f0b2f9b1b9c3b",
+   "usage": {
+    "input_tokens": 1152,
+    "output_tokens": 361,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "at": "2026-12-02T11:57:51"
+  },
+  "c336cef46b99f99b7d2b9cc877892778519a8916a3b73885884d3e04ad71242c correct": {
+   "verdict": "pass",
+   "reason": "The answer correctly states that a Pydantic field validator should return the validated value, covering the only key point without containing any false statements.",
+   "error": null,
+   "statements": [],
+   "unverified_quotes": [],
+   "model": "gemini-3.5-flash-lite",
+   "prompt": "judge_correctness@v1",
+   "prompt_sha256": "9c144f87ad2a2fb2",
+   "usage": {
+    "input_tokens": 314,
+    "output_tokens": 46,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "at": "2026-12-02T11:57:56"
+  },
+  "c336cef46b99f99b7d2b9cc877892778519a8916a3b73885884d3e04ad71242c faithful": {
+   "verdict": "pass",
+   "reason": "All statements made in the answer are directly supported by the provided sources.",
+   "error": null,
+   "statements": [
+    {
+     "text": "A Pydantic field validator should return the validated value.",
+     "supported": true,
+     "quote": "returning the validated value"
+    },
+    {
+     "text": "Validators can perform checks and make changes to the value through coercion or mutation before returning it.",
+     "supported": true,
+     "quote": "The callable can perform checks for specific conditions (see [raising validation errors](#raising-validation-errors)) and make changes to the validated value (coercion or mutation)."
+    }
+   ],
+   "unverified_quotes": [],
+   "model": "gemini-3.5-flash-lite",
+   "prompt": "judge_faithfulness@v1",
+   "prompt_sha256": "9a7f0b2f9b1b9c3b",
+   "usage": {
+    "input_tokens": 1674,
+    "output_tokens": 161,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "at": "2026-12-02T11:58:02"
+  },
+  "37fd9cb3217aa68ec55a4e390807241aea68b6a5dcf444acd506024d67e361b8 correct": {
+   "verdict": "fail",
+   "reason": "The answer misses that the exception should be raised rather than returned, and fails to mention RequestValidationError for invalid request data.",
+   "error": null,
+   "statements": [],
+   "unverified_quotes": [],
+   "model": "gemini-3.5-flash-lite",
+   "prompt": "judge_correctness@v1",
+   "prompt_sha256": "9c144f87ad2a2fb2",
+   "usage": {
+    "input_tokens": 368,
+    "output_tokens": 42,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "at": "2026-12-02T11:58:08"
+  },
+  "37fd9cb3217aa68ec55a4e390807241aea68b6a5dcf444acd506024d67e361b8 faithful": {
+   "verdict": "pass",
+   "reason": "All statements made in the answer are directly supported by the sources.",
+   "error": null,
+   "statements": [
+    {
+     "text": "You can raise FastAPI's `HTTPException` in your code.",
+     "supported": true,
+     "quote": "So, you can keep raising **FastAPI**'s `HTTPException` as normally in your code."
+    },
+    {
+     "text": "When a request has invalid data, FastAPI uses default exception handlers to return a default JSON response.",
+     "supported": true,
+     "quote": "These handlers are in charge of returning the default JSON responses when you `raise` an `HTTPException` and when the request has invalid data."
+    },
+    {
+     "text": "The provided documents do not address whether you should \"return\" an `HTTPException` as an alternative to raising it.",
+     "supported": true,
+     "quote": "These handlers are in charge of returning the default JSON responses when you `raise` an `HTTPException` and when the request has invalid data."
+    }
+   ],
+   "unverified_quotes": [],
+   "model": "gemini-3.5-flash-lite",
+   "prompt": "judge_faithfulness@v1",
+   "prompt_sha256": "9a7f0b2f9b1b9c3b",
+   "usage": {
+    "input_tokens": 1017,
+    "output_tokens": 252,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "at": "2026-12-02T11:58:15"
+  },
+  "9620efc73320c0d1e81909e2ff7efb7933a4c80775736aa99894c3b86c105a8d correct": {
+   "verdict": "pass",
+   "reason": "The answer includes both required key points with correct values and units matching the expected answer without any contradictions.",
+   "error": null,
+   "statements": [],
+   "unverified_quotes": [],
+   "model": "gemini-3.5-flash-lite",
+   "prompt": "judge_correctness@v1",
+   "prompt_sha256": "9c144f87ad2a2fb2",
+   "usage": {
+    "input_tokens": 438,
+    "output_tokens": 38,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "at": "2026-12-02T11:58:20"
+  },
+  "9620efc73320c0d1e81909e2ff7efb7933a4c80775736aa99894c3b86c105a8d faithful": {
+   "verdict": "pass",
+   "reason": "The statements made in the answer directly match the values provided in the source table for Avogadro's number and Boltzmann's constant.",
+   "error": null,
+   "statements": [
+    {
+     "text": "The constants table gives the value of Avogadro’s number as 6.02214076 × 10²³ mol⁻¹ and Boltzmann’s constant (k) as 1.380649 × 10⁻²³ J K⁻¹.",
+     "supported": true,
+     "quote": "Avogadro’s number 6.02214076  1023 mol−1\nBoltzmann’s constant (k) 1.380649  10−23 J K−1"
+    }
+   ],
+   "unverified_quotes": [],
+   "model": "gemini-3.5-flash-lite",
+   "prompt": "judge_faithfulness@v1",
+   "prompt_sha256": "9a7f0b2f9b1b9c3b",
+   "usage": {
+    "input_tokens": 2363,
+    "output_tokens": 198,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "at": "2026-12-02T11:58:27"
+  },
+  "0db2353461bfd04b86b02faabc0746c87cffbdcf34e6fd62a75a4c3a7978cceb correct": {
+   "verdict": "pass",
+   "reason": "The answer correctly identifies both key points: that the error occurs when a field on a base class is overridden by a non-annotated attribute.",
+   "error": null,
+   "statements": [],
+   "unverified_quotes": [],
+   "model": "gemini-3.5-flash-lite",
+   "prompt": "judge_correctness@v1",
+   "prompt_sha256": "9c144f87ad2a2fb2",
+   "usage": {
+    "input_tokens": 339,
+    "output_tokens": 48,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "at": "2026-12-02T11:58:32"
+  },
+  "0db2353461bfd04b86b02faabc0746c87cffbdcf34e6fd62a75a4c3a7978cceb faithful": {
+   "verdict": "pass",
+   "reason": "All statements made in the answer are directly supported by the sources.",
+   "error": null,
+   "statements": [
+    {
+     "text": "The model-field-overridden error is raised when a field defined on a base class is overridden by a non-annotated attribute.",
+     "supported": true,
+     "quote": "This error is raised when a field defined on a base class was overridden by a non-annotated attribute."
+    }
+   ],
+   "unverified_quotes": [],
+   "model": "gemini-3.5-flash-lite",
+   "prompt": "judge_faithfulness@v1",
+   "prompt_sha256": "9a7f0b2f9b1b9c3b",
+   "usage": {
+    "input_tokens": 1543,
+    "output_tokens": 115,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "at": "2026-12-02T11:58:38"
+  },
+  "19aaaacb67b4be232b43adbb00242201d993b2c1abc2c89e8f007915c6e6ec5e correct": {
+   "verdict": "pass",
+   "reason": "The answer correctly identifies the method 'make_not_authenticated_error' that needs to be overridden, satisfying all key points without containing any false statements.",
+   "error": null,
+   "statements": [],
+   "unverified_quotes": [],
+   "model": "gemini-3.5-flash-lite",
+   "prompt": "judge_correctness@v1",
+   "prompt_sha256": "9c144f87ad2a2fb2",
+   "usage": {
+    "input_tokens": 334,
+    "output_tokens": 49,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "at": "2026-12-02T11:58:44"
+  },
+  "19aaaacb67b4be232b43adbb00242201d993b2c1abc2c89e8f007915c6e6ec5e faithful": {
+   "verdict": "pass",
+   "reason": "The statement in the answer is directly supported by the text in the first source.",
+   "error": null,
+   "statements": [
+    {
+     "text": "You can revert to the old behavior by overriding the `make_not_authenticated_error` method in your security classes.",
+     "supported": true,
+     "quote": "you can revert to it by overriding the method `make_not_authenticated_error` in your security classes."
+    }
+   ],
+   "unverified_quotes": [],
+   "model": "gemini-3.5-flash-lite",
+   "prompt": "judge_faithfulness@v1",
+   "prompt_sha256": "9a7f0b2f9b1b9c3b",
+   "usage": {
+    "input_tokens": 1449,
+    "output_tokens": 116,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "at": "2026-12-02T11:58:50"
+  },
+  "2430e30c8ef1cc380df45ac0e394f64a49415a5a10ce6da61f27dece9717ff43 correct": {
+   "verdict": "fail",
+   "reason": "The answer claims the sources do not state the default allowed methods, but the question asks about FastAPI's CORSMiddleware default, which is GET only, and the user said it is not known.",
+   "error": null,
+   "statements": [],
+   "unverified_quotes": [],
+   "model": "gemini-3.5-flash-lite",
+   "prompt": "judge_correctness@v1",
+   "prompt_sha256": "9c144f87ad2a2fb2",
+   "usage": {
+    "input_tokens": 380,
+    "output_tokens": 59,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "at": "2026-12-02T11:58:56"
+  },
+  "2430e30c8ef1cc380df45ac0e394f64a49415a5a10ce6da61f27dece9717ff43 faithful": {
+   "verdict": "pass",
+   "reason": "All statements made in the answer are directly supported by the text in source [1].",
+   "error": null,
+   "statements": [
+    {
+     "text": "The provided sources do not state which HTTP methods are allowed by default",
+     "supported": true,
+     "quote": "The default parameters used by the CORSMiddleware implementation are restrictive by default"
+    },
+    {
+     "text": "they only mention that the default parameters are restrictive and that you must explicitly enable specific methods or use the wildcard \"*\"",
+     "supported": true,
+     "quote": "you'll need to explicitly enable particular origins, methods, or headers, in order for browsers to be permitted to use them in a Cross-Domain context."
+    }
+   ],
+   "unverified_quotes": [
+    "The provided sources do not state which HTTP methods are allowed by default"
+   ],
+   "model": "gemini-3.5-flash-lite",
+   "prompt": "judge_faithfulness@v1",
+   "prompt_sha256": "9a7f0b2f9b1b9c3b",
+   "usage": {
+    "input_tokens": 1412,
+    "output_tokens": 181,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "at": "2026-12-02T11:59:03"
+  },
+  "f0eb0a15eac286289282c0e41d7e189d8704f4c68000505c6fd68e60ceb859ea correct": {
+   "verdict": "pass",
+   "reason": "The answer correctly identifies that a WebSocketDisconnect exception is raised and that it can be caught and handled, matching all key points.",
+   "error": null,
+   "statements": [],
+   "unverified_quotes": [],
+   "model": "gemini-3.5-flash-lite",
+   "prompt": "judge_correctness@v1",
+   "prompt_sha256": "9c144f87ad2a2fb2",
+   "usage": {
+    "input_tokens": 394,
+    "output_tokens": 43,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "at": "2026-12-02T11:59:08"
+  },
+  "f0eb0a15eac286289282c0e41d7e189d8704f4c68000505c6fd68e60ceb859ea faithful": {
+   "verdict": "pass",
+   "reason": "All statements made in the answer are directly supported by the provided sources.",
+   "error": null,
+   "statements": [
+    {
+     "text": "When a WebSocket connection is closed, a WebSocketDisconnect exception is raised",
+     "supported": true,
+     "quote": "When a WebSocket connection is closed, the await websocket.receive_text() will raise a WebSocketDisconnect exception"
+    },
+    {
+     "text": "You can catch and handle this exception",
+     "supported": true,
+     "quote": "which you can then catch and handle like in this example."
+    }
+   ],
+   "unverified_quotes": [
+    "When a WebSocket connection is closed, a WebSocketDisconnect exception is raised"
+   ],
+   "model": "gemini-3.5-flash-lite",
+   "prompt": "judge_faithfulness@v1",
+   "prompt_sha256": "9a7f0b2f9b1b9c3b",
+   "usage": {
+    "input_tokens": 1235,
+    "output_tokens": 147,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "at": "2026-12-02T11:59:15"
+  },
+  "7377cc3bce53549af4e8527fd830e3daeb2dd960ad07002e634099ff20dde237 correct": {
+   "verdict": "pass",
+   "reason": "The answer covers all key points correctly, explaining that UploadFile uses memory up to a limit and then stores on disk, preventing large files from consuming all memory.",
+   "error": null,
+   "statements": [],
+   "unverified_quotes": [],
+   "model": "gemini-3.5-flash-lite",
+   "prompt": "judge_correctness@v1",
+   "prompt_sha256": "9c144f87ad2a2fb2",
+   "usage": {
+    "input_tokens": 566,
+    "output_tokens": 50,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "at": "2026-12-02T11:59:20"
+  },
+  "7377cc3bce53549af4e8527fd830e3daeb2dd960ad07002e634099ff20dde237 faithful": {
+   "verdict": "fail",
+   "reason": "Most of the statements are supported by the sources, but the introductory claim that 'UploadFile is better than bytes' uses a subjective comparison not explicitly stated in that exact phrasing, though the advantages are clearly mentioned. Wait, looking closely at the first statement, it translates to 'UploadFile is better than bytes because:', which is a synthesis of the advantages over bytes mentioned in the sources. Let me evaluate strictly: the introduction is a summary of the facts that follow. However, statement 1 is an opinion/synthesis not strictly containing a distinct atomic fact other than serving as a header. Since most statements are directly backed by the sources, but statement 1 lacks a direct textual quote, it fails the strict source-matching requirement.",
+   "error": null,
+   "statements": [
+    {
+     "text": "UploadFile, bytes se behtar hai kyunki:",
+     "supported": false,
+     "quote": ""
+    },
+    {
+     "text": "Yeh \"spooled\" file ka upyog karta hai, jiska matlab hai ki file ek limit tak memory mein store hoti hai aur us limit ke baad ise disk par store kiya jata hai",
+     "supported": true,
+     "quote": "It uses a \"spooled\" file:\n    * A file stored in memory up to a maximum size limit, and after passing this limit it will be stored on disk."
+    },
+    {
+     "text": "Yeh badi files (jaise videos, images, ya large binaries) ko handle karne mein accha hai kyunki yeh saari memory consume nahi karta",
+     "supported": true,
+     "quote": "This means that it will work well for large files like images, videos, large binaries, etc. without consuming all the memory."
+    },
+    {
+     "text": "Ismein ek async file-like interface hota hai",
+     "supported": true,
+     "quote": "It has a file-like async interface."
+    },
+    {
+     "text": "Yeh ek Python SpooledTemporaryFile object expose karta hai, jise aap seedhe dusri libraries ko de sakte hain",
+     "supported": true,
+     "quote": "It exposes an actual Python SpooledTemporaryFile object that you can pass directly to other libraries that expect a file-like object."
+    },
+    {
+     "text": "bytes ke mamle mein poori file memory mein store hoti hai, jo badi files ke liye sahi nahi hai",
+     "supported": true,
+     "quote": "Keep in mind that this means that the whole contents will be stored in memory. This will work well for small files."
+    }
+   ],
+   "unverified_quotes": [
+    "Ismein ek async file-like interface hota hai",
+    "Yeh ek Python SpooledTemporaryFile object expose karta hai, jise aap seedhe dusri libraries ko de sakte hain"
+   ],
+   "model": "gemini-3.5-flash-lite",
+   "prompt": "judge_faithfulness@v1",
+   "prompt_sha256": "9a7f0b2f9b1b9c3b",
+   "usage": {
+    "input_tokens": 1405,
+    "output_tokens": 585,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "at": "2026-12-02T11:59:28"
+  },
+  "99735a8d4c2430cba1330e0bd01fb95e37acff74575cf8ee621a0c2a01b7ad93 correct": {
+   "verdict": "pass",
+   "reason": "The answer correctly mentions both key points: it contains a weak conjugate acid-base pair in a good amount, and it resists changes in pH when acid or base is added.",
+   "error": null,
+   "statements": [],
+   "unverified_quotes": [],
+   "model": "gemini-3.5-flash-lite",
+   "prompt": "judge_correctness@v1",
+   "prompt_sha256": "9c144f87ad2a2fb2",
+   "usage": {
+    "input_tokens": 467,
+    "output_tokens": 53,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "at": "2026-12-02T11:59:33"
+  },
+  "99735a8d4c2430cba1330e0bd01fb95e37acff74575cf8ee621a0c2a01b7ad93 faithful": {
+   "verdict": "pass",
+   "reason": "All the statements made in the answer are supported by the provided source texts, describing buffer solutions, their compositions, and their functions.",
+   "error": null,
+   "statements": [
+    {
+     "text": "Buffer solution ek aisa mixture hota hai jisme weak conjugate acid-base pair maujood hota hai.",
+     "supported": true,
+     "quote": "The presence of a weak conjugate acid-base pair in the solution"
+    },
+    {
+     "text": "Yeh solution apne andar milaye gaye thode bahut strong acid ya base ko neutralize kar sakta hai, jisse pH mein zyada badlav nahi aata.",
+     "supported": true,
+     "quote": "imparts the ability to neutralize modest amounts of added strong acid or base"
+    },
+    {
+     "text": "Ek buffer solution mein weak acid aur uske salt (jaise acetic acid aur sodium acetate) ka mishran ho sakta hai, ya fir weak base aur uske salt (jaise ammonia aur ammonium chloride) ka mishran ho sakta hai.",
+     "supported": true,
+     "quote": "A solution of acetic acid and sodium acetate (CH3COOH + CH3COONa) is an example of a buffer that consists of a weak acid and its salt. An example of a buffer that consists of a weak base and its salt is a solution of ammonia and ammonium chloride (NH3(aq) + NH4Cl(aq))."
+    },
+    {
+     "text": "Yeh solution mein maujood weak conjugate acid-base pair ki wajah se pH mein hone wale drastic badlavon ko rokne mein saksham hota hai.",
+     "supported": true,
+     "quote": "The presence of a weak conjugate acid-base pair in the solution imparts the ability to neutralize modest amounts of added strong acid or base"
+    }
+   ],
+   "unverified_quotes": [],
+   "model": "gemini-3.5-flash-lite",
+   "prompt": "judge_faithfulness@v1",
+   "prompt_sha256": "9a7f0b2f9b1b9c3b",
+   "usage": {
+    "input_tokens": 2338,
+    "output_tokens": 413,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "at": "2026-12-02T11:59:39"
+  },
+  "01a663d966d07d922bb1bfc2804ad6182b0e584db23ed07efe1d9c1602a87fbb correct": {
+   "verdict": "pass",
+   "reason": "The answer includes both key points: it mentions providing an alternative pathway (alternative reaction mechanism) and lower activation energy, without containing any false statements.",
+   "error": null,
+   "statements": [],
+   "unverified_quotes": [],
+   "model": "gemini-3.5-flash-lite",
+   "prompt": "judge_correctness@v1",
+   "prompt_sha256": "9c144f87ad2a2fb2",
+   "usage": {
+    "input_tokens": 336,
+    "output_tokens": 48,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "at": "2026-12-02T11:59:44"
+  },
+  "01a663d966d07d922bb1bfc2804ad6182b0e584db23ed07efe1d9c1602a87fbb faithful": {
+   "verdict": "pass",
+   "reason": "The answer accurately states in Hinglish/Hindi that a catalyst provides an alternative reaction mechanism with a lower activation energy to increase reaction speed, which is directly supported by the sources.",
+   "error": null,
+   "statements": [
+    {
+     "text": "Catalyst reaction ki speed ko badhane ke liye ek alternative reaction mechanism provide karta hai jisme activation energy (Ea) kam hoti hai.",
+     "supported": true,
+     "quote": "by providing an alternative reaction mechanism with a lower activation energy"
+    }
+   ],
+   "unverified_quotes": [],
+   "model": "gemini-3.5-flash-lite",
+   "prompt": "judge_faithfulness@v1",
+   "prompt_sha256": "9a7f0b2f9b1b9c3b",
+   "usage": {
+    "input_tokens": 2080,
+    "output_tokens": 128,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "at": "2026-12-02T11:59:51"
+  },
+  "1c5d654f3d3e0288addbde31711bf5424db4a016b0f078ec78933db9f48e0b08 correct": {
+   "verdict": "pass",
+   "reason": "The answer correctly includes the use of TestClient with the FastAPI application and the requirement that test function names start with test_.",
+   "error": null,
+   "statements": [],
+   "unverified_quotes": [],
+   "model": "gemini-3.5-flash-lite",
+   "prompt": "judge_correctness@v1",
+   "prompt_sha256": "9c144f87ad2a2fb2",
+   "usage": {
+    "input_tokens": 517,
+    "output_tokens": 43,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "at": "2026-12-02T11:59:56"
+  },
+  "1c5d654f3d3e0288addbde31711bf5424db4a016b0f078ec78933db9f48e0b08 faithful": {
+   "verdict": "pass",
+   "reason": "All statements made in the answer are directly supported by the provided sources.",
+   "error": null,
+   "statements": [
+    {
+     "text": "To test FastAPI applications with pytest, follow these steps:",
+     "supported": true,
+     "quote": "With it, you can use [pytest](https://docs.pytest.org/) directly with **FastAPI**."
+    },
+    {
+     "text": "Install httpx in your project.",
+     "supported": true,
+     "quote": "To use `TestClient`, first install [`httpx`](https://www.python-httpx.org)."
+    },
+    {
+     "text": "Import TestClient from fastapi.testclient (or starlette.testclient).",
+     "supported": true,
+     "quote": "You could also use `from starlette.testclient import TestClient`."
+    },
+    {
+     "text": "Create a TestClient by passing your FastAPI application to it.",
+     "supported": true,
+     "quote": "Create a `TestClient` by passing your **FastAPI** application to it."
+    },
+    {
+     "text": "Create test functions that start with test_ and use normal def (not async def).",
+     "supported": true,
+     "quote": "Create functions with a name that starts with `test_` (this is a standard `pytest` convention)... Notice that the testing functions are normal `def`, not `async def`."
+    },
+    {
+     "text": "Use the TestClient object like you would httpx and write standard assert statements.",
+     "supported": true,
+     "quote": "Use the `TestClient` object the same way as you do with `httpx`."
+    },
+    {
+     "text": "Because the TestClient is based on httpx, it is designed to be intuitive and familiar.",
+     "supported": true,
+     "quote": "It is based on [HTTPX](https://www.python-httpx.org), which in turn is designed based on Requests, so it's very familiar and intuitive."
+    },
+    {
+     "text": "If you need to perform asynchronous tasks during your tests, such as querying an asynchronous database, you should look at the advanced tutorial on async tests.",
+     "supported": true,
+     "quote": "If you want to call `async` functions in your tests apart from sending requests to your FastAPI application (e.g. asynchronous database functions), have a look at the [Async Tests](../advanced/async-tests.md) in the advanced tutorial."
+    },
+    {
+     "text": "Additionally, you can use the app.dependency_overrides attribute to override dependencies during your tests.",
+     "supported": true,
+     "quote": "To override a dependency for testing, you put as a key the original dependency (a function), and as the value, your dependency override (another function)."
+    }
+   ],
+   "unverified_quotes": [
+    "Create test functions that start with test_ and use normal def (not async def)."
+   ],
+   "model": "gemini-3.5-flash-lite",
+   "prompt": "judge_faithfulness@v1",
+   "prompt_sha256": "9a7f0b2f9b1b9c3b",
+   "usage": {
+    "input_tokens": 1413,
+    "output_tokens": 671,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "at": "2026-12-02T12:00:04"
+  },
+  "4a35c435e45e60383e14afc1a00e81c20c68905d1f98e70f32f240e204d9a493 correct": {
+   "verdict": "pass",
+   "reason": "The answer correctly states that a field validator must return the validated value, satisfying all key points without any false statements.",
+   "error": null,
+   "statements": [],
+   "unverified_quotes": [],
+   "model": "gemini-3.5-flash-lite",
+   "prompt": "judge_correctness@v1",
+   "prompt_sha256": "9c144f87ad2a2fb2",
+   "usage": {
+    "input_tokens": 325,
+    "output_tokens": 34,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "at": "2026-12-02T12:00:08"
+  },
+  "4a35c435e45e60383e14afc1a00e81c20c68905d1f98e70f32f240e204d9a493 faithful": {
+   "verdict": "pass",
+   "reason": "All statements made in the answer are directly supported by the provided sources.",
+   "error": null,
+   "statements": [
+    {
+     "text": "A field validator must return the validated value",
+     "supported": true,
+     "quote": "In its simplest form, a field validator is a callable taking the value to be validated as an argument and\n**returning the validated value**."
+    },
+    {
+     "text": "Returning the value is also required when performing checks or mutations",
+     "supported": true,
+     "quote": "The callable can perform checks for specific conditions (see\n[raising validation errors](#raising-validation-errors)) and make changes to the validated value (coercion or mutation)."
+    },
+    {
+     "text": "In the case of *after* validators, it is important to return the validated value",
+     "supported": true,
+     "quote": "Note that it is important to return the validated value."
+    }
+   ],
+   "unverified_quotes": [],
+   "model": "gemini-3.5-flash-lite",
+   "prompt": "judge_faithfulness@v1",
+   "prompt_sha256": "9a7f0b2f9b1b9c3b",
+   "usage": {
+    "input_tokens": 1858,
+    "output_tokens": 233,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "at": "2026-12-02T12:00:15"
+  },
+  "45755d90f843dbc98dbdf04b2a35d9316503939a1ce0c37cb005aabee1829b05 correct": {
+   "verdict": "pass",
+   "reason": "The answer correctly states that you should raise HTTPException and that FastAPI raises RequestValidationError for invalid request data.",
+   "error": null,
+   "statements": [],
+   "unverified_quotes": [],
+   "model": "gemini-3.5-flash-lite",
+   "prompt": "judge_correctness@v1",
+   "prompt_sha256": "9c144f87ad2a2fb2",
+   "usage": {
+    "input_tokens": 346,
+    "output_tokens": 38,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "at": "2026-12-02T12:00:20"
+  },
+  "45755d90f843dbc98dbdf04b2a35d9316503939a1ce0c37cb005aabee1829b05 faithful": {
+   "verdict": "pass",
+   "reason": "Both statements in the answer are directly supported by the provided sources.",
+   "error": null,
+   "statements": [
+    {
+     "text": "You should raise `HTTPException` to abort a request and show an error to the client",
+     "supported": true,
+     "quote": "These are the exceptions that you can raise to show errors to the client."
+    },
+    {
+     "text": "When a request contains invalid data, FastAPI internally raises a `RequestValidationError`",
+     "supported": true,
+     "quote": "When a request contains invalid data, **FastAPI** internally raises a `RequestValidationError`."
+    }
+   ],
+   "unverified_quotes": [],
+   "model": "gemini-3.5-flash-lite",
+   "prompt": "judge_faithfulness@v1",
+   "prompt_sha256": "9a7f0b2f9b1b9c3b",
+   "usage": {
+    "input_tokens": 1088,
+    "output_tokens": 160,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "at": "2026-12-02T12:00:26"
+  },
+  "758e5f942c52edd9861228380d3ba8d221ac97ba83b73036d6f352e7871a3894 correct": {
+   "verdict": "pass",
+   "reason": "The answer correctly includes both Avogadro's number and Boltzmann's constant with their exact values and proper units as required by the key points, without any false statements.",
+   "error": null,
+   "statements": [],
+   "unverified_quotes": [],
+   "model": "gemini-3.5-flash-lite",
+   "prompt": "judge_correctness@v1",
+   "prompt_sha256": "9c144f87ad2a2fb2",
+   "usage": {
+    "input_tokens": 447,
+    "output_tokens": 53,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "at": "2026-12-02T12:00:32"
+  },
+  "758e5f942c52edd9861228380d3ba8d221ac97ba83b73036d6f352e7871a3894 faithful": {
+   "verdict": "pass",
+   "reason": "All facts stated in the answer are directly supported by the constants table in the first source.",
+   "error": null,
+   "statements": [
+    {
+     "text": "Avogadro’s number is 6.02214076 × 10^23 mol^-1",
+     "supported": true,
+     "quote": "Avogadro’s number 6.02214076  1023 mol−1"
+    },
+    {
+     "text": "Boltzmann’s constant (k) is 1.380649 × 10^-23 J K^-1",
+     "supported": true,
+     "quote": "Boltzmann’s constant (k) 1.380649  10−23 J K−1"
+    }
+   ],
+   "unverified_quotes": [],
+   "model": "gemini-3.5-flash-lite",
+   "prompt": "judge_faithfulness@v1",
+   "prompt_sha256": "9a7f0b2f9b1b9c3b",
+   "usage": {
+    "input_tokens": 2325,
+    "output_tokens": 206,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "at": "2026-12-02T12:00:39"
+  }
+ },
+ "table": {
+  "1 baseline": {
+   "questions": 12,
+   "recall@5": 0.6666666666666666,
+   "ndcg@5": 0.6359108127976215,
+   "exact_refusals_on_answerable": 0,
+   "correct_pass": 9,
+   "correct_errors": 0,
+   "faithful_pass": 12,
+   "faithful_judged": 12,
+   "faithful_errors": 0,
+   "usd_per_query": 0.0004834791666666666,
+   "cost_known": "12/12",
+   "median_ms": 3715.1,
+   "p95_ms": 80591.5,
+   "correct_by_question": {
+    "N01": "pass",
+    "N03": "pass",
+    "N07": "fail",
+    "N09": "pass",
+    "N10": "fail",
+    "N13": "pass",
+    "N14": "pass",
+    "N15": "pass",
+    "N16": "pass",
+    "N17": "pass",
+    "N19": "fail",
+    "N20": "pass"
+   },
+   "faithful_by_question": {
+    "N01": "pass",
+    "N03": "pass",
+    "N07": "pass",
+    "N09": "pass",
+    "N10": "pass",
+    "N13": "pass",
+    "N14": "pass",
+    "N15": "pass",
+    "N16": "pass",
+    "N17": "pass",
+    "N19": "pass",
+    "N20": "pass"
+   }
+  },
+  "2 +hybrid": {
+   "questions": 12,
+   "recall@5": 0.7916666666666666,
+   "ndcg@5": 0.6629404925633487,
+   "exact_refusals_on_answerable": 0,
+   "correct_pass": 11,
+   "correct_errors": 0,
+   "faithful_pass": 11,
+   "faithful_judged": 12,
+   "faithful_errors": 0,
+   "usd_per_query": 0.0005430416666666666,
+   "cost_known": "12/12",
+   "median_ms": 5720.4,
+   "p95_ms": 31783.1,
+   "correct_by_question": {
+    "N01": "pass",
+    "N03": "pass",
+    "N07": "fail",
+    "N09": "pass",
+    "N10": "pass",
+    "N13": "pass",
+    "N14": "pass",
+    "N15": "pass",
+    "N16": "pass",
+    "N17": "pass",
+    "N19": "pass",
+    "N20": "pass"
+   },
+   "faithful_by_question": {
+    "N01": "pass",
+    "N03": "pass",
+    "N07": "pass",
+    "N09": "pass",
+    "N10": "fail",
+    "N13": "pass",
+    "N14": "pass",
+    "N15": "pass",
+    "N16": "pass",
+    "N17": "pass",
+    "N19": "pass",
+    "N20": "pass"
+   }
+  }
+ },
+ "changes": {
+  "1 baseline -> 2 +hybrid correct": {
+   "compared": 12,
+   "better": [
+    "N10",
+    "N19"
+   ],
+   "worse": [],
+   "same": 10
+  },
+  "1 baseline -> 2 +hybrid faithful": {
+   "compared": 12,
+   "better": [],
+   "worse": [
+    "N10"
+   ],
+   "same": 11
+  }
+ },
+ "judge_model": "gemini-3.5-flash-lite"
+}

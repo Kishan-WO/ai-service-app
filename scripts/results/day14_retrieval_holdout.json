@@ -1,0 +1,1816 @@
+{
+ "rehearsal": false,
+ "limit": 10,
+ "setups": {
+  "1 baseline": {
+   "hybrid": false,
+   "rerank": false,
+   "rewrite": false
+  },
+  "2 +hybrid": {
+   "hybrid": true,
+   "rerank": false,
+   "rewrite": false
+  }
+ },
+ "table": {
+  "1 baseline": {
+   "groups": {
+    "all": {
+     "questions": 12,
+     "means": {
+      "hit@5": 0.6666666666666666,
+      "recall@5": 0.6666666666666666,
+      "precision@5": 0.13333333333333333,
+      "rr@5": 0.625,
+      "ndcg@5": 0.6359108127976215,
+      "hit@10": 0.8333333333333334,
+      "recall@10": 0.7916666666666666,
+      "precision@10": 0.08333333333333333,
+      "rr@10": 0.6493055555555556,
+      "ndcg@10": 0.6817136120247292
+     }
+    },
+    "category: exact_id": {
+     "questions": 2,
+     "means": {
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "precision@5": 0.2,
+      "rr@5": 1.0,
+      "ndcg@5": 1.0,
+      "hit@10": 1.0,
+      "recall@10": 1.0,
+      "precision@10": 0.1,
+      "rr@10": 1.0,
+      "ndcg@10": 1.0
+     }
+    },
+    "category: follow_up": {
+     "questions": 3,
+     "means": {
+      "hit@5": 0.3333333333333333,
+      "recall@5": 0.3333333333333333,
+      "precision@5": 0.06666666666666667,
+      "rr@5": 0.3333333333333333,
+      "ndcg@5": 0.3333333333333333,
+      "hit@10": 0.6666666666666666,
+      "recall@10": 0.6666666666666666,
+      "precision@10": 0.06666666666666667,
+      "rr@10": 0.3888888888888889,
+      "ndcg@10": 0.4520690623693407
+     }
+    },
+    "category: lookup": {
+     "questions": 5,
+     "means": {
+      "hit@5": 0.8,
+      "recall@5": 0.8,
+      "precision@5": 0.16,
+      "rr@5": 0.7,
+      "ndcg@5": 0.7261859507142916,
+      "hit@10": 0.8,
+      "recall@10": 0.8,
+      "precision@10": 0.08,
+      "rr@10": 0.7,
+      "ndcg@10": 0.7261859507142916
+     }
+    },
+    "category: multi_chunk": {
+     "questions": 1,
+     "means": {
+      "hit@5": 0.0,
+      "recall@5": 0.0,
+      "precision@5": 0.0,
+      "rr@5": 0.0,
+      "ndcg@5": 0.0,
+      "hit@10": 1.0,
+      "recall@10": 0.5,
+      "precision@10": 0.1,
+      "rr@10": 0.125,
+      "ndcg@10": 0.19342640361727081
+     }
+    },
+    "category: table": {
+     "questions": 1,
+     "means": {
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "precision@5": 0.2,
+      "rr@5": 1.0,
+      "ndcg@5": 1.0,
+      "hit@10": 1.0,
+      "recall@10": 1.0,
+      "precision@10": 0.1,
+      "rr@10": 1.0,
+      "ndcg@10": 1.0
+     }
+    },
+    "language: en": {
+     "questions": 8,
+     "means": {
+      "hit@5": 0.75,
+      "recall@5": 0.75,
+      "precision@5": 0.15000000000000002,
+      "rr@5": 0.6875,
+      "ndcg@5": 0.7038662191964322,
+      "hit@10": 0.875,
+      "recall@10": 0.8125,
+      "precision@10": 0.08750000000000001,
+      "rr@10": 0.703125,
+      "ndcg@10": 0.7280445196485911
+     }
+    },
+    "language: hi": {
+     "questions": 1,
+     "means": {
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "precision@5": 0.2,
+      "rr@5": 1.0,
+      "ndcg@5": 1.0,
+      "hit@10": 1.0,
+      "recall@10": 1.0,
+      "precision@10": 0.1,
+      "rr@10": 1.0,
+      "ndcg@10": 1.0
+     }
+    },
+    "language: hinglish": {
+     "questions": 3,
+     "means": {
+      "hit@5": 0.3333333333333333,
+      "recall@5": 0.3333333333333333,
+      "precision@5": 0.06666666666666667,
+      "rr@5": 0.3333333333333333,
+      "ndcg@5": 0.3333333333333333,
+      "hit@10": 0.6666666666666666,
+      "recall@10": 0.6666666666666666,
+      "precision@10": 0.06666666666666667,
+      "rr@10": 0.3888888888888889,
+      "ndcg@10": 0.4520690623693407
+     }
+    }
+   },
+   "median_ms": 884.0,
+   "p95_ms": 29054.0
+  },
+  "2 +hybrid": {
+   "groups": {
+    "all": {
+     "questions": 12,
+     "means": {
+      "hit@5": 0.8333333333333334,
+      "recall@5": 0.7916666666666666,
+      "precision@5": 0.16666666666666666,
+      "rr@5": 0.6277777777777778,
+      "ndcg@5": 0.6629404925633487,
+      "hit@10": 0.9166666666666666,
+      "recall@10": 0.9166666666666666,
+      "precision@10": 0.10000000000000002,
+      "rr@10": 0.6396825396825397,
+      "ndcg@10": 0.6947422995943934
+     }
+    },
+    "category: exact_id": {
+     "questions": 2,
+     "means": {
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "precision@5": 0.2,
+      "rr@5": 1.0,
+      "ndcg@5": 1.0,
+      "hit@10": 1.0,
+      "recall@10": 1.0,
+      "precision@10": 0.1,
+      "rr@10": 1.0,
+      "ndcg@10": 1.0
+     }
+    },
+    "category: follow_up": {
+     "questions": 3,
+     "means": {
+      "hit@5": 0.6666666666666666,
+      "recall@5": 0.6666666666666666,
+      "precision@5": 0.13333333333333333,
+      "rr@5": 0.39999999999999997,
+      "ndcg@5": 0.46228426907818054,
+      "hit@10": 0.6666666666666666,
+      "recall@10": 0.6666666666666666,
+      "precision@10": 0.06666666666666667,
+      "rr@10": 0.39999999999999997,
+      "ndcg@10": 0.46228426907818054
+     }
+    },
+    "category: lookup": {
+     "questions": 5,
+     "means": {
+      "hit@5": 0.8,
+      "recall@5": 0.8,
+      "precision@5": 0.16,
+      "rr@5": 0.6,
+      "ndcg@5": 0.652371901428583,
+      "hit@10": 1.0,
+      "recall@10": 1.0,
+      "precision@10": 0.1,
+      "rr@10": 0.6285714285714286,
+      "ndcg@10": 0.6932483809462802
+     }
+    },
+    "category: multi_chunk": {
+     "questions": 1,
+     "means": {
+      "hit@5": 1.0,
+      "recall@5": 0.5,
+      "precision@5": 0.2,
+      "rr@5": 0.3333333333333333,
+      "ndcg@5": 0.3065735963827292,
+      "hit@10": 1.0,
+      "recall@10": 1.0,
+      "precision@10": 0.2,
+      "rr@10": 0.3333333333333333,
+      "ndcg@10": 0.48381288316677695
+     }
+    },
+    "category: table": {
+     "questions": 1,
+     "means": {
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "precision@5": 0.2,
+      "rr@5": 1.0,
+      "ndcg@5": 1.0,
+      "hit@10": 1.0,
+      "recall@10": 1.0,
+      "precision@10": 0.1,
+      "rr@10": 1.0,
+      "ndcg@10": 1.0
+     }
+    },
+    "language: en": {
+     "questions": 8,
+     "means": {
+      "hit@5": 0.875,
+      "recall@5": 0.8125,
+      "precision@5": 0.17500000000000002,
+      "rr@5": 0.7291666666666666,
+      "ndcg@5": 0.7421879187442734,
+      "hit@10": 0.875,
+      "recall@10": 0.875,
+      "precision@10": 0.1,
+      "rr@10": 0.7291666666666666,
+      "ndcg@10": 0.7643428295922793
+     }
+    },
+    "language: hi": {
+     "questions": 1,
+     "means": {
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "precision@5": 0.2,
+      "rr@5": 1.0,
+      "ndcg@5": 1.0,
+      "hit@10": 1.0,
+      "recall@10": 1.0,
+      "precision@10": 0.1,
+      "rr@10": 1.0,
+      "ndcg@10": 1.0
+     }
+    },
+    "language: hinglish": {
+     "questions": 3,
+     "means": {
+      "hit@5": 0.6666666666666666,
+      "recall@5": 0.6666666666666666,
+      "precision@5": 0.13333333333333333,
+      "rr@5": 0.2333333333333333,
+      "ndcg@5": 0.3392608536019997,
+      "hit@10": 1.0,
+      "recall@10": 1.0,
+      "precision@10": 0.10000000000000002,
+      "rr@10": 0.28095238095238095,
+      "ndcg@10": 0.40738831946482845
+     }
+    }
+   },
+   "median_ms": 1019.2,
+   "p95_ms": 29201.2
+  }
+ },
+ "changes": {
+  "1 baseline -> 2 +hybrid": {
+   "recall@5": {
+    "better": [
+     "N10",
+     "N19"
+    ],
+    "worse": [],
+    "same": 10
+   },
+   "ndcg@5": {
+    "better": [
+     "N10",
+     "N19"
+    ],
+    "worse": [
+     "N15"
+    ],
+    "same": 9
+   }
+  }
+ },
+ "questions": {
+  "1 baseline": [
+   {
+    "id": "N01",
+    "category": "exact_id",
+    "language": "en",
+    "searched": "What causes the Pydantic error model-field-overridden?",
+    "ms": 2379.7,
+    "scores": {
+     "hit@5": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "rr@5": 1.0,
+     "ndcg@5": 1.0,
+     "hit@10": 1.0,
+     "recall@10": 1.0,
+     "precision@10": 0.1,
+     "rr@10": 1.0,
+     "ndcg@10": 1.0
+    },
+    "rewrite_rejected": [],
+    "retrieved": [
+     [
+      "pydantic-docs/errors/usage_errors.md",
+      15
+     ],
+     [
+      "pydantic-docs/errors/usage_errors.md",
+      16
+     ],
+     [
+      "pydantic-docs/errors/usage_errors.md",
+      40
+     ],
+     [
+      "pydantic-docs/errors/usage_errors.md",
+      20
+     ],
+     [
+      "pydantic-docs/errors/validation_errors.md",
+      44
+     ],
+     [
+      "pydantic-docs/errors/validation_errors.md",
+      37
+     ],
+     [
+      "pydantic-docs/concepts/models.md",
+      11
+     ],
+     [
+      "pydantic-docs/migration.md",
+      7
+     ],
+     [
+      "pydantic-docs/concepts/models.md",
+      16
+     ],
+     [
+      "pydantic-docs/errors/usage_errors.md",
+      29
+     ]
+    ]
+   },
+   {
+    "id": "N03",
+    "category": "exact_id",
+    "language": "en",
+    "searched": "I want HTTPBearer to return 403 again when authentication fails. Which method do I override?",
+    "ms": 869.5,
+    "scores": {
+     "hit@5": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "rr@5": 1.0,
+     "ndcg@5": 1.0,
+     "hit@10": 1.0,
+     "recall@10": 1.0,
+     "precision@10": 0.1,
+     "rr@10": 1.0,
+     "ndcg@10": 1.0
+    },
+    "rewrite_rejected": [],
+    "retrieved": [
+     [
+      "fastapi-docs/how-to/authentication-error-status-code.md",
+      0
+     ],
+     [
+      "fastapi-docs/tutorial/security/first-steps.md",
+      10
+     ],
+     [
+      "fastapi-docs/tutorial/handling-errors.md",
+      4
+     ],
+     [
+      "fastapi-docs/advanced/security/http-basic-auth.md",
+      0
+     ],
+     [
+      "fastapi-docs/tutorial/security/simple-oauth2.md",
+      11
+     ],
+     [
+      "fastapi-docs/tutorial/dependencies/dependencies-with-yield.md",
+      6
+     ],
+     [
+      "fastapi-docs/deployment/https.md",
+      17
+     ],
+     [
+      "fastapi-docs/tutorial/handling-errors.md",
+      1
+     ],
+     [
+      "fastapi-docs/tutorial/security/first-steps.md",
+      6
+     ],
+     [
+      "fastapi-docs/advanced/security/http-basic-auth.md",
+      7
+     ]
+    ]
+   },
+   {
+    "id": "N07",
+    "category": "follow_up",
+    "language": "en",
+    "searched": "Which HTTP methods does CORSMiddleware allow by default in FastAPI?",
+    "ms": 2964.7,
+    "scores": {
+     "hit@5": 0.0,
+     "recall@5": 0.0,
+     "precision@5": 0.0,
+     "rr@5": 0.0,
+     "ndcg@5": 0.0,
+     "hit@10": 0.0,
+     "recall@10": 0.0,
+     "precision@10": 0.0,
+     "rr@10": 0.0,
+     "ndcg@10": 0.0
+    },
+    "rewrite_rejected": [],
+    "retrieved": [
+     [
+      "fastapi-docs/tutorial/cors.md",
+      4
+     ],
+     [
+      "fastapi-docs/advanced/custom-response.md",
+      17
+     ],
+     [
+      "fastapi-docs/advanced/middleware.md",
+      1
+     ],
+     [
+      "fastapi-docs/tutorial/cors.md",
+      9
+     ],
+     [
+      "fastapi-docs/advanced/strict-content-type.md",
+      4
+     ],
+     [
+      "fastapi-docs/advanced/strict-content-type.md",
+      0
+     ],
+     [
+      "fastapi-docs/advanced/behind-a-proxy.md",
+      3
+     ],
+     [
+      "fastapi-docs/advanced/using-request-directly.md",
+      2
+     ],
+     [
+      "fastapi-docs/how-to/custom-request-and-route.md",
+      0
+     ],
+     [
+      "fastapi-docs/advanced/additional-status-codes.md",
+      0
+     ]
+    ]
+   },
+   {
+    "id": "N09",
+    "category": "follow_up",
+    "language": "en",
+    "searched": "what happens when the client closes a WebSocket connection in FastAPI?",
+    "ms": 29054.0,
+    "scores": {
+     "hit@5": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "rr@5": 1.0,
+     "ndcg@5": 1.0,
+     "hit@10": 1.0,
+     "recall@10": 1.0,
+     "precision@10": 0.1,
+     "rr@10": 1.0,
+     "ndcg@10": 1.0
+    },
+    "rewrite_rejected": [],
+    "retrieved": [
+     [
+      "fastapi-docs/advanced/websockets.md",
+      8
+     ],
+     [
+      "fastapi-docs/reference/websockets.md",
+      1
+     ],
+     [
+      "fastapi-docs/advanced/websockets.md",
+      6
+     ],
+     [
+      "fastapi-docs/reference/websockets.md",
+      0
+     ],
+     [
+      "fastapi-docs/reference/exceptions.md",
+      0
+     ],
+     [
+      "fastapi-docs/advanced/advanced-dependencies.md",
+      12
+     ],
+     [
+      "fastapi-docs/tutorial/server-sent-events.md",
+      9
+     ],
+     [
+      "fastapi-docs/tutorial/dependencies/dependencies-with-yield.md",
+      9
+     ],
+     [
+      "fastapi-docs/advanced/advanced-dependencies.md",
+      9
+     ],
+     [
+      "fastapi-docs/advanced/advanced-dependencies.md",
+      11
+     ]
+    ]
+   },
+   {
+    "id": "N10",
+    "category": "follow_up",
+    "language": "hinglish",
+    "searched": "FastAPI me bade video ke liye UploadFile bytes se better kyu hai?",
+    "ms": 1421.0,
+    "scores": {
+     "hit@5": 0.0,
+     "recall@5": 0.0,
+     "precision@5": 0.0,
+     "rr@5": 0.0,
+     "ndcg@5": 0.0,
+     "hit@10": 1.0,
+     "recall@10": 1.0,
+     "precision@10": 0.1,
+     "rr@10": 0.16666666666666666,
+     "ndcg@10": 0.3562071871080222
+    },
+    "rewrite_rejected": [],
+    "retrieved": [
+     [
+      "fastapi-docs/tutorial/request-forms-and-files.md",
+      1
+     ],
+     [
+      "fastapi-docs/tutorial/request-files.md",
+      2
+     ],
+     [
+      "fastapi-docs/tutorial/request-files.md",
+      6
+     ],
+     [
+      "fastapi-docs/tutorial/request-files.md",
+      9
+     ],
+     [
+      "fastapi-docs/advanced/request-body-limits.md",
+      0
+     ],
+     [
+      "fastapi-docs/tutorial/request-files.md",
+      3
+     ],
+     [
+      "fastapi-docs/advanced/stream-data.md",
+      4
+     ],
+     [
+      "fastapi-docs/advanced/request-body-limits.md",
+      1
+     ],
+     [
+      "fastapi-docs/advanced/additional-responses.md",
+      4
+     ],
+     [
+      "fastapi-docs/tutorial/request-forms.md",
+      4
+     ]
+    ]
+   },
+   {
+    "id": "N13",
+    "category": "lookup",
+    "language": "hinglish",
+    "searched": "buffer solution kya hota hai?",
+    "ms": 1079.8,
+    "scores": {
+     "hit@5": 0.0,
+     "recall@5": 0.0,
+     "precision@5": 0.0,
+     "rr@5": 0.0,
+     "ndcg@5": 0.0,
+     "hit@10": 0.0,
+     "recall@10": 0.0,
+     "precision@10": 0.0,
+     "rr@10": 0.0,
+     "ndcg@10": 0.0
+    },
+    "rewrite_rejected": [],
+    "retrieved": [
+     [
+      "openstax-chemistry-2e/chapter-14-acid-base-equilibria",
+      41
+     ],
+     [
+      "openstax-chemistry-2e/chapter-14-acid-base-equilibria",
+      42
+     ],
+     [
+      "openstax-chemistry-2e/chapter-14-acid-base-equilibria",
+      46
+     ],
+     [
+      "openstax-chemistry-2e/chapter-14-acid-base-equilibria",
+      83
+     ],
+     [
+      "openstax-chemistry-2e/chapter-14-acid-base-equilibria",
+      47
+     ],
+     [
+      "openstax-chemistry-2e/chapter-14-acid-base-equilibria",
+      48
+     ],
+     [
+      "openstax-chemistry-2e/chapter-14-acid-base-equilibria",
+      82
+     ],
+     [
+      "openstax-chemistry-2e/chapter-11-solutions-and-colloids",
+      14
+     ],
+     [
+      "openstax-chemistry-2e/chapter-14-acid-base-equilibria",
+      45
+     ],
+     [
+      "openstax-chemistry-2e/chapter-14-acid-base-equilibria",
+      63
+     ]
+    ]
+   },
+   {
+    "id": "N14",
+    "category": "lookup",
+    "language": "hi",
+    "searched": "सक्रियण ऊर्जा बहुत ज़्यादा हो तो अभिक्रिया की गति पर क्या असर होता है?",
+    "ms": 898.6,
+    "scores": {
+     "hit@5": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "rr@5": 1.0,
+     "ndcg@5": 1.0,
+     "hit@10": 1.0,
+     "recall@10": 1.0,
+     "precision@10": 0.1,
+     "rr@10": 1.0,
+     "ndcg@10": 1.0
+    },
+    "rewrite_rejected": [],
+    "retrieved": [
+     [
+      "openstax-chemistry-2e/chapter-12-kinetics",
+      36
+     ],
+     [
+      "openstax-chemistry-2e/chapter-12-kinetics",
+      38
+     ],
+     [
+      "openstax-chemistry-2e/chapter-12-kinetics",
+      35
+     ],
+     [
+      "openstax-chemistry-2e/chapter-12-kinetics",
+      60
+     ],
+     [
+      "openstax-chemistry-2e/chapter-12-kinetics",
+      57
+     ],
+     [
+      "openstax-chemistry-2e/chapter-12-kinetics",
+      37
+     ],
+     [
+      "openstax-chemistry-2e/chapter-12-kinetics",
+      78
+     ],
+     [
+      "openstax-chemistry-2e/chapter-12-kinetics",
+      10
+     ],
+     [
+      "openstax-chemistry-2e/chapter-12-kinetics",
+      11
+     ],
+     [
+      "openstax-chemistry-2e/chapter-12-kinetics",
+      61
+     ]
+    ]
+   },
+   {
+    "id": "N15",
+    "category": "lookup",
+    "language": "hinglish",
+    "searched": "catalyst reaction ki speed kaise badhata hai?",
+    "ms": 588.9,
+    "scores": {
+     "hit@5": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "rr@5": 1.0,
+     "ndcg@5": 1.0,
+     "hit@10": 1.0,
+     "recall@10": 1.0,
+     "precision@10": 0.1,
+     "rr@10": 1.0,
+     "ndcg@10": 1.0
+    },
+    "rewrite_rejected": [],
+    "retrieved": [
+     [
+      "openstax-chemistry-2e/chapter-12-kinetics",
+      60
+     ],
+     [
+      "openstax-chemistry-2e/chapter-12-kinetics",
+      10
+     ],
+     [
+      "openstax-chemistry-2e/chapter-12-kinetics",
+      82
+     ],
+     [
+      "openstax-chemistry-2e/chapter-12-kinetics",
+      11
+     ],
+     [
+      "openstax-chemistry-2e/chapter-13-fundamental-equilibrium-concepts",
+      21
+     ],
+     [
+      "openstax-chemistry-2e/chapter-12-kinetics",
+      1
+     ],
+     [
+      "openstax-chemistry-2e/chapter-13-fundamental-equilibrium-concepts",
+      22
+     ],
+     [
+      "openstax-chemistry-2e/chapter-12-kinetics",
+      57
+     ],
+     [
+      "openstax-chemistry-2e/chapter-12-kinetics",
+      48
+     ],
+     [
+      "openstax-chemistry-2e/chapter-12-kinetics",
+      62
+     ]
+    ]
+   },
+   {
+    "id": "N16",
+    "category": "lookup",
+    "language": "en",
+    "searched": "fastapi test with pytest how??",
+    "ms": 553.8,
+    "scores": {
+     "hit@5": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "rr@5": 1.0,
+     "ndcg@5": 1.0,
+     "hit@10": 1.0,
+     "recall@10": 1.0,
+     "precision@10": 0.1,
+     "rr@10": 1.0,
+     "ndcg@10": 1.0
+    },
+    "rewrite_rejected": [],
+    "retrieved": [
+     [
+      "fastapi-docs/tutorial/testing.md",
+      1
+     ],
+     [
+      "fastapi-docs/tutorial/testing.md",
+      0
+     ],
+     [
+      "fastapi-docs/advanced/async-tests.md",
+      6
+     ],
+     [
+      "fastapi-docs/tutorial/testing.md",
+      2
+     ],
+     [
+      "fastapi-docs/advanced/async-tests.md",
+      2
+     ],
+     [
+      "fastapi-docs/advanced/async-tests.md",
+      0
+     ],
+     [
+      "fastapi-docs/deployment/versions.md",
+      6
+     ],
+     [
+      "fastapi-docs/features.md",
+      11
+     ],
+     [
+      "fastapi-docs/index.md",
+      2
+     ],
+     [
+      "fastapi-docs/deployment/manually.md",
+      3
+     ]
+    ]
+   },
+   {
+    "id": "N17",
+    "category": "lookup",
+    "language": "en",
+    "searched": "pydantic field validator what should it return",
+    "ms": 675.8,
+    "scores": {
+     "hit@5": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "rr@5": 0.5,
+     "ndcg@5": 0.6309297535714575,
+     "hit@10": 1.0,
+     "recall@10": 1.0,
+     "precision@10": 0.1,
+     "rr@10": 0.5,
+     "ndcg@10": 0.6309297535714575
+    },
+    "rewrite_rejected": [],
+    "retrieved": [
+     [
+      "pydantic-docs/migration.md",
+      22
+     ],
+     [
+      "pydantic-docs/concepts/validators.md",
+      1
+     ],
+     [
+      "pydantic-docs/concepts/validators.md",
+      18
+     ],
+     [
+      "pydantic-docs/concepts/validators.md",
+      19
+     ],
+     [
+      "pydantic-docs/concepts/validators.md",
+      2
+     ],
+     [
+      "pydantic-docs/concepts/validation_decorator.md",
+      6
+     ],
+     [
+      "pydantic-docs/errors/validation_errors.md",
+      4
+     ],
+     [
+      "pydantic-docs/concepts/fields.md",
+      7
+     ],
+     [
+      "pydantic-docs/concepts/models.md",
+      19
+     ],
+     [
+      "pydantic-docs/concepts/types.md",
+      36
+     ]
+    ]
+   },
+   {
+    "id": "N19",
+    "category": "multi_chunk",
+    "language": "en",
+    "searched": "Should I return or raise HTTPException, and which exception does FastAPI raise itself for invalid request data?",
+    "ms": 534.9,
+    "scores": {
+     "hit@5": 0.0,
+     "recall@5": 0.0,
+     "precision@5": 0.0,
+     "rr@5": 0.0,
+     "ndcg@5": 0.0,
+     "hit@10": 1.0,
+     "recall@10": 0.5,
+     "precision@10": 0.1,
+     "rr@10": 0.125,
+     "ndcg@10": 0.19342640361727081
+    },
+    "rewrite_rejected": [],
+    "retrieved": [
+     [
+      "fastapi-docs/tutorial/handling-errors.md",
+      6
+     ],
+     [
+      "fastapi-docs/tutorial/dependencies/dependencies-with-yield.md",
+      5
+     ],
+     [
+      "fastapi-docs/tutorial/handling-errors.md",
+      10
+     ],
+     [
+      "fastapi-docs/tutorial/response-model.md",
+      12
+     ],
+     [
+      "fastapi-docs/advanced/response-directly.md",
+      1
+     ],
+     [
+      "fastapi-docs/reference/exceptions.md",
+      0
+     ],
+     [
+      "fastapi-docs/tutorial/handling-errors.md",
+      11
+     ],
+     [
+      "fastapi-docs/tutorial/handling-errors.md",
+      7
+     ],
+     [
+      "fastapi-docs/advanced/response-directly.md",
+      0
+     ],
+     [
+      "fastapi-docs/deployment/concepts.md",
+      13
+     ]
+    ]
+   },
+   {
+    "id": "N20",
+    "category": "table",
+    "language": "en",
+    "searched": "What does the constants table give for Avogadro's number and Boltzmann's constant?",
+    "ms": 769.2,
+    "scores": {
+     "hit@5": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "rr@5": 1.0,
+     "ndcg@5": 1.0,
+     "hit@10": 1.0,
+     "recall@10": 1.0,
+     "precision@10": 0.1,
+     "rr@10": 1.0,
+     "ndcg@10": 1.0
+    },
+    "rewrite_rejected": [],
+    "retrieved": [
+     [
+      "openstax-chemistry-2e/appendix-d-fundamental-physical-constants",
+      0
+     ],
+     [
+      "openstax-chemistry-2e/chapter-9-gases",
+      26
+     ],
+     [
+      "openstax-chemistry-2e/chapter-9-gases",
+      66
+     ],
+     [
+      "openstax-chemistry-2e/chapter-9-gases",
+      25
+     ],
+     [
+      "openstax-chemistry-2e/chapter-9-gases",
+      58
+     ],
+     [
+      "openstax-chemistry-2e/chapter-9-gases",
+      76
+     ],
+     [
+      "openstax-chemistry-2e/appendix-g-standard-thermodynamic-properties-for-selected-su",
+      4
+     ],
+     [
+      "openstax-chemistry-2e/appendix-g-standard-thermodynamic-properties-for-selected-su",
+      11
+     ],
+     [
+      "openstax-chemistry-2e/chapter-3-composition-of-substances-and-solutions",
+      6
+     ],
+     [
+      "openstax-chemistry-2e/chapter-9-gases",
+      71
+     ]
+    ]
+   }
+  ],
+  "2 +hybrid": [
+   {
+    "id": "N01",
+    "category": "exact_id",
+    "language": "en",
+    "searched": "What causes the Pydantic error model-field-overridden?",
+    "ms": 1722.0,
+    "scores": {
+     "hit@5": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "rr@5": 1.0,
+     "ndcg@5": 1.0,
+     "hit@10": 1.0,
+     "recall@10": 1.0,
+     "precision@10": 0.1,
+     "rr@10": 1.0,
+     "ndcg@10": 1.0
+    },
+    "rewrite_rejected": [],
+    "retrieved": [
+     [
+      "pydantic-docs/errors/usage_errors.md",
+      15
+     ],
+     [
+      "pydantic-docs/errors/usage_errors.md",
+      16
+     ],
+     [
+      "pydantic-docs/integrations/mypy.md",
+      1
+     ],
+     [
+      "pydantic-docs/errors/validation_errors.md",
+      44
+     ],
+     [
+      "pydantic-docs/concepts/models.md",
+      64
+     ],
+     [
+      "pydantic-docs/concepts/models.md",
+      11
+     ],
+     [
+      "pydantic-docs/concepts/models.md",
+      25
+     ],
+     [
+      "pydantic-docs/integrations/pyrefly.md",
+      3
+     ],
+     [
+      "pydantic-docs/errors/usage_errors.md",
+      23
+     ],
+     [
+      "pydantic-docs/errors/validation_errors.md",
+      78
+     ]
+    ]
+   },
+   {
+    "id": "N03",
+    "category": "exact_id",
+    "language": "en",
+    "searched": "I want HTTPBearer to return 403 again when authentication fails. Which method do I override?",
+    "ms": 766.8,
+    "scores": {
+     "hit@5": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "rr@5": 1.0,
+     "ndcg@5": 1.0,
+     "hit@10": 1.0,
+     "recall@10": 1.0,
+     "precision@10": 0.1,
+     "rr@10": 1.0,
+     "ndcg@10": 1.0
+    },
+    "rewrite_rejected": [],
+    "retrieved": [
+     [
+      "fastapi-docs/how-to/authentication-error-status-code.md",
+      0
+     ],
+     [
+      "fastapi-docs/tutorial/security/simple-oauth2.md",
+      11
+     ],
+     [
+      "fastapi-docs/tutorial/bigger-applications.md",
+      21
+     ],
+     [
+      "fastapi-docs/advanced/custom-response.md",
+      5
+     ],
+     [
+      "fastapi-docs/advanced/custom-response.md",
+      4
+     ],
+     [
+      "fastapi-docs/tutorial/security/first-steps.md",
+      10
+     ],
+     [
+      "fastapi-docs/advanced/testing-dependencies.md",
+      1
+     ],
+     [
+      "fastapi-docs/tutorial/handling-errors.md",
+      4
+     ],
+     [
+      "fastapi-docs/tutorial/body-updates.md",
+      5
+     ],
+     [
+      "fastapi-docs/advanced/custom-response.md",
+      15
+     ]
+    ]
+   },
+   {
+    "id": "N07",
+    "category": "follow_up",
+    "language": "en",
+    "searched": "Which HTTP methods does CORSMiddleware allow by default in FastAPI?",
+    "ms": 3233.1,
+    "scores": {
+     "hit@5": 0.0,
+     "recall@5": 0.0,
+     "precision@5": 0.0,
+     "rr@5": 0.0,
+     "ndcg@5": 0.0,
+     "hit@10": 0.0,
+     "recall@10": 0.0,
+     "precision@10": 0.0,
+     "rr@10": 0.0,
+     "ndcg@10": 0.0
+    },
+    "rewrite_rejected": [],
+    "retrieved": [
+     [
+      "fastapi-docs/tutorial/cors.md",
+      4
+     ],
+     [
+      "fastapi-docs/deployment/https.md",
+      17
+     ],
+     [
+      "fastapi-docs/tutorial/cors.md",
+      6
+     ],
+     [
+      "fastapi-docs/how-to/extending-openapi.md",
+      1
+     ],
+     [
+      "fastapi-docs/advanced/custom-response.md",
+      17
+     ],
+     [
+      "fastapi-docs/advanced/behind-a-proxy.md",
+      3
+     ],
+     [
+      "fastapi-docs/advanced/custom-response.md",
+      0
+     ],
+     [
+      "fastapi-docs/tutorial/body.md",
+      9
+     ],
+     [
+      "fastapi-docs/tutorial/response-status-code.md",
+      0
+     ],
+     [
+      "fastapi-docs/advanced/generate-clients.md",
+      8
+     ]
+    ]
+   },
+   {
+    "id": "N09",
+    "category": "follow_up",
+    "language": "en",
+    "searched": "what happens when the client closes a WebSocket connection in FastAPI?",
+    "ms": 29201.2,
+    "scores": {
+     "hit@5": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "rr@5": 1.0,
+     "ndcg@5": 1.0,
+     "hit@10": 1.0,
+     "recall@10": 1.0,
+     "precision@10": 0.1,
+     "rr@10": 1.0,
+     "ndcg@10": 1.0
+    },
+    "rewrite_rejected": [],
+    "retrieved": [
+     [
+      "fastapi-docs/advanced/websockets.md",
+      8
+     ],
+     [
+      "fastapi-docs/reference/websockets.md",
+      1
+     ],
+     [
+      "fastapi-docs/reference/websockets.md",
+      0
+     ],
+     [
+      "fastapi-docs/advanced/websockets.md",
+      6
+     ],
+     [
+      "fastapi-docs/reference/exceptions.md",
+      0
+     ],
+     [
+      "fastapi-docs/tutorial/dependencies/dependencies-with-yield.md",
+      9
+     ],
+     [
+      "fastapi-docs/tutorial/server-sent-events.md",
+      9
+     ],
+     [
+      "fastapi-docs/advanced/opentelemetry.md",
+      0
+     ],
+     [
+      "fastapi-docs/advanced/websockets.md",
+      5
+     ],
+     [
+      "fastapi-docs/deployment/https.md",
+      2
+     ]
+    ]
+   },
+   {
+    "id": "N10",
+    "category": "follow_up",
+    "language": "hinglish",
+    "searched": "FastAPI me bade video ke liye UploadFile bytes se better kyu hai?",
+    "ms": 1593.9,
+    "scores": {
+     "hit@5": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "rr@5": 0.2,
+     "ndcg@5": 0.38685280723454163,
+     "hit@10": 1.0,
+     "recall@10": 1.0,
+     "precision@10": 0.1,
+     "rr@10": 0.2,
+     "ndcg@10": 0.38685280723454163
+    },
+    "rewrite_rejected": [],
+    "retrieved": [
+     [
+      "fastapi-docs/tutorial/request-files.md",
+      9
+     ],
+     [
+      "fastapi-docs/tutorial/request-files.md",
+      2
+     ],
+     [
+      "fastapi-docs/advanced/request-body-limits.md",
+      1
+     ],
+     [
+      "fastapi-docs/tutorial/request-forms-and-files.md",
+      1
+     ],
+     [
+      "fastapi-docs/tutorial/request-files.md",
+      3
+     ],
+     [
+      "fastapi-docs/reference/responses.md",
+      1
+     ],
+     [
+      "fastapi-docs/advanced/request-body-limits.md",
+      3
+     ],
+     [
+      "fastapi-docs/advanced/request-body-limits.md",
+      0
+     ],
+     [
+      "fastapi-docs/tutorial/request-files.md",
+      5
+     ],
+     [
+      "fastapi-docs/advanced/request-body-limits.md",
+      2
+     ]
+    ]
+   },
+   {
+    "id": "N13",
+    "category": "lookup",
+    "language": "hinglish",
+    "searched": "buffer solution kya hota hai?",
+    "ms": 1264.0,
+    "scores": {
+     "hit@5": 0.0,
+     "recall@5": 0.0,
+     "precision@5": 0.0,
+     "rr@5": 0.0,
+     "ndcg@5": 0.0,
+     "hit@10": 1.0,
+     "recall@10": 1.0,
+     "precision@10": 0.1,
+     "rr@10": 0.14285714285714285,
+     "ndcg@10": 0.20438239758848611
+    },
+    "rewrite_rejected": [],
+    "retrieved": [
+     [
+      "openstax-chemistry-2e/chapter-14-acid-base-equilibria",
+      41
+     ],
+     [
+      "openstax-chemistry-2e/chapter-14-acid-base-equilibria",
+      46
+     ],
+     [
+      "openstax-chemistry-2e/chapter-14-acid-base-equilibria",
+      42
+     ],
+     [
+      "openstax-chemistry-2e/chapter-14-acid-base-equilibria",
+      82
+     ],
+     [
+      "openstax-chemistry-2e/chapter-14-acid-base-equilibria",
+      45
+     ],
+     [
+      "openstax-chemistry-2e/chapter-14-acid-base-equilibria",
+      47
+     ],
+     [
+      "openstax-chemistry-2e/chapter-14-acid-base-equilibria",
+      40
+     ],
+     [
+      "openstax-chemistry-2e/chapter-14-acid-base-equilibria",
+      63
+     ],
+     [
+      "openstax-chemistry-2e/chapter-14-acid-base-equilibria",
+      48
+     ],
+     [
+      "openstax-chemistry-2e/chapter-14-acid-base-equilibria",
+      83
+     ]
+    ]
+   },
+   {
+    "id": "N14",
+    "category": "lookup",
+    "language": "hi",
+    "searched": "सक्रियण ऊर्जा बहुत ज़्यादा हो तो अभिक्रिया की गति पर क्या असर होता है?",
+    "ms": 918.4,
+    "scores": {
+     "hit@5": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "rr@5": 1.0,
+     "ndcg@5": 1.0,
+     "hit@10": 1.0,
+     "recall@10": 1.0,
+     "precision@10": 0.1,
+     "rr@10": 1.0,
+     "ndcg@10": 1.0
+    },
+    "rewrite_rejected": [],
+    "retrieved": [
+     [
+      "openstax-chemistry-2e/chapter-12-kinetics",
+      36
+     ],
+     [
+      "openstax-chemistry-2e/chapter-12-kinetics",
+      38
+     ],
+     [
+      "openstax-chemistry-2e/chapter-12-kinetics",
+      35
+     ],
+     [
+      "openstax-chemistry-2e/chapter-12-kinetics",
+      60
+     ],
+     [
+      "openstax-chemistry-2e/chapter-12-kinetics",
+      57
+     ],
+     [
+      "openstax-chemistry-2e/chapter-12-kinetics",
+      37
+     ],
+     [
+      "openstax-chemistry-2e/chapter-12-kinetics",
+      78
+     ],
+     [
+      "openstax-chemistry-2e/chapter-12-kinetics",
+      10
+     ],
+     [
+      "openstax-chemistry-2e/chapter-12-kinetics",
+      11
+     ],
+     [
+      "openstax-chemistry-2e/chapter-12-kinetics",
+      61
+     ]
+    ]
+   },
+   {
+    "id": "N15",
+    "category": "lookup",
+    "language": "hinglish",
+    "searched": "catalyst reaction ki speed kaise badhata hai?",
+    "ms": 777.9,
+    "scores": {
+     "hit@5": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "rr@5": 0.5,
+     "ndcg@5": 0.6309297535714575,
+     "hit@10": 1.0,
+     "recall@10": 1.0,
+     "precision@10": 0.1,
+     "rr@10": 0.5,
+     "ndcg@10": 0.6309297535714575
+    },
+    "rewrite_rejected": [],
+    "retrieved": [
+     [
+      "openstax-chemistry-2e/chapter-12-kinetics",
+      82
+     ],
+     [
+      "openstax-chemistry-2e/chapter-12-kinetics",
+      48
+     ],
+     [
+      "openstax-chemistry-2e/chapter-13-fundamental-equilibrium-concepts",
+      21
+     ],
+     [
+      "openstax-chemistry-2e/chapter-12-kinetics",
+      1
+     ],
+     [
+      "openstax-chemistry-2e/chapter-12-kinetics",
+      58
+     ],
+     [
+      "openstax-chemistry-2e/chapter-12-kinetics",
+      60
+     ],
+     [
+      "openstax-chemistry-2e/chapter-13-fundamental-equilibrium-concepts",
+      22
+     ],
+     [
+      "openstax-chemistry-2e/chapter-12-kinetics",
+      57
+     ],
+     [
+      "openstax-chemistry-2e/chapter-12-kinetics",
+      61
+     ],
+     [
+      "openstax-chemistry-2e/chapter-12-kinetics",
+      47
+     ]
+    ]
+   },
+   {
+    "id": "N16",
+    "category": "lookup",
+    "language": "en",
+    "searched": "fastapi test with pytest how??",
+    "ms": 665.3,
+    "scores": {
+     "hit@5": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "rr@5": 1.0,
+     "ndcg@5": 1.0,
+     "hit@10": 1.0,
+     "recall@10": 1.0,
+     "precision@10": 0.1,
+     "rr@10": 1.0,
+     "ndcg@10": 1.0
+    },
+    "rewrite_rejected": [],
+    "retrieved": [
+     [
+      "fastapi-docs/tutorial/testing.md",
+      1
+     ],
+     [
+      "fastapi-docs/tutorial/testing.md",
+      0
+     ],
+     [
+      "fastapi-docs/advanced/async-tests.md",
+      2
+     ],
+     [
+      "fastapi-docs/advanced/async-tests.md",
+      0
+     ],
+     [
+      "fastapi-docs/advanced/testing-dependencies.md",
+      2
+     ],
+     [
+      "fastapi-docs/features.md",
+      11
+     ],
+     [
+      "fastapi-docs/advanced/async-tests.md",
+      6
+     ],
+     [
+      "fastapi-docs/deployment/versions.md",
+      6
+     ],
+     [
+      "fastapi-docs/advanced/async-tests.md",
+      5
+     ],
+     [
+      "fastapi-docs/tutorial/testing.md",
+      2
+     ]
+    ]
+   },
+   {
+    "id": "N17",
+    "category": "lookup",
+    "language": "en",
+    "searched": "pydantic field validator what should it return",
+    "ms": 862.0,
+    "scores": {
+     "hit@5": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "rr@5": 0.5,
+     "ndcg@5": 0.6309297535714575,
+     "hit@10": 1.0,
+     "recall@10": 1.0,
+     "precision@10": 0.1,
+     "rr@10": 0.5,
+     "ndcg@10": 0.6309297535714575
+    },
+    "rewrite_rejected": [],
+    "retrieved": [
+     [
+      "pydantic-docs/concepts/validation_decorator.md",
+      6
+     ],
+     [
+      "pydantic-docs/concepts/validators.md",
+      1
+     ],
+     [
+      "pydantic-docs/migration.md",
+      22
+     ],
+     [
+      "pydantic-docs/concepts/validators.md",
+      2
+     ],
+     [
+      "pydantic-docs/concepts/validators.md",
+      19
+     ],
+     [
+      "pydantic-docs/concepts/validators.md",
+      8
+     ],
+     [
+      "pydantic-docs/concepts/validators.md",
+      4
+     ],
+     [
+      "pydantic-docs/concepts/types.md",
+      36
+     ],
+     [
+      "pydantic-docs/errors/usage_errors.md",
+      3
+     ],
+     [
+      "pydantic-docs/concepts/validators.md",
+      7
+     ]
+    ]
+   },
+   {
+    "id": "N19",
+    "category": "multi_chunk",
+    "language": "en",
+    "searched": "Should I return or raise HTTPException, and which exception does FastAPI raise itself for invalid request data?",
+    "ms": 815.2,
+    "scores": {
+     "hit@5": 1.0,
+     "recall@5": 0.5,
+     "precision@5": 0.2,
+     "rr@5": 0.3333333333333333,
+     "ndcg@5": 0.3065735963827292,
+     "hit@10": 1.0,
+     "recall@10": 1.0,
+     "precision@10": 0.2,
+     "rr@10": 0.3333333333333333,
+     "ndcg@10": 0.48381288316677695
+    },
+    "rewrite_rejected": [],
+    "retrieved": [
+     [
+      "fastapi-docs/tutorial/handling-errors.md",
+      6
+     ],
+     [
+      "fastapi-docs/tutorial/handling-errors.md",
+      10
+     ],
+     [
+      "fastapi-docs/tutorial/handling-errors.md",
+      7
+     ],
+     [
+      "fastapi-docs/reference/exceptions.md",
+      0
+     ],
+     [
+      "fastapi-docs/tutorial/dependencies/dependencies-with-yield.md",
+      5
+     ],
+     [
+      "fastapi-docs/tutorial/handling-errors.md",
+      5
+     ],
+     [
+      "fastapi-docs/tutorial/response-model.md",
+      0
+     ],
+     [
+      "fastapi-docs/advanced/opentelemetry.md",
+      10
+     ],
+     [
+      "fastapi-docs/advanced/advanced-dependencies.md",
+      16
+     ],
+     [
+      "fastapi-docs/tutorial/handling-errors.md",
+      2
+     ]
+    ]
+   },
+   {
+    "id": "N20",
+    "category": "table",
+    "language": "en",
+    "searched": "What does the constants table give for Avogadro's number and Boltzmann's constant?",
+    "ms": 1120.0,
+    "scores": {
+     "hit@5": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "rr@5": 1.0,
+     "ndcg@5": 1.0,
+     "hit@10": 1.0,
+     "recall@10": 1.0,
+     "precision@10": 0.1,
+     "rr@10": 1.0,
+     "ndcg@10": 1.0
+    },
+    "rewrite_rejected": [],
+    "retrieved": [
+     [
+      "openstax-chemistry-2e/appendix-d-fundamental-physical-constants",
+      0
+     ],
+     [
+      "openstax-chemistry-2e/chapter-9-gases",
+      25
+     ],
+     [
+      "openstax-chemistry-2e/chapter-9-gases",
+      26
+     ],
+     [
+      "openstax-chemistry-2e/chapter-3-composition-of-substances-and-solutions",
+      6
+     ],
+     [
+      "openstax-chemistry-2e/chapter-9-gases",
+      58
+     ],
+     [
+      "openstax-chemistry-2e/chapter-9-gases",
+      71
+     ],
+     [
+      "openstax-chemistry-2e/chapter-9-gases",
+      66
+     ],
+     [
+      "openstax-chemistry-2e/chapter-2-atoms-molecules-and-ions",
+      5
+     ],
+     [
+      "openstax-chemistry-2e/chapter-9-gases",
+      68
+     ],
+     [
+      "openstax-chemistry-2e/chapter-11-solutions-and-colloids",
+      35
+     ]
+    ]
+   }
+  ]
+ }
+}

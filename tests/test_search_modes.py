@@ -192,3 +192,10 @@ async def test_hybrid_needs_a_signed_in_user(
 
     assert response.status_code == 401
     assert (fakes.embedded, fakes.keyword_calls) == ([], [])
+
+
+def test_hybrid_is_the_default_search_mode() -> None:
+    """Day 14 decision: the setting's own default is hybrid; the tests force vector in conftest."""
+    from ai_service.core.config import Settings
+
+    assert Settings.model_fields["SEARCH_MODE"].default == "hybrid"
