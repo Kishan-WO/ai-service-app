@@ -1,0 +1,1626 @@
+{
+ "top_k": 5,
+ "key": {
+  "Q1": {
+   "A": "fixed",
+   "B": "recursive",
+   "C": "markdown"
+  },
+  "Q2": {
+   "A": "fixed",
+   "B": "recursive",
+   "C": "markdown"
+  },
+  "Q3": {
+   "A": "recursive",
+   "B": "fixed",
+   "C": "markdown"
+  },
+  "Q4": {
+   "A": "fixed",
+   "B": "markdown",
+   "C": "recursive"
+  },
+  "Q5": {
+   "A": "fixed",
+   "B": "markdown",
+   "C": "recursive"
+  },
+  "Q6": {
+   "A": "fixed",
+   "B": "markdown",
+   "C": "recursive"
+  },
+  "Q7": {
+   "A": "markdown",
+   "B": "recursive",
+   "C": "fixed"
+  },
+  "Q8": {
+   "A": "fixed",
+   "B": "markdown",
+   "C": "recursive"
+  },
+  "Q9": {
+   "A": "markdown",
+   "B": "recursive",
+   "C": "fixed"
+  },
+  "Q10": {
+   "A": "markdown",
+   "B": "fixed",
+   "C": "recursive"
+  }
+ },
+ "rows": [
+  {
+   "id": "Q1",
+   "category": "split table (Day 11, task 5)",
+   "strategy": "fixed",
+   "letter": "A",
+   "score": "partial",
+   "refused": false,
+   "answer": "Based on the provided documents, the metadata fields for the API have the following types:\n\n*   **Strings (`str`):** `title`, `summary`, `description`, `version`, and `terms_of_service` [1].\n*   **Dictionaries (`dict`):** `contact` [1].",
+   "stop_reason": "stop",
+   "model": "gemini-3.1-flash-lite",
+   "usage": {
+    "input_tokens": 2143,
+    "output_tokens": 66,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "shared_call": false,
+   "prompt_sha256": "92f17acb440d56976137fd081667738068bfd00da1113208ee6fe54b0ede3f4d",
+   "cited": [
+    1
+   ],
+   "invalid_citations": [],
+   "evidence_found": 6,
+   "evidence_total": 7,
+   "retrieved": [
+    {
+     "score": 0.6629,
+     "source": "fastapi-docs/tutorial/metadata.md",
+     "chunk_index": 0
+    },
+    {
+     "score": 0.6401,
+     "source": "fastapi-docs/tutorial/body-multiple-params.md",
+     "chunk_index": 1
+    },
+    {
+     "score": 0.6259,
+     "source": "fastapi-docs/features.md",
+     "chunk_index": 0
+    },
+    {
+     "score": 0.6006,
+     "source": "fastapi-docs/features.md",
+     "chunk_index": 2
+    },
+    {
+     "score": 0.5994,
+     "source": "fastapi-docs/python-types.md",
+     "chunk_index": 7
+    }
+   ]
+  },
+  {
+   "id": "Q1",
+   "category": "split table (Day 11, task 5)",
+   "strategy": "recursive",
+   "letter": "B",
+   "score": "partial",
+   "refused": false,
+   "answer": "The following FastAPI metadata fields are strings: `title`, `summary`, `description`, `version`, and `terms_of_service` [1]. The `contact` field is a dictionary [1].",
+   "stop_reason": "stop",
+   "model": "gemini-3.1-flash-lite",
+   "usage": {
+    "input_tokens": 1984,
+    "output_tokens": 42,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "shared_call": false,
+   "prompt_sha256": "7743d61424c3e1750e6b676c3df799e3327fcbc489a1389b3301dc04799d8670",
+   "cited": [
+    1
+   ],
+   "invalid_citations": [],
+   "evidence_found": 6,
+   "evidence_total": 7,
+   "retrieved": [
+    {
+     "score": 0.6668,
+     "source": "fastapi-docs/tutorial/metadata.md",
+     "chunk_index": 0
+    },
+    {
+     "score": 0.638,
+     "source": "fastapi-docs/index.md",
+     "chunk_index": 17
+    },
+    {
+     "score": 0.6299,
+     "source": "fastapi-docs/tutorial/first-steps.md",
+     "chunk_index": 4
+    },
+    {
+     "score": 0.6083,
+     "source": "fastapi-docs/tutorial/body-multiple-params.md",
+     "chunk_index": 1
+    },
+    {
+     "score": 0.6033,
+     "source": "fastapi-docs/features.md",
+     "chunk_index": 2
+    }
+   ]
+  },
+  {
+   "id": "Q1",
+   "category": "split table (Day 11, task 5)",
+   "strategy": "markdown",
+   "letter": "C",
+   "score": "wrong",
+   "refused": true,
+   "answer": "I don't know based on the provided documents.",
+   "stop_reason": "stop",
+   "model": "gemini-3.1-flash-lite",
+   "usage": {
+    "input_tokens": 1624,
+    "output_tokens": 11,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "shared_call": false,
+   "prompt_sha256": "2fb3b3dde3c08308db4a56a5aec8bb706151ce2370bc3c3e332ed5a9195aab4f",
+   "cited": [],
+   "invalid_citations": [],
+   "evidence_found": 0,
+   "evidence_total": 7,
+   "retrieved": [
+    {
+     "score": 0.6392,
+     "source": "fastapi-docs/tutorial/body-multiple-params.md",
+     "chunk_index": 3
+    },
+    {
+     "score": 0.6356,
+     "source": "fastapi-docs/tutorial/path-params.md",
+     "chunk_index": 19
+    },
+    {
+     "score": 0.6278,
+     "source": "fastapi-docs/index.md",
+     "chunk_index": 25
+    },
+    {
+     "score": 0.6271,
+     "source": "fastapi-docs/tutorial/request-forms.md",
+     "chunk_index": 4
+    },
+    {
+     "score": 0.6232,
+     "source": "fastapi-docs/tutorial/body.md",
+     "chunk_index": 4
+    }
+   ]
+  },
+  {
+   "id": "Q2",
+   "category": "split table (Day 11, task 5)",
+   "strategy": "fixed",
+   "letter": "A",
+   "score": "wrong",
+   "refused": false,
+   "answer": "Based on the provided documents, the following items from Pydantic V1 were moved to `pydantic.deprecated` in Pydantic V2:\n\n*   `pydantic.tools.schema_of` moved to `pydantic.deprecated.tools.schema_of` [4].\n*   `pydantic.tools.parse_obj_as` moved to `pydantic.deprecated.tools.parse_obj_as` [4].\n*   `pydantic.tools.schema_json_of` moved to `pydantic.deprecated.tools.schema_json_of` [4].\n*   `pydantic.json.pydantic_encoder` moved to `pydantic.deprecated.json.pydantic_encoder` [4].\n\nThe provided sources do not list any items that moved to `pydantic.v1` in the migration table. However, the sources note that Pydantic V2 includes Pydantic V1 components as a submodule `pydantic.v1` [1][5].",
+   "stop_reason": "stop",
+   "model": "gemini-3.1-flash-lite",
+   "usage": {
+    "input_tokens": 2243,
+    "output_tokens": 231,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "shared_call": false,
+   "prompt_sha256": "ccb0f6d54bdc6d0cf2baedfdf1c3db3825a2c9980073c9813a3b781d0a7f1498",
+   "cited": [
+    1,
+    4,
+    5
+   ],
+   "invalid_citations": [],
+   "evidence_found": 5,
+   "evidence_total": 23,
+   "retrieved": [
+    {
+     "score": 0.6841,
+     "source": "fastapi-docs/how-to/migrate-from-pydantic-v1-to-pydantic-v2.md",
+     "chunk_index": 1
+    },
+    {
+     "score": 0.6547,
+     "source": "pydantic-docs/migration.md",
+     "chunk_index": 0
+    },
+    {
+     "score": 0.6475,
+     "source": "pydantic-docs/version-policy.md",
+     "chunk_index": 0
+    },
+    {
+     "score": 0.6427,
+     "source": "pydantic-docs/migration.md",
+     "chunk_index": 37
+    },
+    {
+     "score": 0.6328,
+     "source": "fastapi-docs/how-to/migrate-from-pydantic-v1-to-pydantic-v2.md",
+     "chunk_index": 0
+    }
+   ]
+  },
+  {
+   "id": "Q2",
+   "category": "split table (Day 11, task 5)",
+   "strategy": "recursive",
+   "letter": "B",
+   "score": "wrong",
+   "refused": false,
+   "answer": "The provided sources do not mention any items moving to `pydantic.v1`; they only list items moving to `pydantic.deprecated` [3].\n\nThe items moved to `pydantic.deprecated` are:\n* `pydantic.tools.schema_of` moves to `pydantic.deprecated.tools.schema_of` [3].\n* `pydantic.tools.parse_obj_as` moves to `pydantic.deprecated.tools.parse_obj_as` [3].\n* `pydantic.tools.schema_json_of` moves to `pydantic.deprecated.tools.schema_json_of` [3].\n* `pydantic.json.pydantic_encoder` moves to `pydantic.deprecated.json.pydantic_encoder` [3].\n* `pydantic.validate_arguments` moves to `pydantic.deprecated.decorator.validate_arguments` [3].\n* `pydantic.json.custom_pydantic_encoder` moves to `pydantic.deprecated.json.custom_pydantic_encoder` [3].",
+   "stop_reason": "stop",
+   "model": "gemini-3.1-flash-lite",
+   "usage": {
+    "input_tokens": 1982,
+    "output_tokens": 252,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "shared_call": false,
+   "prompt_sha256": "d4a8784ebdf20a4be81765a15268b48c11f2e08fe1591cbfcd50363b78d1231c",
+   "cited": [
+    3
+   ],
+   "invalid_citations": [],
+   "evidence_found": 7,
+   "evidence_total": 23,
+   "retrieved": [
+    {
+     "score": 0.6856,
+     "source": "fastapi-docs/how-to/migrate-from-pydantic-v1-to-pydantic-v2.md",
+     "chunk_index": 1
+    },
+    {
+     "score": 0.6658,
+     "source": "pydantic-docs/version-policy.md",
+     "chunk_index": 0
+    },
+    {
+     "score": 0.6575,
+     "source": "pydantic-docs/migration.md",
+     "chunk_index": 39
+    },
+    {
+     "score": 0.6527,
+     "source": "pydantic-docs/migration.md",
+     "chunk_index": 0
+    },
+    {
+     "score": 0.6393,
+     "source": "pydantic-docs/migration.md",
+     "chunk_index": 2
+    }
+   ]
+  },
+  {
+   "id": "Q2",
+   "category": "split table (Day 11, task 5)",
+   "strategy": "markdown",
+   "letter": "C",
+   "score": "wrong",
+   "refused": true,
+   "answer": "I don't know based on the provided documents.",
+   "stop_reason": "stop",
+   "model": "gemini-3.1-flash-lite",
+   "usage": {
+    "input_tokens": 1118,
+    "output_tokens": 11,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "shared_call": false,
+   "prompt_sha256": "9788c40a83def740360f3117e160e1be42ae6a531bcfc12384ab20a87dcb69d2",
+   "cited": [],
+   "invalid_citations": [],
+   "evidence_found": 0,
+   "evidence_total": 23,
+   "retrieved": [
+    {
+     "score": 0.6919,
+     "source": "fastapi-docs/how-to/migrate-from-pydantic-v1-to-pydantic-v2.md",
+     "chunk_index": 3
+    },
+    {
+     "score": 0.6771,
+     "source": "pydantic-docs/migration.md",
+     "chunk_index": 0
+    },
+    {
+     "score": 0.6737,
+     "source": "fastapi-docs/how-to/migrate-from-pydantic-v1-to-pydantic-v2.md",
+     "chunk_index": 1
+    },
+    {
+     "score": 0.6658,
+     "source": "pydantic-docs/version-policy.md",
+     "chunk_index": 0
+    },
+    {
+     "score": 0.6626,
+     "source": "pydantic-docs/migration.md",
+     "chunk_index": 7
+    }
+   ]
+  },
+  {
+   "id": "Q3",
+   "category": "Markdown prose",
+   "strategy": "recursive",
+   "letter": "A",
+   "score": "wrong",
+   "refused": true,
+   "answer": "I don't know based on the provided documents.",
+   "stop_reason": "stop",
+   "model": "gemini-3.1-flash-lite",
+   "usage": {
+    "input_tokens": 2175,
+    "output_tokens": 11,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "shared_call": false,
+   "prompt_sha256": "c5f6ce7725e56f561216dd228dc78500cd31ce3217412be05974635303787eb7",
+   "cited": [],
+   "invalid_citations": [],
+   "evidence_found": 0,
+   "evidence_total": 1,
+   "retrieved": [
+    {
+     "score": 0.5988,
+     "source": "fastapi-docs/tutorial/bigger-applications.md",
+     "chunk_index": 10
+    },
+    {
+     "score": 0.5965,
+     "source": "fastapi-docs/advanced/security/oauth2-scopes.md",
+     "chunk_index": 3
+    },
+    {
+     "score": 0.569,
+     "source": "fastapi-docs/tutorial/bigger-applications.md",
+     "chunk_index": 2
+    },
+    {
+     "score": 0.5679,
+     "source": "fastapi-docs/tutorial/bigger-applications.md",
+     "chunk_index": 11
+    },
+    {
+     "score": 0.5593,
+     "source": "fastapi-docs/async.md",
+     "chunk_index": 1
+    }
+   ]
+  },
+  {
+   "id": "Q3",
+   "category": "Markdown prose",
+   "strategy": "fixed",
+   "letter": "B",
+   "score": "wrong",
+   "refused": true,
+   "answer": "I don't know based on the provided documents.",
+   "stop_reason": "stop",
+   "model": "gemini-3.1-flash-lite",
+   "usage": {
+    "input_tokens": 2263,
+    "output_tokens": 11,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "shared_call": false,
+   "prompt_sha256": "36459fd60c7b3e570fcbff69e887e7abd703ae73a027089f51b22218e4076ec2",
+   "cited": [],
+   "invalid_citations": [],
+   "evidence_found": 0,
+   "evidence_total": 1,
+   "retrieved": [
+    {
+     "score": 0.6058,
+     "source": "fastapi-docs/tutorial/bigger-applications.md",
+     "chunk_index": 2
+    },
+    {
+     "score": 0.6043,
+     "source": "fastapi-docs/tutorial/bigger-applications.md",
+     "chunk_index": 8
+    },
+    {
+     "score": 0.5917,
+     "source": "fastapi-docs/tutorial/bigger-applications.md",
+     "chunk_index": 10
+    },
+    {
+     "score": 0.5855,
+     "source": "fastapi-docs/advanced/generate-clients.md",
+     "chunk_index": 3
+    },
+    {
+     "score": 0.5713,
+     "source": "fastapi-docs/tutorial/bigger-applications.md",
+     "chunk_index": 11
+    }
+   ]
+  },
+  {
+   "id": "Q3",
+   "category": "Markdown prose",
+   "strategy": "markdown",
+   "letter": "C",
+   "score": "correct",
+   "refused": false,
+   "answer": "You must declare the path for `/users/me` before the one for `/users/{user_id}` [4]. This is because *path operations* are evaluated in order [4]. If you do not declare `/users/me` first, the path for `/users/{user_id}` would match `/users/me` and incorrectly \"think\" it is receiving a parameter `user_id` with a value of `\"me\"` [4].",
+   "stop_reason": "stop",
+   "model": "gemini-3.1-flash-lite",
+   "usage": {
+    "input_tokens": 1059,
+    "output_tokens": 93,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "shared_call": false,
+   "prompt_sha256": "a75529d5a4419b67f45c6d502d904c8fa662c4c6523bf53bdfacfa431c1cf705",
+   "cited": [
+    4
+   ],
+   "invalid_citations": [],
+   "evidence_found": 1,
+   "evidence_total": 1,
+   "retrieved": [
+    {
+     "score": 0.6791,
+     "source": "fastapi-docs/tutorial/bigger-applications.md",
+     "chunk_index": 4
+    },
+    {
+     "score": 0.6575,
+     "source": "fastapi-docs/tutorial/bigger-applications.md",
+     "chunk_index": 20
+    },
+    {
+     "score": 0.6219,
+     "source": "fastapi-docs/tutorial/query-params.md",
+     "chunk_index": 4
+    },
+    {
+     "score": 0.6057,
+     "source": "fastapi-docs/tutorial/path-params.md",
+     "chunk_index": 7
+    },
+    {
+     "score": 0.5957,
+     "source": "fastapi-docs/advanced/generate-clients.md",
+     "chunk_index": 6
+    }
+   ]
+  },
+  {
+   "id": "Q4",
+   "category": "Markdown list",
+   "strategy": "fixed",
+   "letter": "A",
+   "score": "correct",
+   "refused": false,
+   "answer": "The `.add_task()` method receives the following arguments:\n\n* A task function to be run in the background [2].\n* Any sequence of arguments that should be passed to the task function in order [2].\n* Any keyword arguments that should be passed to the task function [2].",
+   "stop_reason": "stop",
+   "model": "gemini-3.1-flash-lite",
+   "usage": {
+    "input_tokens": 1856,
+    "output_tokens": 61,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "shared_call": false,
+   "prompt_sha256": "d9b2ed252db020e633cd1ba0e6a8e89c37f12f35382a51254b1633c7b979a805",
+   "cited": [
+    2
+   ],
+   "invalid_citations": [],
+   "evidence_found": 3,
+   "evidence_total": 3,
+   "retrieved": [
+    {
+     "score": 0.6687,
+     "source": "fastapi-docs/tutorial/background-tasks.md",
+     "chunk_index": 2
+    },
+    {
+     "score": 0.6526,
+     "source": "fastapi-docs/tutorial/background-tasks.md",
+     "chunk_index": 1
+    },
+    {
+     "score": 0.5972,
+     "source": "fastapi-docs/tutorial/background-tasks.md",
+     "chunk_index": 0
+    },
+    {
+     "score": 0.5356,
+     "source": "fastapi-docs/reference/parameters.md",
+     "chunk_index": 0
+    },
+    {
+     "score": 0.4916,
+     "source": "fastapi-docs/tutorial/query-param-models.md",
+     "chunk_index": 2
+    }
+   ]
+  },
+  {
+   "id": "Q4",
+   "category": "Markdown list",
+   "strategy": "markdown",
+   "letter": "B",
+   "score": "wrong",
+   "refused": true,
+   "answer": "I don't know based on the provided documents.",
+   "stop_reason": "stop",
+   "model": "gemini-3.1-flash-lite",
+   "usage": {
+    "input_tokens": 1232,
+    "output_tokens": 11,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "shared_call": false,
+   "prompt_sha256": "8b91bc5884853c0555cc8bbf1caa9dfdd734f99ce87d820750099eb6ccf5afd2",
+   "cited": [],
+   "invalid_citations": [],
+   "evidence_found": 0,
+   "evidence_total": 3,
+   "retrieved": [
+    {
+     "score": 0.7105,
+     "source": "fastapi-docs/tutorial/background-tasks.md",
+     "chunk_index": 5
+    },
+    {
+     "score": 0.5976,
+     "source": "fastapi-docs/tutorial/background-tasks.md",
+     "chunk_index": 4
+    },
+    {
+     "score": 0.5854,
+     "source": "fastapi-docs/tutorial/background-tasks.md",
+     "chunk_index": 1
+    },
+    {
+     "score": 0.5718,
+     "source": "fastapi-docs/advanced/advanced-dependencies.md",
+     "chunk_index": 16
+    },
+    {
+     "score": 0.5555,
+     "source": "fastapi-docs/tutorial/background-tasks.md",
+     "chunk_index": 2
+    }
+   ]
+  },
+  {
+   "id": "Q4",
+   "category": "Markdown list",
+   "strategy": "recursive",
+   "letter": "C",
+   "score": "correct",
+   "refused": false,
+   "answer": "The `.add_task()` method receives the following arguments:\n\n* A task function to be run in the background [1].\n* Any sequence of arguments that should be passed to the task function in order [1].\n* Any keyword arguments that should be passed to the task function [1].",
+   "stop_reason": "stop",
+   "model": "gemini-3.1-flash-lite",
+   "usage": {
+    "input_tokens": 1919,
+    "output_tokens": 61,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "shared_call": false,
+   "prompt_sha256": "f3b81188e68f0b4bf4eeec52ee0d4b6bf48181fea171a0b6005947bd9dc6b32b",
+   "cited": [
+    1
+   ],
+   "invalid_citations": [],
+   "evidence_found": 3,
+   "evidence_total": 3,
+   "retrieved": [
+    {
+     "score": 0.6693,
+     "source": "fastapi-docs/tutorial/background-tasks.md",
+     "chunk_index": 1
+    },
+    {
+     "score": 0.6687,
+     "source": "fastapi-docs/tutorial/background-tasks.md",
+     "chunk_index": 2
+    },
+    {
+     "score": 0.5891,
+     "source": "fastapi-docs/tutorial/background-tasks.md",
+     "chunk_index": 0
+    },
+    {
+     "score": 0.5585,
+     "source": "fastapi-docs/advanced/advanced-dependencies.md",
+     "chunk_index": 8
+    },
+    {
+     "score": 0.5356,
+     "source": "fastapi-docs/reference/parameters.md",
+     "chunk_index": 0
+    }
+   ]
+  },
+  {
+   "id": "Q5",
+   "category": "Markdown, two places in one document",
+   "strategy": "fixed",
+   "letter": "A",
+   "score": "correct",
+   "refused": false,
+   "answer": "When using a dependency with `yield`, the execution timing of the code after `yield` depends on the `scope` parameter:\n\n*   With `Depends(scope=\"function\")`, the code after `yield` runs after the *path operation function* finishes, but before the response is sent to the client [2][4].\n*   With `Depends(scope=\"request\")` (the default), the code after `yield` runs after the response has been sent to the client [2][4].\n\nRegarding the use of `yield` inside a `try` block, if an exception occurs in the *path operation function*, it is passed to the dependencies with `yield` [4]. In most cases, you should re-raise that same exception or a new one from the dependency to ensure it is properly handled [4].",
+   "stop_reason": "stop",
+   "model": "gemini-3.1-flash-lite",
+   "usage": {
+    "input_tokens": 2146,
+    "output_tokens": 172,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "shared_call": false,
+   "prompt_sha256": "2961c969db3ccd806b55f23da1f2cbd3c9485b160c2f48bd457afd9e01504a8d",
+   "cited": [
+    2,
+    4
+   ],
+   "invalid_citations": [],
+   "evidence_found": 0,
+   "evidence_total": 2,
+   "retrieved": [
+    {
+     "score": 0.777,
+     "source": "fastapi-docs/advanced/advanced-dependencies.md",
+     "chunk_index": 6
+    },
+    {
+     "score": 0.7668,
+     "source": "fastapi-docs/advanced/advanced-dependencies.md",
+     "chunk_index": 5
+    },
+    {
+     "score": 0.7666,
+     "source": "fastapi-docs/tutorial/dependencies/dependencies-with-yield.md",
+     "chunk_index": 7
+    },
+    {
+     "score": 0.7156,
+     "source": "fastapi-docs/tutorial/dependencies/dependencies-with-yield.md",
+     "chunk_index": 5
+    },
+    {
+     "score": 0.6677,
+     "source": "fastapi-docs/tutorial/dependencies/dependencies-with-yield.md",
+     "chunk_index": 8
+    }
+   ]
+  },
+  {
+   "id": "Q5",
+   "category": "Markdown, two places in one document",
+   "strategy": "markdown",
+   "letter": "B",
+   "score": "correct",
+   "refused": false,
+   "answer": "The code after `yield` typically runs after the response is sent to the client when using the default `scope=\"request\"` [2][4]. If `Depends(scope=\"function\")` is used, the code after `yield` runs after the path operation function finishes but before the response is sent [2][4].\n\nRegarding the `try` block, if you catch an exception using `except` in a dependency with `yield` and do not raise it again (or raise a new one), FastAPI will not notice the exception [3]. In this scenario, the client will receive an HTTP 500 Internal Server Error, but the server will not have any logs or indications of the error [3].",
+   "stop_reason": "stop",
+   "model": "gemini-3.1-flash-lite",
+   "usage": {
+    "input_tokens": 1387,
+    "output_tokens": 146,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "shared_call": false,
+   "prompt_sha256": "5ef4a1ca2ec7b92fa3375ebd818f7653e3b3dead150118df4528ae00e44c5607",
+   "cited": [
+    2,
+    3,
+    4
+   ],
+   "invalid_citations": [],
+   "evidence_found": 0,
+   "evidence_total": 2,
+   "retrieved": [
+    {
+     "score": 0.7815,
+     "source": "fastapi-docs/advanced/advanced-dependencies.md",
+     "chunk_index": 12
+    },
+    {
+     "score": 0.7749,
+     "source": "fastapi-docs/advanced/advanced-dependencies.md",
+     "chunk_index": 11
+    },
+    {
+     "score": 0.7521,
+     "source": "fastapi-docs/tutorial/dependencies/dependencies-with-yield.md",
+     "chunk_index": 5
+    },
+    {
+     "score": 0.7494,
+     "source": "fastapi-docs/tutorial/dependencies/dependencies-with-yield.md",
+     "chunk_index": 9
+    },
+    {
+     "score": 0.7195,
+     "source": "fastapi-docs/tutorial/dependencies/dependencies-with-yield.md",
+     "chunk_index": 0
+    }
+   ]
+  },
+  {
+   "id": "Q5",
+   "category": "Markdown, two places in one document",
+   "strategy": "recursive",
+   "letter": "C",
+   "score": "partial",
+   "refused": false,
+   "answer": "Normally, the code after `yield` is executed after the response is sent to the client [1][4][5]. However, if you use `Depends(scope=\"function\")`, the code after `yield` runs after the path operation function finishes but before the response is sent [1][4]. Additionally, in versions of FastAPI prior to 0.118.0, the exit code ran after the path operation returned but before the response was sent [1][2].\n\nRegarding the use of `yield` inside a `try` block, the provided sources do not describe the specific behavior or result of placing a `yield` statement inside a `try` block.",
+   "stop_reason": "stop",
+   "model": "gemini-3.1-flash-lite",
+   "usage": {
+    "input_tokens": 2061,
+    "output_tokens": 139,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "shared_call": false,
+   "prompt_sha256": "71c6d06149973f89a3d3f1bf6490b5cc465309a5ddb3ee3c1a26b7e576cdb231",
+   "cited": [
+    1,
+    2,
+    4,
+    5
+   ],
+   "invalid_citations": [],
+   "evidence_found": 1,
+   "evidence_total": 2,
+   "retrieved": [
+    {
+     "score": 0.7805,
+     "source": "fastapi-docs/advanced/advanced-dependencies.md",
+     "chunk_index": 5
+    },
+    {
+     "score": 0.779,
+     "source": "fastapi-docs/advanced/advanced-dependencies.md",
+     "chunk_index": 6
+    },
+    {
+     "score": 0.6888,
+     "source": "fastapi-docs/advanced/advanced-dependencies.md",
+     "chunk_index": 8
+    },
+    {
+     "score": 0.674,
+     "source": "fastapi-docs/tutorial/dependencies/dependencies-with-yield.md",
+     "chunk_index": 5
+    },
+    {
+     "score": 0.6527,
+     "source": "fastapi-docs/tutorial/dependencies/dependencies-with-yield.md",
+     "chunk_index": 0
+    }
+   ]
+  },
+  {
+   "id": "Q6",
+   "category": "Markdown code examples",
+   "strategy": "fixed",
+   "letter": "A",
+   "score": "correct",
+   "refused": false,
+   "answer": "To enable strict mode for a single validation call, you can use the `strict=True` parameter when calling validation methods on Pydantic models or type adapters [1][3].\n\nTo enable strict mode for a specific field, you can set the `strict` parameter of the `Field()` function to `True` [2]. Alternatively, you can use the `Annotated` pattern with `Field(strict=True)` [2]. Note that the validation parameter takes priority over the field-level setting [2].",
+   "stop_reason": "stop",
+   "model": "gemini-3.1-flash-lite",
+   "usage": {
+    "input_tokens": 1961,
+    "output_tokens": 106,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "shared_call": false,
+   "prompt_sha256": "e909a3def99c47deb365c5cfc7b0990d99f17901cd92e327c8f891010ea6a1ba",
+   "cited": [
+    1,
+    2,
+    3
+   ],
+   "invalid_citations": [],
+   "evidence_found": 2,
+   "evidence_total": 2,
+   "retrieved": [
+    {
+     "score": 0.8112,
+     "source": "pydantic-docs/concepts/strict_mode.md",
+     "chunk_index": 2
+    },
+    {
+     "score": 0.7903,
+     "source": "pydantic-docs/concepts/strict_mode.md",
+     "chunk_index": 3
+    },
+    {
+     "score": 0.7499,
+     "source": "pydantic-docs/concepts/strict_mode.md",
+     "chunk_index": 1
+    },
+    {
+     "score": 0.73,
+     "source": "pydantic-docs/concepts/strict_mode.md",
+     "chunk_index": 0
+    },
+    {
+     "score": 0.7234,
+     "source": "pydantic-docs/concepts/conversion_table.md",
+     "chunk_index": 0
+    }
+   ]
+  },
+  {
+   "id": "Q6",
+   "category": "Markdown code examples",
+   "strategy": "markdown",
+   "letter": "B",
+   "score": "correct",
+   "refused": false,
+   "answer": "You can enable strict mode for a single validation call by using it as a validation parameter when using validation methods on Pydantic models or type adapters [2][3].\n\nTo enable strict mode for just one field, you set the `strict` parameter of the `Field()` function to `True` [1]. Alternatively, you can apply this constraint using the annotated pattern: `Annotated[int, Field(strict=True)]` [1].",
+   "stop_reason": "stop",
+   "model": "gemini-3.1-flash-lite",
+   "usage": {
+    "input_tokens": 1950,
+    "output_tokens": 92,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "shared_call": false,
+   "prompt_sha256": "3e21a03a0d2ae7e69f4f86e38450ec72a70268035fc89c755e78ed885451cf10",
+   "cited": [
+    1,
+    2,
+    3
+   ],
+   "invalid_citations": [],
+   "evidence_found": 2,
+   "evidence_total": 2,
+   "retrieved": [
+    {
+     "score": 0.7981,
+     "source": "pydantic-docs/concepts/strict_mode.md",
+     "chunk_index": 4
+    },
+    {
+     "score": 0.769,
+     "source": "pydantic-docs/concepts/strict_mode.md",
+     "chunk_index": 3
+    },
+    {
+     "score": 0.7585,
+     "source": "pydantic-docs/concepts/strict_mode.md",
+     "chunk_index": 1
+    },
+    {
+     "score": 0.7565,
+     "source": "pydantic-docs/why.md",
+     "chunk_index": 10
+    },
+    {
+     "score": 0.7429,
+     "source": "pydantic-docs/why.md",
+     "chunk_index": 11
+    }
+   ]
+  },
+  {
+   "id": "Q6",
+   "category": "Markdown code examples",
+   "strategy": "recursive",
+   "letter": "C",
+   "score": "correct",
+   "refused": false,
+   "answer": "You can enable strict mode for a single validation call by using the `strict=True` parameter within validation methods such as `model_validate()` or when using type adapters [1][2]. \n\nTo enable it for a single field, you can set the `strict` parameter to `True` within the `Field()` function [1][4]. Note that the validation parameter setting takes priority over the field-level setting [1].",
+   "stop_reason": "stop",
+   "model": "gemini-3.1-flash-lite",
+   "usage": {
+    "input_tokens": 2156,
+    "output_tokens": 89,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "shared_call": false,
+   "prompt_sha256": "8afc36aeaa5106d22ba3eb824a328f8edd77e45ba853ee0f331cca53a4fa6191",
+   "cited": [
+    1,
+    2,
+    4
+   ],
+   "invalid_citations": [],
+   "evidence_found": 2,
+   "evidence_total": 2,
+   "retrieved": [
+    {
+     "score": 0.8136,
+     "source": "pydantic-docs/concepts/strict_mode.md",
+     "chunk_index": 2
+    },
+    {
+     "score": 0.7585,
+     "source": "pydantic-docs/concepts/strict_mode.md",
+     "chunk_index": 1
+    },
+    {
+     "score": 0.7528,
+     "source": "pydantic-docs/why.md",
+     "chunk_index": 8
+    },
+    {
+     "score": 0.7403,
+     "source": "pydantic-docs/concepts/strict_mode.md",
+     "chunk_index": 3
+    },
+    {
+     "score": 0.7279,
+     "source": "pydantic-docs/concepts/strict_mode.md",
+     "chunk_index": 0
+    }
+   ]
+  },
+  {
+   "id": "Q7",
+   "category": "PDF prose",
+   "strategy": "markdown",
+   "letter": "A",
+   "score": "correct",
+   "refused": false,
+   "answer": "For the mathematics textbook, paragraph-level chunking achieved the highest average retrieval score [2]. For the narrative text, sentence-level chunking significantly outperformed all other methods [2].",
+   "stop_reason": "stop",
+   "model": "gemini-3.1-flash-lite",
+   "usage": {
+    "input_tokens": 1978,
+    "output_tokens": 37,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "shared_call": true,
+   "prompt_sha256": "d2fa198cc7cd06f597383f6e82ed89d3fef30f7ba7d604344fd4dfd0012baae5",
+   "cited": [
+    2
+   ],
+   "invalid_citations": [],
+   "evidence_found": 2,
+   "evidence_total": 2,
+   "retrieved": [
+    {
+     "score": 0.7199,
+     "source": "arxiv-papers/2607.24767.pdf",
+     "chunk_index": 9
+    },
+    {
+     "score": 0.7047,
+     "source": "arxiv-papers/2607.24767.pdf",
+     "chunk_index": 7
+    },
+    {
+     "score": 0.6897,
+     "source": "arxiv-papers/2607.24767.pdf",
+     "chunk_index": 8
+    },
+    {
+     "score": 0.6644,
+     "source": "arxiv-papers/2607.24767.pdf",
+     "chunk_index": 0
+    },
+    {
+     "score": 0.6375,
+     "source": "arxiv-papers/2607.24767.pdf",
+     "chunk_index": 6
+    }
+   ]
+  },
+  {
+   "id": "Q7",
+   "category": "PDF prose",
+   "strategy": "recursive",
+   "letter": "B",
+   "score": "correct",
+   "refused": false,
+   "answer": "For the mathematics textbook, paragraph-level chunking achieved the highest average retrieval score [2]. For the narrative text, sentence-level chunking significantly outperformed all other methods [2].",
+   "stop_reason": "stop",
+   "model": "gemini-3.1-flash-lite",
+   "usage": {
+    "input_tokens": 1978,
+    "output_tokens": 37,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "shared_call": false,
+   "prompt_sha256": "d2fa198cc7cd06f597383f6e82ed89d3fef30f7ba7d604344fd4dfd0012baae5",
+   "cited": [
+    2
+   ],
+   "invalid_citations": [],
+   "evidence_found": 2,
+   "evidence_total": 2,
+   "retrieved": [
+    {
+     "score": 0.7199,
+     "source": "arxiv-papers/2607.24767.pdf",
+     "chunk_index": 9
+    },
+    {
+     "score": 0.7047,
+     "source": "arxiv-papers/2607.24767.pdf",
+     "chunk_index": 7
+    },
+    {
+     "score": 0.6897,
+     "source": "arxiv-papers/2607.24767.pdf",
+     "chunk_index": 8
+    },
+    {
+     "score": 0.6644,
+     "source": "arxiv-papers/2607.24767.pdf",
+     "chunk_index": 0
+    },
+    {
+     "score": 0.6375,
+     "source": "arxiv-papers/2607.24767.pdf",
+     "chunk_index": 6
+    }
+   ]
+  },
+  {
+   "id": "Q7",
+   "category": "PDF prose",
+   "strategy": "fixed",
+   "letter": "C",
+   "score": "correct",
+   "refused": false,
+   "answer": "For the mathematics textbook, paragraph-level chunking achieved the highest average retrieval score [1][4]. For the narrative text, sentence-level chunking significantly outperformed all other methods [4].",
+   "stop_reason": "stop",
+   "model": "gemini-3.1-flash-lite",
+   "usage": {
+    "input_tokens": 2201,
+    "output_tokens": 39,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "shared_call": false,
+   "prompt_sha256": "31569931ea0243f709aa168738b474e58c7e49956dc436ca9c1d377301378410",
+   "cited": [
+    1,
+    4
+   ],
+   "invalid_citations": [],
+   "evidence_found": 2,
+   "evidence_total": 2,
+   "retrieved": [
+    {
+     "score": 0.6939,
+     "source": "arxiv-papers/2607.24767.pdf",
+     "chunk_index": 6
+    },
+    {
+     "score": 0.6839,
+     "source": "arxiv-papers/2607.24767.pdf",
+     "chunk_index": 8
+    },
+    {
+     "score": 0.6674,
+     "source": "arxiv-papers/2607.24767.pdf",
+     "chunk_index": 0
+    },
+    {
+     "score": 0.6417,
+     "source": "arxiv-papers/2607.24767.pdf",
+     "chunk_index": 7
+    },
+    {
+     "score": 0.6198,
+     "source": "arxiv-papers/2607.24767.pdf",
+     "chunk_index": 1
+    }
+   ]
+  },
+  {
+   "id": "Q8",
+   "category": "PDF table",
+   "strategy": "fixed",
+   "letter": "A",
+   "score": "correct",
+   "refused": false,
+   "answer": "For the granite-embedding-311m-multilingual-r2 model, the MTEB Code score after the contrastive fine-tuning stage was 53.5, and after the knowledge distillation stage, it was 62.0 [1].",
+   "stop_reason": "stop",
+   "model": "gemini-3.1-flash-lite",
+   "usage": {
+    "input_tokens": 2594,
+    "output_tokens": 56,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "shared_call": false,
+   "prompt_sha256": "9eaee0a8d434f9eff5678513d8f4a417558f1e4346c5df8cd4a873e31c9f8b06",
+   "cited": [
+    1
+   ],
+   "invalid_citations": [],
+   "evidence_found": 3,
+   "evidence_total": 3,
+   "retrieved": [
+    {
+     "score": 0.6499,
+     "source": "arxiv-papers/2605.13521.pdf",
+     "chunk_index": 15
+    },
+    {
+     "score": 0.5644,
+     "source": "arxiv-papers/2605.13521.pdf",
+     "chunk_index": 16
+    },
+    {
+     "score": 0.5354,
+     "source": "arxiv-papers/2605.13521.pdf",
+     "chunk_index": 11
+    },
+    {
+     "score": 0.5288,
+     "source": "arxiv-papers/2605.13521.pdf",
+     "chunk_index": 48
+    },
+    {
+     "score": 0.5129,
+     "source": "arxiv-papers/2605.13521.pdf",
+     "chunk_index": 3
+    }
+   ]
+  },
+  {
+   "id": "Q8",
+   "category": "PDF table",
+   "strategy": "markdown",
+   "letter": "B",
+   "score": "correct",
+   "refused": false,
+   "answer": "After the contrastive fine-tuning stage, the MTEB Code score for the granite-embedding-311m-multilingual-r2 model is 53.5 [1]. After the knowledge distillation stage, the MTEB Code score is 62.0 [1].",
+   "stop_reason": "stop",
+   "model": "gemini-3.1-flash-lite",
+   "usage": {
+    "input_tokens": 2473,
+    "output_tokens": 62,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "shared_call": true,
+   "prompt_sha256": "e884f2966f6123ba2e3fdd5e44f8a7bda51501f80e505a832edfb5036d3a8f62",
+   "cited": [
+    1
+   ],
+   "invalid_citations": [],
+   "evidence_found": 3,
+   "evidence_total": 3,
+   "retrieved": [
+    {
+     "score": 0.748,
+     "source": "arxiv-papers/2605.13521.pdf",
+     "chunk_index": 16
+    },
+    {
+     "score": 0.581,
+     "source": "arxiv-papers/2605.13521.pdf",
+     "chunk_index": 14
+    },
+    {
+     "score": 0.5447,
+     "source": "arxiv-papers/2605.13521.pdf",
+     "chunk_index": 17
+    },
+    {
+     "score": 0.5263,
+     "source": "arxiv-papers/2605.13521.pdf",
+     "chunk_index": 19
+    },
+    {
+     "score": 0.5212,
+     "source": "arxiv-papers/2605.13521.pdf",
+     "chunk_index": 11
+    }
+   ]
+  },
+  {
+   "id": "Q8",
+   "category": "PDF table",
+   "strategy": "recursive",
+   "letter": "C",
+   "score": "correct",
+   "refused": false,
+   "answer": "After the contrastive fine-tuning stage, the MTEB Code score for the granite-embedding-311m-multilingual-r2 model is 53.5 [1]. After the knowledge distillation stage, the MTEB Code score is 62.0 [1].",
+   "stop_reason": "stop",
+   "model": "gemini-3.1-flash-lite",
+   "usage": {
+    "input_tokens": 2473,
+    "output_tokens": 62,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "shared_call": false,
+   "prompt_sha256": "e884f2966f6123ba2e3fdd5e44f8a7bda51501f80e505a832edfb5036d3a8f62",
+   "cited": [
+    1
+   ],
+   "invalid_citations": [],
+   "evidence_found": 3,
+   "evidence_total": 3,
+   "retrieved": [
+    {
+     "score": 0.748,
+     "source": "arxiv-papers/2605.13521.pdf",
+     "chunk_index": 16
+    },
+    {
+     "score": 0.581,
+     "source": "arxiv-papers/2605.13521.pdf",
+     "chunk_index": 14
+    },
+    {
+     "score": 0.5447,
+     "source": "arxiv-papers/2605.13521.pdf",
+     "chunk_index": 17
+    },
+    {
+     "score": 0.5263,
+     "source": "arxiv-papers/2605.13521.pdf",
+     "chunk_index": 19
+    },
+    {
+     "score": 0.5212,
+     "source": "arxiv-papers/2605.13521.pdf",
+     "chunk_index": 11
+    }
+   ]
+  },
+  {
+   "id": "Q9",
+   "category": "textbook list",
+   "strategy": "markdown",
+   "letter": "A",
+   "score": "correct",
+   "refused": false,
+   "answer": "Heterogeneous catalysis typically involves the following four processes:\n1. Adsorption of the reactant(s) onto the surface of the catalyst [3].\n2. Activation of the adsorbed reactant(s) [3].\n3. Reaction of the adsorbed reactant(s) [3].\n4. Desorption of product(s) from the surface of the catalyst [3].",
+   "stop_reason": "stop",
+   "model": "gemini-3.1-flash-lite",
+   "usage": {
+    "input_tokens": 2105,
+    "output_tokens": 77,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "shared_call": true,
+   "prompt_sha256": "594f8d8e10899000f68766372cf2e7f586fdd535e3d89d6cad37945f6bffd9e4",
+   "cited": [
+    3
+   ],
+   "invalid_citations": [],
+   "evidence_found": 4,
+   "evidence_total": 4,
+   "retrieved": [
+    {
+     "score": 0.5855,
+     "source": "openstax-chemistry-2e/chapter-12-kinetics",
+     "chunk_index": 49
+    },
+    {
+     "score": 0.5645,
+     "source": "openstax-chemistry-2e/chapter-12-kinetics",
+     "chunk_index": 62
+    },
+    {
+     "score": 0.5273,
+     "source": "openstax-chemistry-2e/chapter-12-kinetics",
+     "chunk_index": 53
+    },
+    {
+     "score": 0.4856,
+     "source": "openstax-chemistry-2e/chapter-13-fundamental-equilibrium-concepts",
+     "chunk_index": 10
+    },
+    {
+     "score": 0.4555,
+     "source": "openstax-chemistry-2e/chapter-12-kinetics",
+     "chunk_index": 57
+    }
+   ]
+  },
+  {
+   "id": "Q9",
+   "category": "textbook list",
+   "strategy": "recursive",
+   "letter": "B",
+   "score": "correct",
+   "refused": false,
+   "answer": "Heterogeneous catalysis typically involves the following four processes:\n1. Adsorption of the reactant(s) onto the surface of the catalyst [3].\n2. Activation of the adsorbed reactant(s) [3].\n3. Reaction of the adsorbed reactant(s) [3].\n4. Desorption of product(s) from the surface of the catalyst [3].",
+   "stop_reason": "stop",
+   "model": "gemini-3.1-flash-lite",
+   "usage": {
+    "input_tokens": 2105,
+    "output_tokens": 77,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "shared_call": false,
+   "prompt_sha256": "594f8d8e10899000f68766372cf2e7f586fdd535e3d89d6cad37945f6bffd9e4",
+   "cited": [
+    3
+   ],
+   "invalid_citations": [],
+   "evidence_found": 4,
+   "evidence_total": 4,
+   "retrieved": [
+    {
+     "score": 0.5855,
+     "source": "openstax-chemistry-2e/chapter-12-kinetics",
+     "chunk_index": 49
+    },
+    {
+     "score": 0.5645,
+     "source": "openstax-chemistry-2e/chapter-12-kinetics",
+     "chunk_index": 62
+    },
+    {
+     "score": 0.5273,
+     "source": "openstax-chemistry-2e/chapter-12-kinetics",
+     "chunk_index": 53
+    },
+    {
+     "score": 0.4856,
+     "source": "openstax-chemistry-2e/chapter-13-fundamental-equilibrium-concepts",
+     "chunk_index": 10
+    },
+    {
+     "score": 0.4555,
+     "source": "openstax-chemistry-2e/chapter-12-kinetics",
+     "chunk_index": 57
+    }
+   ]
+  },
+  {
+   "id": "Q9",
+   "category": "textbook list",
+   "strategy": "fixed",
+   "letter": "C",
+   "score": "correct",
+   "refused": false,
+   "answer": "Heterogeneous catalysis typically involves the following four steps:\n\n1. Adsorption of the reactant(s) onto the surface of the catalyst [2].\n2. Activation of the adsorbed reactant(s) [2].\n3. Reaction of the adsorbed reactant(s) [2].\n4. Desorption of product(s) from the surface of the catalyst [2].",
+   "stop_reason": "stop",
+   "model": "gemini-3.1-flash-lite",
+   "usage": {
+    "input_tokens": 2136,
+    "output_tokens": 77,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "shared_call": false,
+   "prompt_sha256": "7ce9c21d5defe00f1aa5e4290b59565430fe84588a03f8763036d880c0a59e0c",
+   "cited": [
+    2
+   ],
+   "invalid_citations": [],
+   "evidence_found": 4,
+   "evidence_total": 4,
+   "retrieved": [
+    {
+     "score": 0.6161,
+     "source": "openstax-chemistry-2e/chapter-12-kinetics",
+     "chunk_index": 48
+    },
+    {
+     "score": 0.5752,
+     "source": "openstax-chemistry-2e/chapter-12-kinetics",
+     "chunk_index": 52
+    },
+    {
+     "score": 0.5165,
+     "source": "openstax-chemistry-2e/chapter-12-kinetics",
+     "chunk_index": 53
+    },
+    {
+     "score": 0.5057,
+     "source": "openstax-chemistry-2e/chapter-12-kinetics",
+     "chunk_index": 46
+    },
+    {
+     "score": 0.4858,
+     "source": "openstax-chemistry-2e/chapter-12-kinetics",
+     "chunk_index": 9
+    }
+   ]
+  },
+  {
+   "id": "Q10",
+   "category": "textbook, Hindi question on an English source",
+   "strategy": "markdown",
+   "letter": "A",
+   "score": "correct",
+   "refused": false,
+   "answer": "नहीं, प्रथम कोटि (first-order) की अभिक्रिया की अर्ध-आयु (half-life) अभिकारक की सांद्रता पर निर्भर नहीं करती है [1][2][5]।",
+   "stop_reason": "stop",
+   "model": "gemini-3.1-flash-lite",
+   "usage": {
+    "input_tokens": 2177,
+    "output_tokens": 38,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "shared_call": true,
+   "prompt_sha256": "9d02bf5c6845713966c3cff930b7b58de4647fd8c983b8642605621516afb26d",
+   "cited": [
+    1,
+    2,
+    5
+   ],
+   "invalid_citations": [],
+   "evidence_found": 1,
+   "evidence_total": 1,
+   "retrieved": [
+    {
+     "score": 0.6022,
+     "source": "openstax-chemistry-2e/chapter-12-kinetics",
+     "chunk_index": 30
+    },
+    {
+     "score": 0.5883,
+     "source": "openstax-chemistry-2e/chapter-12-kinetics",
+     "chunk_index": 61
+    },
+    {
+     "score": 0.5872,
+     "source": "openstax-chemistry-2e/chapter-12-kinetics",
+     "chunk_index": 32
+    },
+    {
+     "score": 0.5357,
+     "source": "openstax-chemistry-2e/chapter-12-kinetics",
+     "chunk_index": 31
+    },
+    {
+     "score": 0.5183,
+     "source": "openstax-chemistry-2e/chapter-12-kinetics",
+     "chunk_index": 60
+    }
+   ]
+  },
+  {
+   "id": "Q10",
+   "category": "textbook, Hindi question on an English source",
+   "strategy": "fixed",
+   "letter": "B",
+   "score": "correct",
+   "refused": false,
+   "answer": "नहीं, प्रथम-कोटि (first-order) अभिक्रिया की अर्ध-आयु (half-life) अभिकारक की सांद्रता पर निर्भर नहीं करती है [2]।",
+   "stop_reason": "stop",
+   "model": "gemini-3.1-flash-lite",
+   "usage": {
+    "input_tokens": 2399,
+    "output_tokens": 34,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "shared_call": false,
+   "prompt_sha256": "463c37db84eacc4402aff15de79eee2a956d7f844ccc8b2eccbed596b1833a51",
+   "cited": [
+    2
+   ],
+   "invalid_citations": [],
+   "evidence_found": 1,
+   "evidence_total": 1,
+   "retrieved": [
+    {
+     "score": 0.6204,
+     "source": "openstax-chemistry-2e/chapter-12-kinetics",
+     "chunk_index": 30
+    },
+    {
+     "score": 0.5679,
+     "source": "openstax-chemistry-2e/chapter-12-kinetics",
+     "chunk_index": 29
+    },
+    {
+     "score": 0.5587,
+     "source": "openstax-chemistry-2e/chapter-12-kinetics",
+     "chunk_index": 31
+    },
+    {
+     "score": 0.5425,
+     "source": "openstax-chemistry-2e/chapter-12-kinetics",
+     "chunk_index": 32
+    },
+    {
+     "score": 0.5273,
+     "source": "openstax-chemistry-2e/chapter-12-kinetics",
+     "chunk_index": 58
+    }
+   ]
+  },
+  {
+   "id": "Q10",
+   "category": "textbook, Hindi question on an English source",
+   "strategy": "recursive",
+   "letter": "C",
+   "score": "correct",
+   "refused": false,
+   "answer": "नहीं, प्रथम कोटि (first-order) की अभिक्रिया की अर्ध-आयु (half-life) अभिकारक की सांद्रता पर निर्भर नहीं करती है [1][2][5]।",
+   "stop_reason": "stop",
+   "model": "gemini-3.1-flash-lite",
+   "usage": {
+    "input_tokens": 2177,
+    "output_tokens": 38,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "shared_call": false,
+   "prompt_sha256": "9d02bf5c6845713966c3cff930b7b58de4647fd8c983b8642605621516afb26d",
+   "cited": [
+    1,
+    2,
+    5
+   ],
+   "invalid_citations": [],
+   "evidence_found": 1,
+   "evidence_total": 1,
+   "retrieved": [
+    {
+     "score": 0.6022,
+     "source": "openstax-chemistry-2e/chapter-12-kinetics",
+     "chunk_index": 30
+    },
+    {
+     "score": 0.5883,
+     "source": "openstax-chemistry-2e/chapter-12-kinetics",
+     "chunk_index": 61
+    },
+    {
+     "score": 0.5872,
+     "source": "openstax-chemistry-2e/chapter-12-kinetics",
+     "chunk_index": 32
+    },
+    {
+     "score": 0.5357,
+     "source": "openstax-chemistry-2e/chapter-12-kinetics",
+     "chunk_index": 31
+    },
+    {
+     "score": 0.5183,
+     "source": "openstax-chemistry-2e/chapter-12-kinetics",
+     "chunk_index": 60
+    }
+   ]
+  }
+ ]
+}

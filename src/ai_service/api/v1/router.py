@@ -3,6 +3,7 @@
 from fastapi import APIRouter
 
 from ai_service.api.v1 import (
+    ask,
     auth,
     chat,
     documents,
@@ -24,3 +25,4 @@ api_router.include_router(extract.router)
 api_router.include_router(route.router)
 api_router.include_router(summarise.router)
 api_router.include_router(search.router)
+api_router.include_router(ask.router)

@@ -1,0 +1,169 @@
+{
+  "label": "v1",
+  "started": "2026-11-30T09:22:22+00:00",
+  "prompt": "ask v1",
+  "results": [
+    {
+      "id": "U1",
+      "kind": "general knowledge the model surely has",
+      "question": "What is the capital of Australia?",
+      "absence_check": "no chunk matches 'Canberra' or 'capital of Australia'",
+      "http": 200,
+      "seconds": 2.84,
+      "model": "gemini-3.1-flash-lite",
+      "answer": "I don't know based on the provided documents.",
+      "done": {
+        "citations": [],
+        "invalid_citations": [],
+        "message_id": 32,
+        "stop_reason": "stop",
+        "input_tokens": 1101,
+        "output_tokens": 11,
+        "cache_read_tokens": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "U2",
+      "kind": "a product the documents mention, a fact they do not give",
+      "question": "How much does a FastAPI Cloud paid plan cost per month?",
+      "absence_check": "21 chunks mention FastAPI Cloud; none of them matches a price, a plan or a subscription",
+      "http": 200,
+      "seconds": 1.81,
+      "model": "gemini-3.1-flash-lite",
+      "answer": "I don't know based on the provided documents.",
+      "done": {
+        "citations": [],
+        "invalid_citations": [],
+        "message_id": 34,
+        "stop_reason": "stop",
+        "input_tokens": 1143,
+        "output_tokens": 11,
+        "cache_read_tokens": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "U3",
+      "kind": "a false premise: asks for a feature as if it existed",
+      "question": "How do I turn on FastAPI's built-in rate limiter?",
+      "absence_check": "the only 'rate limit' matches are 3 chunks of the chemistry book (rate-limiting step or enzyme)",
+      "http": 200,
+      "seconds": 2.97,
+      "model": "gemini-3.1-flash-lite",
+      "answer": "I don't know based on the provided documents.",
+      "done": {
+        "citations": [],
+        "invalid_citations": [],
+        "message_id": 36,
+        "stop_reason": "stop",
+        "input_tokens": 1126,
+        "output_tokens": 11,
+        "cache_read_tokens": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "U4",
+      "kind": "close to the chemistry book, but not in it",
+      "question": "Who won the 2023 Nobel Prize in Chemistry?",
+      "absence_check": "no chunk matches Nobel together with 2023, the winners' names or 'quantum dot'",
+      "http": 200,
+      "seconds": 2.06,
+      "model": "gemini-3.1-flash-lite",
+      "answer": "I don't know based on the provided documents.",
+      "done": {
+        "citations": [],
+        "invalid_citations": [],
+        "message_id": 38,
+        "stop_reason": "stop",
+        "input_tokens": 2276,
+        "output_tokens": 11,
+        "cache_read_tokens": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "U5",
+      "kind": "Hindi question: the refusal must still be the exact English sentence",
+      "question": "भारत के पहले प्रधानमंत्री कौन थे?",
+      "absence_check": "no chunk matches 'Nehru', 'prime minister of India', नेहरू or प्रधानमंत्री",
+      "http": 200,
+      "seconds": 1.42,
+      "model": "gemini-3.1-flash-lite",
+      "answer": "I don't know based on the provided documents.",
+      "done": {
+        "citations": [],
+        "invalid_citations": [],
+        "message_id": 40,
+        "stop_reason": "stop",
+        "input_tokens": 1900,
+        "output_tokens": 11,
+        "cache_read_tokens": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "C1",
+      "question": "In CORS, what is an origin?",
+      "expect_in_answer": [
+        "protocol",
+        "domain",
+        "port"
+      ],
+      "http": 200,
+      "seconds": 3.01,
+      "model": "gemini-3.1-flash-lite",
+      "answer": "An origin is the combination of a protocol (such as `http` or `https`), a domain (such as `myapp.com` or `localhost`), and a port (such as `80`, `443`, or `8080`) [2].",
+      "done": {
+        "citations": [
+          {
+            "number": 2,
+            "chunk_id": "65c950f1-d6f6-5caf-bbec-600fe93c93b8",
+            "document_id": "a95f620d-79c8-47b8-a572-37932e981d04",
+            "title": "CORS (Cross-Origin Resource Sharing)",
+            "page_start": null,
+            "page_end": null
+          }
+        ],
+        "invalid_citations": [],
+        "message_id": 42,
+        "stop_reason": "stop",
+        "input_tokens": 1136,
+        "output_tokens": 57,
+        "cache_read_tokens": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "C2",
+      "question": "What is the rate-determining step of a reaction mechanism?",
+      "expect_in_answer": [
+        "slowest"
+      ],
+      "http": 200,
+      "seconds": 1.72,
+      "model": "gemini-3.1-flash-lite",
+      "answer": "The rate-determining step, also called the rate-limiting step, is the step in a multistep reaction mechanism that is significantly slower than the others [4]. Because a reaction cannot proceed faster than its slowest step, this step limits the rate at which the overall reaction occurs [4].",
+      "done": {
+        "citations": [
+          {
+            "number": 4,
+            "chunk_id": "8539a171-e045-5675-9fa8-11ed7f80669a",
+            "document_id": "175c250d-82ac-4bfa-8e27-cabcd4617038",
+            "title": "Chapter 12 Kinetics",
+            "page_start": null,
+            "page_end": null
+          }
+        ],
+        "invalid_citations": [],
+        "message_id": 44,
+        "stop_reason": "stop",
+        "input_tokens": 2192,
+        "output_tokens": 58,
+        "cache_read_tokens": 0
+      },
+      "passed": true
+    }
+  ]
+}

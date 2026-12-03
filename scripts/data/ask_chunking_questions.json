@@ -1,0 +1,213 @@
+{
+  "corpus": "Day 11 Corpus",
+  "written": "Day 12, before any answer of the three chunking strategies was seen",
+  "scoring": {
+    "who": "scored by hand, without seeing which strategy produced the answer",
+    "correct": "every key point is there and no statement in the answer is false",
+    "partial": "at least one key point is there, at least one is missing, and no statement is false",
+    "wrong": "no key point is there, or a statement is false (for example a row put in the wrong group), or the answer is the refusal sentence: all 10 questions are answerable from the corpus",
+    "also_noted": [
+      "refused: the answer is the refusal sentence",
+      "silently_incomplete: part of a list is given as if it were the whole list"
+    ],
+    "citations": "not part of the score"
+  },
+  "questions": [
+    {
+      "id": "Q1",
+      "category": "split table (Day 11, task 5)",
+      "language": "en",
+      "question": "Which of the FastAPI metadata fields for the API are strings, and which are dictionaries?",
+      "expected_answer": "Strings (str): title, summary, description, version, terms_of_service. Dictionaries (dict): contact, license_info.",
+      "key_points": [
+        "str: title",
+        "str: summary",
+        "str: description",
+        "str: version",
+        "str: terms_of_service",
+        "dict: contact",
+        "dict: license_info"
+      ],
+      "source_document": "fastapi-docs/tutorial/metadata.md",
+      "evidence": [
+        "| `title` | `str` |",
+        "| `summary` | `str` |",
+        "| `description` | `str` |",
+        "| `version` | `str` |",
+        "| `terms_of_service` | `str` |",
+        "| `contact` | `dict` |",
+        "| `license_info` | `dict` |"
+      ]
+    },
+    {
+      "id": "Q2",
+      "category": "split table (Day 11, task 5)",
+      "language": "en",
+      "question": "In the Pydantic V2 migration table of deprecated and moved items, which moved to pydantic.deprecated and which moved to pydantic.v1?",
+      "expected_answer": "To pydantic.deprecated (11): tools.schema_of, tools.parse_obj_as, tools.schema_json_of, json.pydantic_encoder, validate_arguments, json.custom_pydantic_encoder, json.ENCODERS_BY_TYPE, json.timedelta_isoformat, decorator.validate_arguments, class_validators.validator, class_validators.root_validator. To pydantic.v1 (11, all from pydantic.utils): deep_update, GetterDict, lenient_issubclass, lenient_isinstance, is_valid_field, update_not_none, import_string, Representation, ROOT_KEY, smart_deepcopy, sequence_like.",
+      "key_points": [
+        "all 11 names that moved to pydantic.deprecated",
+        "all 11 names that moved to pydantic.v1"
+      ],
+      "source_document": "pydantic-docs/migration.md",
+      "evidence": [
+        "## Deprecated and moved in Pydantic V2",
+        "| `pydantic.tools.schema_of` | `pydantic.deprecated.tools.schema_of` |",
+        "| `pydantic.tools.parse_obj_as` | `pydantic.deprecated.tools.parse_obj_as` |",
+        "| `pydantic.tools.schema_json_of` | `pydantic.deprecated.tools.schema_json_of` |",
+        "| `pydantic.json.pydantic_encoder` | `pydantic.deprecated.json.pydantic_encoder` |",
+        "| `pydantic.validate_arguments` | `pydantic.deprecated.decorator.validate_arguments` |",
+        "| `pydantic.json.custom_pydantic_encoder` | `pydantic.deprecated.json.custom_pydantic_encoder` |",
+        "| `pydantic.json.ENCODERS_BY_TYPE` | `pydantic.deprecated.json.ENCODERS_BY_TYPE` |",
+        "| `pydantic.json.timedelta_isoformat` | `pydantic.deprecated.json.timedelta_isoformat` |",
+        "| `pydantic.decorator.validate_arguments` | `pydantic.deprecated.decorator.validate_arguments` |",
+        "| `pydantic.class_validators.validator` | `pydantic.deprecated.class_validators.validator` |",
+        "| `pydantic.class_validators.root_validator` | `pydantic.deprecated.class_validators.root_validator` |",
+        "| `pydantic.utils.deep_update` | `pydantic.v1.utils.deep_update` |",
+        "| `pydantic.utils.GetterDict` | `pydantic.v1.utils.GetterDict` |",
+        "| `pydantic.utils.lenient_issubclass` | `pydantic.v1.utils.lenient_issubclass` |",
+        "| `pydantic.utils.lenient_isinstance` | `pydantic.v1.utils.lenient_isinstance` |",
+        "| `pydantic.utils.is_valid_field` | `pydantic.v1.utils.is_valid_field` |",
+        "| `pydantic.utils.update_not_none` | `pydantic.v1.utils.update_not_none` |",
+        "| `pydantic.utils.import_string` | `pydantic.v1.utils.import_string` |",
+        "| `pydantic.utils.Representation` | `pydantic.v1.utils.Representation` |",
+        "| `pydantic.utils.ROOT_KEY` | `pydantic.v1.utils.ROOT_KEY` |",
+        "| `pydantic.utils.smart_deepcopy` | `pydantic.v1.utils.smart_deepcopy` |",
+        "| `pydantic.utils.sequence_like` | `pydantic.v1.utils.sequence_like` |"
+      ]
+    },
+    {
+      "id": "Q3",
+      "category": "Markdown prose",
+      "language": "en",
+      "question": "I have the routes /users/me and /users/{user_id} in FastAPI. Which one must I declare first, and why?",
+      "expected_answer": "Declare /users/me first. Path operations are evaluated in order, so otherwise /users/{user_id} would also match /users/me and take \"me\" as the user_id.",
+      "key_points": [
+        "/users/me is declared first",
+        "reason: paths are matched in order, so /users/{user_id} would capture \"me\""
+      ],
+      "source_document": "fastapi-docs/tutorial/path-params.md",
+      "evidence": [
+        "Because *path operations* are evaluated in order, you need to make sure that the path for `/users/me` is declared before the one for `/users/{user_id}`:"
+      ]
+    },
+    {
+      "id": "Q4",
+      "category": "Markdown list",
+      "language": "en",
+      "question": "What arguments does the add_task() method of FastAPI's BackgroundTasks receive?",
+      "expected_answer": "The task function to run in the background, then any positional arguments for that function in order, then any keyword arguments for it.",
+      "key_points": [
+        "the task function",
+        "positional arguments for it, in order",
+        "keyword arguments for it"
+      ],
+      "source_document": "fastapi-docs/tutorial/background-tasks.md",
+      "evidence": [
+        "* A task function to be run in the background (`write_notification`).",
+        "* Any sequence of arguments that should be passed to the task function in order (`email`).",
+        "* Any keyword arguments that should be passed to the task function (`message=\"some notification\"`)."
+      ]
+    },
+    {
+      "id": "Q5",
+      "category": "Markdown, two places in one document",
+      "language": "en",
+      "question": "In a FastAPI dependency with yield, when does the code after yield run, and what do you get if you put yield inside a try block?",
+      "expected_answer": "The code after yield runs after the response. With a try block you receive any exception that was thrown while the dependency was being used.",
+      "key_points": [
+        "the code after yield runs after the response",
+        "with try, the dependency receives any exception thrown while it was used"
+      ],
+      "source_document": "fastapi-docs/tutorial/dependencies/dependencies-with-yield.md",
+      "evidence": [
+        "The code following the `yield` statement is executed after the response:",
+        "If you use a `try` block in a dependency with `yield`, you'll receive any exception that was thrown when using the dependency."
+      ]
+    },
+    {
+      "id": "Q6",
+      "category": "Markdown code examples",
+      "language": "en",
+      "question": "How can I turn on Pydantic strict mode for just one validation call, and how for just one field?",
+      "expected_answer": "For one call, pass strict=True to the validation method, for example model_validate(data, strict=True). For one field, declare it with Field(strict=True).",
+      "key_points": [
+        "one call: strict=True on the validation method",
+        "one field: Field(strict=True)"
+      ],
+      "source_document": "pydantic-docs/concepts/strict_mode.md",
+      "evidence": [
+        "MyModel.model_validate({'x': '123'}, strict=True)",
+        "age: int = Field(strict=True)"
+      ]
+    },
+    {
+      "id": "Q7",
+      "category": "PDF prose",
+      "language": "en",
+      "question": "In the study of how text chunk size affects RAG, which chunking level scored best on the mathematics textbook, and which did best on the narrative text?",
+      "expected_answer": "Mathematics textbook: paragraph-level chunking (sentence-level followed closely). Narrative text: sentence-level chunking.",
+      "key_points": [
+        "mathematics textbook: paragraph-level",
+        "narrative text: sentence-level"
+      ],
+      "source_document": "arxiv-papers/2607.24767.pdf",
+      "evidence": [
+        "For a mathematics textbook, paragraph-level chunking achieved the highest average retrieval score,",
+        "The results for the narrative text show a very different pattern. Sentence-level chunking"
+      ]
+    },
+    {
+      "id": "Q8",
+      "category": "PDF table",
+      "language": "en",
+      "question": "In the training stage ablation of granite-embedding-311m-multilingual-r2, what was the MTEB Code score after the contrastive fine-tuning stage and after the knowledge distillation stage?",
+      "expected_answer": "53.5 after contrastive fine-tuning and 62.0 after knowledge distillation.",
+      "key_points": [
+        "after contrastive fine-tuning: 53.5",
+        "after knowledge distillation: 62.0"
+      ],
+      "source_document": "arxiv-papers/2605.13521.pdf",
+      "evidence": [
+        "Training Stage (cumulative) ML MTEB-v2 Retrieval MIRACL MTEB Code",
+        "+ Contrastive FT 55.8 49.6 53.5",
+        "+ Knowledge Distillation 61.2 60.0 62.0"
+      ]
+    },
+    {
+      "id": "Q9",
+      "category": "textbook list",
+      "language": "en",
+      "question": "What are the four steps that heterogeneous catalysis typically involves?",
+      "expected_answer": "1) Adsorption of the reactant(s) onto the catalyst surface. 2) Activation of the adsorbed reactant(s). 3) Reaction of the adsorbed reactant(s). 4) Desorption of the product(s) from the surface.",
+      "key_points": [
+        "adsorption of the reactants onto the surface",
+        "activation of the adsorbed reactants",
+        "reaction of the adsorbed reactants",
+        "desorption of the products"
+      ],
+      "source_document": "openstax-chemistry-2e/chapter-12-kinetics",
+      "evidence": [
+        "1. Adsorption of the reactant(s) onto the surface of the catalyst",
+        "2. Activation of the adsorbed reactant(s)",
+        "3. Reaction of the adsorbed reactant(s)",
+        "4. Desorption of product(s) from the surface of the catalyst"
+      ]
+    },
+    {
+      "id": "Q10",
+      "category": "textbook, Hindi question on an English source",
+      "language": "hi",
+      "question": "क्या first-order reaction की half-life अभिकारक की सांद्रता पर निर्भर करती है?",
+      "expected_answer": "नहीं। First-order reaction की half-life अभिकारक की सांद्रता पर निर्भर नहीं करती। (No: it is independent of the reactant's concentration. The answer should be in Hindi.)",
+      "key_points": [
+        "no, it does not depend on the concentration",
+        "the answer is in Hindi"
+      ],
+      "source_document": "openstax-chemistry-2e/chapter-12-kinetics",
+      "evidence": [
+        "the half-life of a first-order reaction is independent of the concentration of the reactant."
+      ]
+    }
+  ]
+}
