@@ -246,3 +246,23 @@ Built in the Langfuse web page and added to `AI Service : ask` (the dashboard no
 **Questions I answer from the trace, in order:** (1) what was asked and answered; (2) what did the model receive, and was the refusal right for that input; (3) which chunks did retrieval return, with which scores, found by which search; (4) time of each stage, any retry or error; (5) the root cause in one sentence, and the stage it belongs to (retrieval, prompt or model); (6) what to change, and how to check that the change worked.
 
 **My answer and the check against the answer key are written below after I do the drill.**
+
+## Step 20: task 5, five real failures turned into golden items (done)
+
+**Why new questions were needed:** every question in my earlier real traces was already in the golden set, so none of them could become a **new** item. I sent **12 new `/ask` questions** (not in the set) through the new code on port 8001: 12 Jina embeddings and 12 model calls, no retries, no Cohere; temporary server, 1-hour login token (not printed). All 12 returned 200 (`.eval-cache/day15/task5_asks.py`, `task5_asks.json`).
+
+**What counts as a failure here:** the page that answers the question **exists in my corpus but was not in the 5 sources** (a recall miss), so the answer is a refusal, wrong, or missing the main point. I checked each against the trace's retrieved chunks and the page.
+
+| New item | From question | What the trace showed | The answer | Strength |
+|---|---|---|---|---|
+| `F01` | How do I test a FastAPI app without running a server? | no chunk of `tutorial/testing.md` | **refusal** | clear |
+| `F02` | How do I group endpoints with tags in the docs UI? | `path-operation-configuration.md` missing; tag metadata pages instead | does not say to pass `tags=[...]` | clear |
+| `F03` | FastAPI me cookies kaise read kare? | `cookie-params.md` missing | points to a Pydantic model of cookies, not the basic `Cookie` | clear |
+| `F04` | How do I read a request header in FastAPI? | `header-params.md` missing; reference pages instead | "use `Header()`", without how it works (underscores to hyphens) | **weaker**: partly right |
+| `F05` | How do I serve static files in FastAPI? | only one late chunk of `static-files.md`; mounting section missing | names `StaticFiles` and the arguments, mixes in `app.frontend()` | **weaker**: partly right |
+
+**The items:** category `lookup`, split **dev** (the held-out 15 are untouched), F03 in Hinglish. Each has an expected answer, key points and source quotes; every quote was checked to be inside a chunk of its document. The golden set now has **65** items (50 dev, 15 held out). `tests/test_eval_report.py` and `test_eval_metrics.py`: 108 passed.
+
+**Limits and what to check:** the expected answers and quotes were **drafted for me and added at my request; I have not reviewed them yet** (my own rule was to write them by hand, so I must read all five). I did not rerun retrieval or the judge on them, so there is no score for these items yet. The same pattern in all five (a general page loses to reference or neighbouring pages) is a lead for the retrieval work, not a proven cause. The earlier Day 14 numbers are for the 60-item set and are unchanged.
+
+**Review (later the same day):** I read the five items (`F01` to `F05`) and approved all of them as they are, with their expected answers, key points and source quotes. They are no longer "drafted, not reviewed". Task 5 is complete.
