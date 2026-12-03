@@ -1,0 +1,632 @@
+{
+ "77b4a1cd3f33f77c3d18e589da275f4dbfd8ff13668773ad4473290a4ae953d2": {
+  "feature": "query_rewrite",
+  "model": "gemini-3.1-flash-lite",
+  "timed_out": false,
+  "ms": 1350,
+  "text": "How do I define a path parameter in FastAPI?",
+  "stop_reason": "stop",
+  "usage": {
+   "input_tokens": 166,
+   "output_tokens": 10,
+   "cache_read_tokens": 0,
+   "cache_write_tokens": 0
+  }
+ },
+ "67ee19b2c7e9adec29e0cf5d3f975579f495aa2d8747823ddeef9bfe866e515e": {
+  "feature": "multi_query",
+  "model": "gemini-3.1-flash-lite",
+  "timed_out": false,
+  "ms": 1502,
+  "text": "What is the syntax for creating path parameters within FastAPI?\nHow are path parameters specified in a FastAPI application?\nProvide the method for declaring a path parameter using FastAPI.",
+  "stop_reason": "stop",
+  "usage": {
+   "input_tokens": 176,
+   "output_tokens": 34,
+   "cache_read_tokens": 0,
+   "cache_write_tokens": 0
+  }
+ },
+ "f3edd89da9c46fdfaa4c592e56e7719e034a0fec37b04d3e9c28c71a66f29084": {
+  "feature": "query_rewrite",
+  "model": "gemini-3.1-flash-lite",
+  "timed_out": false,
+  "ms": 1025,
+  "text": "How do I validate request body fields with Pydantic?",
+  "stop_reason": "stop",
+  "usage": {
+   "input_tokens": 168,
+   "output_tokens": 12,
+   "cache_read_tokens": 0,
+   "cache_write_tokens": 0
+  }
+ },
+ "bf203bd955aef8e90de3535770f3b650867ff47a833d9f579d29049237e49fca": {
+  "feature": "multi_query",
+  "model": "gemini-3.1-flash-lite",
+  "timed_out": false,
+  "ms": 1184,
+  "text": "What is the procedure for verifying incoming data fields using Pydantic?\nHow can I enforce schema validation on a request body with Pydantic?\nExplain the process of checking request body attributes using Pydantic models.",
+  "stop_reason": "stop",
+  "usage": {
+   "input_tokens": 178,
+   "output_tokens": 45,
+   "cache_read_tokens": 0,
+   "cache_write_tokens": 0
+  }
+ },
+ "5b941e1462ec82a7997c07ab84f714746ba911e021b38534fc638b5d76f6dcd9": {
+  "feature": "query_rewrite",
+  "model": "gemini-3.1-flash-lite",
+  "timed_out": true,
+  "ms": 5016
+ },
+ "c5f5402508dbe148fad2004576b332a26df9928bd4050167dabbf812b9888790": {
+  "feature": "multi_query",
+  "model": "gemini-3.1-flash-lite",
+  "timed_out": false,
+  "ms": 1041,
+  "text": "Explain the concept of dependency injection within the FastAPI framework\nHow does the FastAPI dependency injection system function\nProvide a definition of dependency injection as it is used in FastAPI",
+  "stop_reason": "stop",
+  "usage": {
+   "input_tokens": 173,
+   "output_tokens": 32,
+   "cache_read_tokens": 0,
+   "cache_write_tokens": 0
+  }
+ },
+ "8905bd2fc114fe453f4e6489777b9f801b2fba6d39bb5df5f9efd0c01a3cef7e": {
+  "feature": "query_rewrite",
+  "model": "gemini-3.1-flash-lite",
+  "timed_out": false,
+  "ms": 922,
+  "text": "How do I return a streaming response from a FastAPI route?",
+  "stop_reason": "stop",
+  "usage": {
+   "input_tokens": 168,
+   "output_tokens": 12,
+   "cache_read_tokens": 0,
+   "cache_write_tokens": 0
+  }
+ },
+ "540eda543246c77a208cc077eff1d3e0ffce6d0050371774ad230f753e716a3b": {
+  "feature": "multi_query",
+  "model": "gemini-3.1-flash-lite",
+  "timed_out": false,
+  "ms": 1308,
+  "text": "What is the procedure for sending a streaming response within a FastAPI endpoint?\nHow can I implement a streaming response in a FastAPI route?\nShow me the method for returning a stream of data from a FastAPI path operation.",
+  "stop_reason": "stop",
+  "usage": {
+   "input_tokens": 178,
+   "output_tokens": 44,
+   "cache_read_tokens": 0,
+   "cache_write_tokens": 0
+  }
+ },
+ "845380aa43473f0790a4cebb458bf56eef9f153090d59a420b5422eebed159d1": {
+  "feature": "query_rewrite",
+  "model": "gemini-3.1-flash-lite",
+  "timed_out": false,
+  "ms": 964,
+  "text": "How do I write an asynchronous endpoint in FastAPI?",
+  "stop_reason": "stop",
+  "usage": {
+   "input_tokens": 166,
+   "output_tokens": 10,
+   "cache_read_tokens": 0,
+   "cache_write_tokens": 0
+  }
+ },
+ "5c12603a3b6fdfe304c85871389633c3d473a23b113e39c18c0a8599cccadcdf": {
+  "feature": "multi_query",
+  "model": "gemini-3.1-flash-lite",
+  "timed_out": true,
+  "ms": 5013
+ },
+ "c90d67aa5808fc93335c70834b6caa17590cbaca8dedc8199a3cb89a74524008": {
+  "feature": "multi_query",
+  "model": "gemini-3.1-flash-lite",
+  "timed_out": false,
+  "ms": 991,
+  "text": "What is the syntax for creating an async route handler within FastAPI?\nHow can I implement an asynchronous endpoint using the FastAPI framework?\nProvide the code structure for defining an endpoint with the async keyword in FastAPI.",
+  "stop_reason": "stop",
+  "usage": {
+   "input_tokens": 176,
+   "output_tokens": 42,
+   "cache_read_tokens": 0,
+   "cache_write_tokens": 0
+  }
+ },
+ "e116bf83eed34639e0543a17fa01ac45b0f19aba29be564aee304772c20352f9": {
+  "feature": "query_rewrite",
+  "model": "gemini-3.1-flash-lite",
+  "timed_out": false,
+  "ms": 922,
+  "text": "How do I add middleware to a FastAPI application?",
+  "stop_reason": "stop",
+  "usage": {
+   "input_tokens": 166,
+   "output_tokens": 10,
+   "cache_read_tokens": 0,
+   "cache_write_tokens": 0
+  }
+ },
+ "4f14ef92dae25a6fdea2994378769c0b3845050ce6cc3363b297810a8b75e3bf": {
+  "feature": "multi_query",
+  "model": "gemini-3.1-flash-lite",
+  "timed_out": false,
+  "ms": 1059,
+  "text": "What is the process for integrating middleware into a FastAPI project?\nSteps to include custom middleware within a FastAPI application.\nHow can I register middleware components in my FastAPI app?",
+  "stop_reason": "stop",
+  "usage": {
+   "input_tokens": 176,
+   "output_tokens": 35,
+   "cache_read_tokens": 0,
+   "cache_write_tokens": 0
+  }
+ },
+ "5e92e8907761fed6584c52688bbba52150211bba345a25908aedff9baab958db": {
+  "feature": "query_rewrite",
+  "model": "gemini-3.1-flash-lite",
+  "timed_out": false,
+  "ms": 1021,
+  "text": "How does Pydantic handle field validation errors?",
+  "stop_reason": "stop",
+  "usage": {
+   "input_tokens": 166,
+   "output_tokens": 10,
+   "cache_read_tokens": 0,
+   "cache_write_tokens": 0
+  }
+ },
+ "7a4a2d6a5f924a3770a11c29f2a718d5a0ef6544a36826d5820170b23304733e": {
+  "feature": "multi_query",
+  "model": "gemini-3.1-flash-lite",
+  "timed_out": false,
+  "ms": 1639,
+  "text": "In what way does Pydantic manage validation failures for fields?\nWhat is the process for processing field validation errors in Pydantic?\nHow are errors related to field validation managed within Pydantic?",
+  "stop_reason": "stop",
+  "usage": {
+   "input_tokens": 176,
+   "output_tokens": 42,
+   "cache_read_tokens": 0,
+   "cache_write_tokens": 0
+  }
+ },
+ "9ac1c817fc10a9c884cf4d835d8478e163c8de2a83c6733331e0f88ee799b37b": {
+  "feature": "query_rewrite",
+  "model": "gemini-3.1-flash-lite",
+  "timed_out": false,
+  "ms": 1053,
+  "text": "What is a Pydantic BaseModel and how do I use it?",
+  "stop_reason": "stop",
+  "usage": {
+   "input_tokens": 170,
+   "output_tokens": 14,
+   "cache_read_tokens": 0,
+   "cache_write_tokens": 0
+  }
+ },
+ "0ea72653664ce71b02b9a1d99615f1178eae18a599214fa5d1274d60b2e05cd7": {
+  "feature": "multi_query",
+  "model": "gemini-3.1-flash-lite",
+  "timed_out": true,
+  "ms": 5012
+ },
+ "b9043038cd659d45189f557b44caeda7650bbb80d22a08c90f58f9c7c94b35d5": {
+  "feature": "query_rewrite",
+  "model": "gemini-3.1-flash-lite",
+  "timed_out": false,
+  "ms": 4467,
+  "text": "How do I use computed fields in Pydantic version 2?",
+  "stop_reason": "stop",
+  "usage": {
+   "input_tokens": 169,
+   "output_tokens": 14,
+   "cache_read_tokens": 0,
+   "cache_write_tokens": 0
+  }
+ },
+ "cfc6bc3482f069ff6dd88dd37bb4c96f6f9a2c3476050865d70ebaef45cd2a90": {
+  "feature": "multi_query",
+  "model": "gemini-3.1-flash-lite",
+  "timed_out": false,
+  "ms": 1018,
+  "text": "What is the procedure for implementing computed fields within Pydantic v2?\nExplain the process of defining computed fields using the Pydantic v2 library.\nHow can I configure and utilize computed fields in a Pydantic v2 model?",
+  "stop_reason": "stop",
+  "usage": {
+   "input_tokens": 179,
+   "output_tokens": 50,
+   "cache_read_tokens": 0,
+   "cache_write_tokens": 0
+  }
+ },
+ "4741b70cd28d6dccd281732782a39a1bee669e59a0cc64538d2a10a8c3f4e8a2": {
+  "feature": "query_rewrite",
+  "model": "gemini-3.1-flash-lite",
+  "timed_out": true,
+  "ms": 5017
+ },
+ "b709077a0b51ee7e07ed5c30be3a4f67c3d11614a2d99bb0b97611520229e3b5": {
+  "feature": "multi_query",
+  "model": "gemini-3.1-flash-lite",
+  "timed_out": true,
+  "ms": 5002
+ },
+ "5ebce028d2bdaaf56dc715c0151702c7d871709a13c38fbdc8c56ce7500e8395": {
+  "feature": "query_rewrite",
+  "model": "gemini-3.1-flash-lite",
+  "timed_out": false,
+  "ms": 858,
+  "text": "What is retrieval-augmented generation and why does it reduce hallucinations?",
+  "stop_reason": "stop",
+  "usage": {
+   "input_tokens": 169,
+   "output_tokens": 13,
+   "cache_read_tokens": 0,
+   "cache_write_tokens": 0
+  }
+ },
+ "859bb5ad49a6055b5c4994837640fc5a9819876c973483ef416b76c223397fa4": {
+  "feature": "multi_query",
+  "model": "gemini-3.1-flash-lite",
+  "timed_out": false,
+  "ms": 1119,
+  "text": "Can you explain what retrieval-augmented generation is and the reason it lowers the occurrence of hallucinations?\nDefine retrieval-augmented generation and describe how this process helps to minimize hallucinations.\nHow does retrieval-augmented generation work and in what way does it prevent the model from generating hallucinations?",
+  "stop_reason": "stop",
+  "usage": {
+   "input_tokens": 179,
+   "output_tokens": 56,
+   "cache_read_tokens": 0,
+   "cache_write_tokens": 0
+  }
+ },
+ "2807627c2d9cd02273f91973ee3f199fb3f6d40dcffbd69e58f8d213d94a87f5": {
+  "feature": "query_rewrite",
+  "model": "gemini-3.1-flash-lite",
+  "timed_out": false,
+  "ms": 963,
+  "text": "How does the size of a text chunk affect retrieval-augmented generation?",
+  "stop_reason": "stop",
+  "usage": {
+   "input_tokens": 170,
+   "output_tokens": 14,
+   "cache_read_tokens": 0,
+   "cache_write_tokens": 0
+  }
+ },
+ "4da9525490968495b85403bc7358c82474ce1c590f8f7af889adbba40e0bf62d": {
+  "feature": "multi_query",
+  "model": "gemini-3.1-flash-lite",
+  "timed_out": false,
+  "ms": 1417,
+  "text": "In what ways does the granularity of text segments influence retrieval-augmented generation outcomes?\nWhat is the impact of text chunking strategies on the performance of retrieval-augmented generation systems?\nHow do variations in the length of retrieved text blocks alter the results of retrieval-augmented generation?",
+  "stop_reason": "stop",
+  "usage": {
+   "input_tokens": 180,
+   "output_tokens": 56,
+   "cache_read_tokens": 0,
+   "cache_write_tokens": 0
+  }
+ },
+ "bef7157dc91d9bb6755265c0fb7d72fbfd7a851af4884caa141e9f850efcf98a": {
+  "feature": "query_rewrite",
+  "model": "gemini-3.1-flash-lite",
+  "timed_out": false,
+  "ms": 4902,
+  "text": "What is the solubility product constant (Ksp) of silver chloride?",
+  "stop_reason": "stop",
+  "usage": {
+   "input_tokens": 170,
+   "output_tokens": 14,
+   "cache_read_tokens": 0,
+   "cache_write_tokens": 0
+  }
+ },
+ "fded6e9b588078385deea4783e5676f0b64696b600e3a59b16db8c97c1bffd20": {
+  "feature": "multi_query",
+  "model": "gemini-3.1-flash-lite",
+  "timed_out": false,
+  "ms": 1160,
+  "text": "Calculate the Ksp value for silver chloride\nProvide the solubility product constant for AgCl\nWhat is the numerical value of the solubility product for silver chloride?",
+  "stop_reason": "stop",
+  "usage": {
+   "input_tokens": 180,
+   "output_tokens": 31,
+   "cache_read_tokens": 0,
+   "cache_write_tokens": 0
+  }
+ },
+ "87b9b7ca0d432a28ae7624820bb2bceae94e1f6426a7c6bce7df2efb78504870": {
+  "feature": "query_rewrite",
+  "model": "gemini-3.1-flash-lite",
+  "timed_out": false,
+  "ms": 982,
+  "text": "What is the standard enthalpy of formation of liquid water?",
+  "stop_reason": "stop",
+  "usage": {
+   "input_tokens": 167,
+   "output_tokens": 11,
+   "cache_read_tokens": 0,
+   "cache_write_tokens": 0
+  }
+ },
+ "9563aa6ddf041f6cc25fc311e2da38e763111b2f6ab6f3b6049a867d2dce61b2": {
+  "feature": "multi_query",
+  "model": "gemini-3.1-flash-lite",
+  "timed_out": true,
+  "ms": 5014
+ },
+ "12b30d4b156eacdc782bb45bfb1bbef5356ce9232d9bf64e127af3ac70a977fb": {
+  "feature": "query_rewrite",
+  "model": "gemini-3.1-flash-lite",
+  "timed_out": false,
+  "ms": 1982,
+  "text": "FastAPI mein OAuth2 password bearer ka istemaal kaise karte hain?",
+  "stop_reason": "stop",
+  "usage": {
+   "input_tokens": 168,
+   "output_tokens": 14,
+   "cache_read_tokens": 0,
+   "cache_write_tokens": 0
+  }
+ },
+ "62479f0c0eb19948ed9085b76a32d66a396662125f0a84c48072724c6e22f5b0": {
+  "feature": "multi_query",
+  "model": "gemini-3.1-flash-lite",
+  "timed_out": false,
+  "ms": 1086,
+  "text": "FastAPI mein OAuth2 password bearer ko implement karne ka tarika kya hai?\nFastAPI mein OAuth2 password bearer ka upyog karne ke liye steps kya hain?\nFastAPI mein OAuth2 password bearer flow ko kaise configure kiya jata hai?",
+  "stop_reason": "stop",
+  "usage": {
+   "input_tokens": 178,
+   "output_tokens": 50,
+   "cache_read_tokens": 0,
+   "cache_write_tokens": 0
+  }
+ },
+ "6877dc5ecd6e1844934b3fad9f76bfecea7d1caeaf9adb8ee27d802d05d57e80": {
+  "feature": "multi_query",
+  "model": "gemini-3.1-flash-lite",
+  "timed_out": true,
+  "ms": 5006
+ },
+ "d334227c87ed45ce730d9dbd1674e370ebb1aeb81a3e98dc6b68934868ea7d0e": {
+  "feature": "query_rewrite",
+  "model": "gemini-3.1-flash-lite",
+  "timed_out": false,
+  "ms": 1231,
+  "text": "Pydantic model mein optional field kaise banate hain?",
+  "stop_reason": "stop",
+  "usage": {
+   "input_tokens": 168,
+   "output_tokens": 12,
+   "cache_read_tokens": 0,
+   "cache_write_tokens": 0
+  }
+ },
+ "f7bd7b9bde9c9a975046ca8588b3f029f1a0d06315ae4239ec3f0e48dbf7584c": {
+  "feature": "multi_query",
+  "model": "gemini-3.1-flash-lite",
+  "timed_out": false,
+  "ms": 1031,
+  "text": "Pydantic model mein kisi field ko optional banane ka tarika kya hai?\nPydantic model ke andar field ko optional define karne ke liye kya syntax use hota hai?\nPydantic model mein field ko optional kaise declare kiya jata hai?",
+  "stop_reason": "stop",
+  "usage": {
+   "input_tokens": 178,
+   "output_tokens": 51,
+   "cache_read_tokens": 0,
+   "cache_write_tokens": 0
+  }
+ },
+ "659fc1108551e20021fb25e341e7c560cc74d59c5117b124ed5f42e7c799e3af": {
+  "feature": "query_rewrite",
+  "model": "gemini-3.1-flash-lite",
+  "timed_out": true,
+  "ms": 5014
+ },
+ "0a75b2e98755fe91a3631eacc55dfd118dcdad9ac42e30741c41fa1c743b2eba": {
+  "feature": "multi_query",
+  "model": "gemini-3.1-flash-lite",
+  "timed_out": true,
+  "ms": 5014
+ },
+ "1c6afce8a637065aafbf4850afc7011c6ef3ae88cc90b8559207237f3a4dd7c8": {
+  "feature": "query_rewrite",
+  "model": "gemini-3.1-flash-lite",
+  "timed_out": true,
+  "ms": 5010
+ },
+ "52f126037957307ec3833a77bd29884f1bcffc209ea607bd17088a36558e740d": {
+  "feature": "multi_query",
+  "model": "gemini-3.1-flash-lite",
+  "timed_out": false,
+  "ms": 3183,
+  "text": "Le Chatelier ka principle samjhaiye.\nLe Chatelier ke niyam se aap kya samajhte hain?\nLe Chatelier principle ki paribhasha dijiye.",
+  "stop_reason": "stop",
+  "usage": {
+   "input_tokens": 174,
+   "output_tokens": 37,
+   "cache_read_tokens": 0,
+   "cache_write_tokens": 0
+  }
+ },
+ "51a6093d2d2570bf13862d747ca529d71609f9822fc3cf68be22ead5befec8c1": {
+  "feature": "query_rewrite",
+  "model": "gemini-3.1-flash-lite",
+  "timed_out": false,
+  "ms": 993,
+  "text": "FastAPI में CORS कैसे enable करें?",
+  "stop_reason": "stop",
+  "usage": {
+   "input_tokens": 164,
+   "output_tokens": 8,
+   "cache_read_tokens": 0,
+   "cache_write_tokens": 0
+  }
+ },
+ "18938bd661f1e0ad7d92c6dd53007ecb2c851e4a89749fd015c54cfd0b7fffcb": {
+  "feature": "multi_query",
+  "model": "gemini-3.1-flash-lite",
+  "timed_out": false,
+  "ms": 1114,
+  "text": "FastAPI में CORS को कॉन्फ़िगर करने का तरीका क्या है?\nFastAPI एप्लीकेशन में Cross-Origin Resource Sharing को कैसे चालू करें?\nFastAPI में CORS middleware को सेटअप करने की प्रक्रिया क्या है?",
+  "stop_reason": "stop",
+  "usage": {
+   "input_tokens": 174,
+   "output_tokens": 44,
+   "cache_read_tokens": 0,
+   "cache_write_tokens": 0
+  }
+ },
+ "92735fdf115d48495d4b449848a549a35dd9aa933c7713379ae505de0efb5ba1": {
+  "feature": "query_rewrite",
+  "model": "gemini-3.1-flash-lite",
+  "timed_out": false,
+  "ms": 1106,
+  "text": "How does Matryoshka-Adaptor produce smaller embedding dimensions?",
+  "stop_reason": "stop",
+  "usage": {
+   "input_tokens": 170,
+   "output_tokens": 14,
+   "cache_read_tokens": 0,
+   "cache_write_tokens": 0
+  }
+ },
+ "c2f77f60431be597f45b70e77fd71a4df423257c2775e6ed4901a8914ae7d3dd": {
+  "feature": "multi_query",
+  "model": "gemini-3.1-flash-lite",
+  "timed_out": false,
+  "ms": 4083,
+  "text": "In what way does Matryoshka-Adaptor generate embeddings of reduced dimensionality?\nWhat is the process by which Matryoshka-Adaptor creates smaller embedding sizes?\nBy what mechanism does Matryoshka-Adaptor achieve lower-dimensional embedding outputs?",
+  "stop_reason": "stop",
+  "usage": {
+   "input_tokens": 180,
+   "output_tokens": 55,
+   "cache_read_tokens": 0,
+   "cache_write_tokens": 0
+  }
+ },
+ "52d7cc9313b789ff9bd066a189a9e3b0b58283466880ca61ffb110943aca1ccb": {
+  "feature": "query_rewrite",
+  "model": "gemini-3.1-flash-lite",
+  "timed_out": true,
+  "ms": 5016
+ },
+ "307ce6a09e85b8ec18d15acbdce68adc8853ec8d16c9fada754b1340d9ebd2b1": {
+  "feature": "multi_query",
+  "model": "gemini-3.1-flash-lite",
+  "timed_out": true,
+  "ms": 5016
+ },
+ "f734b3a27fa7e19780e03d4aa1f6f17d4392e9851d59192c24a4d227a3773994": {
+  "feature": "query_rewrite",
+  "model": "gemini-3.1-flash-lite",
+  "timed_out": false,
+  "ms": 844,
+  "text": "What is the default value of validate_by_name in Pydantic ConfigDict?",
+  "stop_reason": "stop",
+  "usage": {
+   "input_tokens": 176,
+   "output_tokens": 18,
+   "cache_read_tokens": 0,
+   "cache_write_tokens": 0
+  }
+ },
+ "4d47b9ca0d7d53618e6dc1ae0fa663751dd6aaf3c7c32f18c67004c1fc5fb72d": {
+  "feature": "multi_query",
+  "model": "gemini-3.1-flash-lite",
+  "timed_out": false,
+  "ms": 929,
+  "text": "What is the standard setting for validate_by_name within the Pydantic ConfigDict?\nHow is validate_by_name initialized by default inside Pydantic's ConfigDict?\nWhich value does validate_by_name hold automatically in the Pydantic ConfigDict configuration?",
+  "stop_reason": "stop",
+  "usage": {
+   "input_tokens": 186,
+   "output_tokens": 59,
+   "cache_read_tokens": 0,
+   "cache_write_tokens": 0
+  }
+ },
+ "0b40b8f8c3a5c1a1c949567ad282882538731af585a7b6cb41f7d8c90e6e12d4": {
+  "feature": "multi_query",
+  "model": "gemini-3.1-flash-lite",
+  "timed_out": false,
+  "ms": 979,
+  "text": "How is validate_by_name initialized by default in a Pydantic ConfigDict?\nWhat is the standard setting for validate_by_name within the Pydantic ConfigDict class?\nCould you provide the default configuration for validate_by_name in Pydantic ConfigDict?",
+  "stop_reason": "stop",
+  "usage": {
+   "input_tokens": 184,
+   "output_tokens": 59,
+   "cache_read_tokens": 0,
+   "cache_write_tokens": 0
+  }
+ },
+ "f833e8a4801a24930f8ea7d861146b2da26044748fef0c1ccde389f2ad80cfea": {
+  "feature": "query_rewrite",
+  "model": "gemini-3.1-flash-lite",
+  "timed_out": false,
+  "ms": 980,
+  "text": "Which form fields does OAuth2PasswordRequestForm declare?",
+  "stop_reason": "stop",
+  "usage": {
+   "input_tokens": 167,
+   "output_tokens": 11,
+   "cache_read_tokens": 0,
+   "cache_write_tokens": 0
+  }
+ },
+ "eda09923b2bb7201b2f392f6aeea275f3ccfb9ca62fa93205e1977e03fb5b932": {
+  "feature": "multi_query",
+  "model": "gemini-3.1-flash-lite",
+  "timed_out": true,
+  "ms": 5006
+ },
+ "5456d2fdef9342352c7dcea533d0610a68f4b24f87bf430c88c82e7f8532ddba": {
+  "feature": "query_rewrite",
+  "model": "gemini-3.1-flash-lite",
+  "timed_out": false,
+  "ms": 939,
+  "text": "How many layers and what vector size does granite-encoder-small-multilingual have?",
+  "stop_reason": "stop",
+  "usage": {
+   "input_tokens": 174,
+   "output_tokens": 18,
+   "cache_read_tokens": 0,
+   "cache_write_tokens": 0
+  }
+ },
+ "d36fe7d65c62872b39a22980643297490b6076aaf22f2ef68677de9179a9e09c": {
+  "feature": "multi_query",
+  "model": "gemini-3.1-flash-lite",
+  "timed_out": false,
+  "ms": 1101,
+  "text": "What is the total number of layers and the vector dimension for granite-encoder-small-multilingual?\nProvide the layer count and embedding size for granite-encoder-small-multilingual.\nSpecify the architecture depth in layers and the vector length for granite-encoder-small-multilingual.",
+  "stop_reason": "stop",
+  "usage": {
+   "input_tokens": 184,
+   "output_tokens": 60,
+   "cache_read_tokens": 0,
+   "cache_write_tokens": 0
+  }
+ },
+ "32189aeccac6bb0dcb1da1f098eac0367f54dcce6dd6f948b695a4e9a60aac68": {
+  "feature": "query_rewrite",
+  "model": "gemini-3.1-flash-lite",
+  "timed_out": true,
+  "ms": 5013
+ },
+ "42d2ad119cc7729f5f2b57b0c02a4a3580f0f25bd1ccc0dd270644c3567818c3": {
+  "feature": "multi_query",
+  "model": "gemini-3.1-flash-lite",
+  "timed_out": false,
+  "ms": 2072,
+  "text": "Which variables are linked by the Henderson-Hasselbalch equation?\nHow does the Henderson-Hasselbalch equation define the relationship between pH, pKa, and buffer concentrations?\nDescribe the association expressed by the Henderson-Hasselbalch equation.",
+  "stop_reason": "stop",
+  "usage": {
+   "input_tokens": 178,
+   "output_tokens": 53,
+   "cache_read_tokens": 0,
+   "cache_write_tokens": 0
+  }
+ }
+}

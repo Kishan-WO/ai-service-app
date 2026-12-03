@@ -183,3 +183,17 @@ class InvalidLinkError(AppError):
 
     status_code = 422
     code = "INVALID_LINK"
+
+
+class ThresholdNotSupportedError(AppError):
+    """A threshold is a cosine similarity. Keyword results have none (Day 13)."""
+
+    status_code = 422
+    code = "THRESHOLD_NOT_SUPPORTED"
+    message = "threshold works only with vector search. Remove it, or send mode=vector."
+
+
+class RerankerNotConfiguredError(AppError):
+    status_code = 503
+    code = "RERANKER_NOT_CONFIGURED"
+    message = "The chosen re-ranker is not set up on this server."

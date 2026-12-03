@@ -67,3 +67,8 @@ select = ["E", "F", "I", "UP", "B"]
 strict = true
 plugins = ["pydantic.mypy"]
 files = ["src", "tests"]
+
+# optional, only for RERANKER=bge: not installed with the project
+[[tool.mypy.overrides]]
+module = ["torch", "transformers"]
+ignore_missing_imports = true

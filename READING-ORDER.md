@@ -1,78 +1,97 @@
-# Reading order: Day 12 (branch `day-12`)
+# Reading order: Day 13 (branch `day-13`)
 
-This branch is the project at the end of **Day 12**: RAG II, retrieval, grounded generation and citations. It is the Day 11 service plus `POST /api/v1/ask`: it finds chunks in your own documents and streams an answer with citations.
+This branch is the project at the end of **Day 13**: hybrid search, re-ranking and query transformation. It is the Day 12 service plus a keyword search beside the vector search, a re-ranker stage and two ways to change the question before searching. Each can be switched with a setting.
 
-**The goal of the day:** streamed, grounded answers with citations. `/ask` is built.
-
-## What was done on Day 12
+## What was done on Day 13
 | Task | Result |
 |---|---|
-| 1. `POST /ask` | a follow-up is first rewritten to stand alone; the closest chunks of this tenant (5 by default) become numbered sources; the model answers only from them; the last event has the citations |
-| 2. Check the cited numbers | `done` lists only the cited sources; a number that no source has is **flagged** in `invalid_citations` |
-| 3. Questions with no answer | 5 of 5 said "I don't know", and 2 of 2 control questions were answered (one run each). The prompt needed no change |
-| 4. Three chunking strategies | 10 questions, scored by hand. Correct of 10: fixed 7, recursive 6, markdown 7. **No clear winner** |
-| 5. The broken table | parent-child retrieval **with 10 results** brought all rows, and both answers were correct. `/ask` itself is unchanged |
-| 6. Save the questions | `scripts/data/ask_chunking_questions.json`, the start of the Day 14 dataset |
-| Notes | RAG, long context or fine-tuning: a draft; my review is still to do |
+| 1. Keyword search + RRF | PostgreSQL full-text search and a merge by rank. `vector` stays the default; `hybrid` by `SEARCH_MODE` or by `mode` in a request |
+| 2. Re-ranker `none \| cohere \| bge` | all three built. `none` is the default. `bge` runs on my PC; its packages are not in the project environment, and it is very slow there |
+| 3. Query rewriting and multi-query | built and measured on 25 questions: no setting helped, so both stay off |
+| 4. Five questions with exact names | by the rule set before the run, hybrid beat vector, by a small margin (better on 2, worse on 0) |
+| 5. Time of each stage | budget: the re-ranker adds at most 300 ms at p95. Cohere added about 726 ms, so the re-ranker stays off |
+| 6. Which search found the top chunk | one log line for each search: `vector`, `keyword`, `both` or `none` |
 
-**About task 4:** two scores were corrected after the strategy names were visible. The first scores were 8, 7 and 7.
+Each result is from a small set of questions and one run. The limits of each are in the log.
 
 ## Read in this order
-1. **The concepts:** `ai-eng-learning/day-12/README.md`, then:
-   - `learning/1.retrieval-tuning.md`, `learning/2.grounded-generation.md`
-   - `learning/3.citations.md`, then `Notes/01-ask-events-and-citation-validation-explained.md`
-   - `learning/4.conversational-rag.md`, `learning/5.rag-vs-long-context-vs-fine-tuning.md`
-2. **The result:** in `notes/day-12/README.md`, the section "Day 12 at a glance" at the top.
-3. **The log:** the rest of `notes/day-12/README.md`:
+1. **The concepts:** `ai-eng-learning/day-13/README.md`, then:
+   - `learning/1.keyword-search.md`, `learning/2.fusion.md`, `Notes/01-rrf-worked-example.md`
+   - `learning/3.bi-encoders-vs-cross-encoders.md`, `learning/4.re-rankers.md`, `Notes/02-two-stage-retrieval-and-latency-budget.md`, `Notes/03-what-a-re-ranker-ranks.md`, `Notes/04-re-ranker-rules.md`
+   - `learning/5.query-transformation.md`
+
+   Those notes were started before the build. Where they describe the project, the log below is the newer one.
+2. **The result:** `notes/day-13/feature-development.md` (what was built), then `notes/day-13/testing-results.md` (what was tested, the numbers and the conclusions).
+3. **The log:** the rest of `notes/day-13/README.md`, from the top. It is in the order of the work, so the tasks are **not** in number order:
 
 | Part of the log | About |
 |---|---|
-| Task 1, steps 1 to 7b | the schemas, the prompt, the sources, the follow-up rewrite, the stream, the route, tests and a live check |
-| Task 2, steps 1 to 4 | the citation check |
-| Task 3, steps 1 and 2 | the questions with no answer |
-| Task 4, steps 1 to 6 | the comparison of the chunkers |
-| Task 5, plan and steps 1 and 2 | the broken table |
-| Task 6 | the saved questions |
+| Step 0 to Step 6c | task 1: RRF, how words are matched, the index, the keyword search, hybrid mode |
+| Task 2, steps 1 to 8 | the re-ranker stage and Cohere |
+| Task 4, steps 1 and 2 | the five exact-name questions |
+| Task 3, steps 1 to 8 | query rewriting, multi-query and their measurement ("Where I stopped" was a pause) |
+| Task 2, `bge` (two sections) | the checks, the download, the speed test and the integration |
+| Task 6, steps 1 to 6 | the log line and its tests |
+| Task 5, steps 1 to 4 | the budget, the timings and the decision |
 
 ## Then the code
-Paths are from the root of the project. `services`, `schemas`, `api` and `prompts` are in `src/ai_service/`. Read in this order, which follows one question through `/ask`.
+Paths are from the root of the project. `services`, `schemas`, `api`, `core` and `prompts` are in `src/ai_service/`. Read the groups in order; inside a group, read the files as listed.
 
-4. **What goes in and out:** `schemas/ask.py`.
-5. **The follow-up:** `prompts/ask_rewrite/v1.md`, then `services/ask_rewrite.py`.
-6. **The sources and the prompt:** `services/ask_context.py`, `prompts/ask/v1.md`, `services/ask_service.py`.
-7. **The citation check:** `services/ask_citations.py`.
-8. **The stream and the route:** the change in `services/chat_service.py` (fields on the `start` and `done` events), then `api/v1/ask.py` and `api/v1/router.py`.
-9. **The tests:** `tests/test_ask_parts.py` (the parts), then `tests/test_ask_api.py` (the route).
-10. **The measurements:** each script says at its top how to run it and what it sends.
+4. **The keyword search and the merge (task 1)**
+   - `alembic/versions/dc9c9cd03744_full_text_index_on_chunks.py`, and `include_object` in `alembic/env.py`
+   - `services/keyword_search.py`, `services/fusion.py`, `services/hybrid_search.py`
+   - tests: `tests/test_keyword_search.py`, `tests/test_fusion.py`, `tests/test_hybrid_search.py`, `tests/test_hybrid_run.py`
+5. **The re-ranker (task 2)**
+   - `services/rerank.py` first (what a re-ranker must do, and what happens when it fails), then `services/cohere_rerank.py`, then `services/bge_rerank.py`
+   - tests: `tests/test_rerank.py`, `tests/test_cohere_rerank.py`, `tests/test_bge_rerank.py`
+6. **Changing the question (task 3)**
+   - `prompts/query_rewrite/v1.md`, `prompts/multi_query/v1.md`
+   - `services/query_transform.py`, then `services/search_plan.py`
+   - tests: `tests/test_query_rewrite.py`, `tests/test_query_variants.py`
+7. **Where it all meets (tasks 1, 2, 3 and 6)**
+   - `services/retrieval.py`: start at `find_chunks`, at the end of the file; then `merge_wordings`, `FoundBy` and `log_top_result` above it
+   - tests: `tests/test_retrieval.py`, `tests/test_retrieval_wordings.py`, `tests/test_retrieval_log.py`
+8. **The settings and the two routes**
+   - `core/config.py` (the Day 13 settings), `core/exceptions.py` (the new errors), `core/logging.py` (the new log fields)
+   - `api/deps.py` (`get_reranker`), `schemas/search.py`, `schemas/ask.py`, `api/v1/search.py`, `api/v1/ask.py`
+   - tests: `tests/conftest.py` (the tests force the Day 13 settings off), `tests/test_search_modes.py`, `tests/test_ask_modes.py`, `tests/test_rerank_routes.py`, `tests/test_query_routes.py`
+9. **The measurements:** each script says at its top what it reads and what it sends.
 
-| Task | Script (`scripts/`) | Data and results |
+| Script (`scripts/`) | For | Results (`scripts/results/`) |
 |---|---|---|
-| 3 | `ask_unanswerable_eval.py` | `data/ask_unanswerable.json`, `results/day12_unanswerable_v1.json` |
-| 4 | `ask_chunking_eval.py` | `data/ask_chunking_questions.json`, `results/day12_chunking_eval.json`, and my scores in `notes/day-12/scoring-sheet.md` |
-| 5 | `ask_table_fix_eval.py` | `results/day12_table_fix_parent.json`, `results/day12_table_fix_parent_answers.json` |
-
-11. **The day's note:** `notes/day-12/rag-vs-long-context-vs-fine-tuning.md`.
+| `keyword_match_eval.py` | task 1: how to match words | `day13_keyword_matching.json` |
+| `day13_hybrid_eval.py` (questions: `data/day13_exact_queries.json`) | task 4 | `day13_hybrid_eval.json`, `day13_exact_query_vectors.json` |
+| `day13_query_transform_eval.py` | task 3 | `day13_query_transform.json`, `day13_transform_replies.json` |
+| `day13_stage_timing.py` | task 5 | `day13_stage_timing.json` |
 
 ## To run and check it
-Copy `.env.example` to `.env` and set `LLM_API_KEY` and `JINA_API_KEY`. Day 12 added no migration.
+Copy `.env.example` to `.env` and set `LLM_API_KEY` and `JINA_API_KEY`. `.env.example` does **not** list the Day 13 settings. Their names and defaults are in `core/config.py`:
+
+| Setting | Default | Other values |
+|---|---|---|
+| `SEARCH_MODE` | `vector` | `hybrid` |
+| `RERANKER` | `none` | `cohere` (needs `COHERE_API_KEY`), `bge` |
+| `QUERY_REWRITE`, `MULTI_QUERY` | `false` | `true` |
 
 ```
 uv sync
-docker compose up -d --build
-uv run pytest -q        # the last total recorded in the Day 12 log: 806 passed
+docker compose up -d --build     # the API applies the new migration when it starts
+uv run pytest -q                 # the last full run: 1011 passed
 ```
-> **`/ask` calls the real embedding service and the real model, and uses tokens.**
+> **Search and `/ask` call real services and use tokens.** With `RERANKER=cohere`, the text of the found chunks is also sent to Cohere. Read the terms of your key before sending your own documents.
 
-- **To try it:** open `http://localhost:8000/docs`, register, use **Authorize**, add documents with `POST /api/v1/ingest`, then send a question to `POST /api/v1/ask`.
-- **If the database was already used by `day-13`,** an API built from this branch fails to start: its `alembic upgrade head` does not know the newer revision. Use a separate database.
+- **`bge`** needs `torch`, `transformers` and the model files (`BAAI/bge-reranker-v2-m3`, about 2.3 GB). Without them, choosing it gives 503 `RERANKER_NOT_CONFIGURED`. I tested it from a separate environment outside the project. The app downloads nothing.
+- **After this migration, do not start an API image built from `day-12` or older on the same database:** its `alembic upgrade head` does not know the new revision and fails.
 - **Do not use `docker compose down -v`** on a database you care about: it deletes the data.
-- **The measurement scripts need my data** (`Day 11 Corpus`). `ask_unanswerable_eval.py` also needs the running API and an account kept in a file that is not in git. `ask_chunking_eval.py` and `ask_table_fix_eval.py` use saved vectors in `.eval-cache/`, which is not in git.
+
+**The measurement scripts need my data:** `Day 11 Corpus` in my database. `day13_stage_timing.py` also needs saved vectors in `.eval-cache/`, which is not in git, so on a fresh clone it stops. With `--send`, a script calls real services. Without it, `day13_stage_timing.py` still times the local stages again and **rewrites** the local numbers in its results file.
 
 ## Not done or not proved
-- A valid cited number shows only that the source was sent, not that it supports the sentence.
-- The flag for a made-up number was shown by tests only: the model made up none in the live checks.
-- Task 4 is a local comparison with exact search, not the `/ask` route: 10 questions, one run.
-- For task 5, the other two planned fixes were not tested.
+- Not checked on the running API: the two query flags in the routes, `bge` and the task 6 log line.
+- Cohere was timed with 50 chunks only, in one run of 25 requests. Fewer chunks were not timed.
+- The quality of Cohere or `bge` ranking on my questions was not measured.
+- The keyword search was the slowest local stage (p95 about 0.5 s); I have not looked into why.
+- `.dockerignore` does not list `.eval-cache/`.
 
 ## Other days
-`day-3`, `day-5`, `day-6`, `day-7`, `day-8`, `day-10`, `day-11`, `day-13`, and `main`. Day 9 (embeddings) is in `ai-eng-learning/day-9`.
+`day-3`, `day-5`, `day-6`, `day-7`, `day-8`, `day-10`, `day-11`, `day-12`, and `main`. Day 9 (embeddings) is in `ai-eng-learning/day-9`.

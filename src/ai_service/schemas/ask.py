@@ -1,6 +1,7 @@
 """Request and citation schemas for POST /ask (Day 12, task 1)."""
 
 import uuid
+from typing import Literal
 
 from pydantic import BaseModel, Field, field_validator
 
@@ -14,6 +15,9 @@ class AskRequest(BaseModel):
     )
     limit: int = Field(default=5, ge=1, le=20, description="How many chunks to retrieve")
     backend: Backend = Field(default="hosted", description="Which model answers")
+    mode: Literal["vector", "hybrid"] | None = Field(
+        default=None, description="How to search. Left out: the server's SEARCH_MODE"
+    )
 
     @field_validator("question")
     @classmethod

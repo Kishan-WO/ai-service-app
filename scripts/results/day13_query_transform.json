@@ -1,0 +1,2342 @@
+{
+ "limit": 10,
+ "summary": {
+  "vector/off": {
+   "all": {
+    "in_first_5": 22,
+    "in_first_10": 23,
+    "mrr_at_10": 0.727,
+    "better": 0,
+    "worse": 0,
+    "helps": false
+   },
+   "labelled": {
+    "in_first_5": 17,
+    "in_first_10": 18,
+    "mrr_at_10": 0.742,
+    "better": 0,
+    "worse": 0,
+    "helps": false
+   },
+   "exact": {
+    "in_first_5": 5,
+    "in_first_10": 5,
+    "mrr_at_10": 0.667,
+    "better": 0,
+    "worse": 0,
+    "helps": false
+   }
+  },
+  "vector/rewrite": {
+   "all": {
+    "in_first_5": 22,
+    "in_first_10": 23,
+    "mrr_at_10": 0.707,
+    "better": 0,
+    "worse": 1,
+    "helps": false
+   },
+   "labelled": {
+    "in_first_5": 17,
+    "in_first_10": 18,
+    "mrr_at_10": 0.742,
+    "better": 0,
+    "worse": 0,
+    "helps": false
+   },
+   "exact": {
+    "in_first_5": 5,
+    "in_first_10": 5,
+    "mrr_at_10": 0.567,
+    "better": 0,
+    "worse": 1,
+    "helps": false
+   }
+  },
+  "vector/multi": {
+   "all": {
+    "in_first_5": 22,
+    "in_first_10": 22,
+    "mrr_at_10": 0.711,
+    "better": 1,
+    "worse": 2,
+    "helps": false
+   },
+   "labelled": {
+    "in_first_5": 17,
+    "in_first_10": 17,
+    "mrr_at_10": 0.722,
+    "better": 1,
+    "worse": 2,
+    "helps": false
+   },
+   "exact": {
+    "in_first_5": 5,
+    "in_first_10": 5,
+    "mrr_at_10": 0.667,
+    "better": 0,
+    "worse": 0,
+    "helps": false
+   }
+  },
+  "vector/both": {
+   "all": {
+    "in_first_5": 22,
+    "in_first_10": 22,
+    "mrr_at_10": 0.691,
+    "better": 1,
+    "worse": 3,
+    "helps": false
+   },
+   "labelled": {
+    "in_first_5": 17,
+    "in_first_10": 17,
+    "mrr_at_10": 0.722,
+    "better": 1,
+    "worse": 2,
+    "helps": false
+   },
+   "exact": {
+    "in_first_5": 5,
+    "in_first_10": 5,
+    "mrr_at_10": 0.567,
+    "better": 0,
+    "worse": 1,
+    "helps": false
+   }
+  },
+  "hybrid/off": {
+   "all": {
+    "in_first_5": 21,
+    "in_first_10": 23,
+    "mrr_at_10": 0.792,
+    "better": 0,
+    "worse": 0,
+    "helps": false
+   },
+   "labelled": {
+    "in_first_5": 16,
+    "in_first_10": 18,
+    "mrr_at_10": 0.79,
+    "better": 0,
+    "worse": 0,
+    "helps": false
+   },
+   "exact": {
+    "in_first_5": 5,
+    "in_first_10": 5,
+    "mrr_at_10": 0.8,
+    "better": 0,
+    "worse": 0,
+    "helps": false
+   }
+  },
+  "hybrid/rewrite": {
+   "all": {
+    "in_first_5": 21,
+    "in_first_10": 23,
+    "mrr_at_10": 0.785,
+    "better": 0,
+    "worse": 1,
+    "helps": false
+   },
+   "labelled": {
+    "in_first_5": 16,
+    "in_first_10": 18,
+    "mrr_at_10": 0.781,
+    "better": 0,
+    "worse": 1,
+    "helps": false
+   },
+   "exact": {
+    "in_first_5": 5,
+    "in_first_10": 5,
+    "mrr_at_10": 0.8,
+    "better": 0,
+    "worse": 0,
+    "helps": false
+   }
+  },
+  "hybrid/multi": {
+   "all": {
+    "in_first_5": 19,
+    "in_first_10": 23,
+    "mrr_at_10": 0.72,
+    "better": 0,
+    "worse": 4,
+    "helps": false
+   },
+   "labelled": {
+    "in_first_5": 14,
+    "in_first_10": 18,
+    "mrr_at_10": 0.7,
+    "better": 0,
+    "worse": 4,
+    "helps": false
+   },
+   "exact": {
+    "in_first_5": 5,
+    "in_first_10": 5,
+    "mrr_at_10": 0.8,
+    "better": 0,
+    "worse": 0,
+    "helps": false
+   }
+  },
+  "hybrid/both": {
+   "all": {
+    "in_first_5": 19,
+    "in_first_10": 23,
+    "mrr_at_10": 0.713,
+    "better": 0,
+    "worse": 5,
+    "helps": false
+   },
+   "labelled": {
+    "in_first_5": 14,
+    "in_first_10": 18,
+    "mrr_at_10": 0.692,
+    "better": 0,
+    "worse": 5,
+    "helps": false
+   },
+   "exact": {
+    "in_first_5": 5,
+    "in_first_10": 5,
+    "mrr_at_10": 0.8,
+    "better": 0,
+    "worse": 0,
+    "helps": false
+   }
+  }
+ },
+ "questions": [
+  {
+   "id": "L1",
+   "set": "labelled",
+   "query": "How do I define a path parameter in FastAPI?",
+   "off": {
+    "searched": "How do I define a path parameter in FastAPI?",
+    "other_wordings": [],
+    "model_calls": 0,
+    "model_ms": 0,
+    "embed_ms": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "notes": [],
+    "vector": {
+     "first_right": 2,
+     "search_ms": 74
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 262
+    }
+   },
+   "rewrite": {
+    "searched": "How do I define a path parameter in FastAPI?",
+    "other_wordings": [],
+    "model_calls": 1,
+    "model_ms": 1350,
+    "embed_ms": 0,
+    "tokens_in": 166,
+    "tokens_out": 10,
+    "notes": [],
+    "vector": {
+     "first_right": 2,
+     "search_ms": 42
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 249
+    }
+   },
+   "multi": {
+    "searched": "How do I define a path parameter in FastAPI?",
+    "other_wordings": [
+     "What is the syntax for creating path parameters within FastAPI?",
+     "How are path parameters specified in a FastAPI application?",
+     "Provide the method for declaring a path parameter using FastAPI."
+    ],
+    "model_calls": 1,
+    "model_ms": 1502,
+    "embed_ms": 2066,
+    "tokens_in": 176,
+    "tokens_out": 34,
+    "notes": [],
+    "vector": {
+     "first_right": 5,
+     "search_ms": 146
+    },
+    "hybrid": {
+     "first_right": 7,
+     "search_ms": 1227
+    }
+   },
+   "both": {
+    "searched": "How do I define a path parameter in FastAPI?",
+    "other_wordings": [
+     "What is the syntax for creating path parameters within FastAPI?",
+     "How are path parameters specified in a FastAPI application?",
+     "Provide the method for declaring a path parameter using FastAPI."
+    ],
+    "model_calls": 2,
+    "model_ms": 2852,
+    "embed_ms": 2066,
+    "tokens_in": 342,
+    "tokens_out": 44,
+    "notes": [],
+    "vector": {
+     "first_right": 5,
+     "search_ms": 165
+    },
+    "hybrid": {
+     "first_right": 7,
+     "search_ms": 1383
+    }
+   }
+  },
+  {
+   "id": "L2",
+   "set": "labelled",
+   "query": "How do I validate request body fields with Pydantic?",
+   "off": {
+    "searched": "How do I validate request body fields with Pydantic?",
+    "other_wordings": [],
+    "model_calls": 0,
+    "model_ms": 0,
+    "embed_ms": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "notes": [],
+    "vector": {
+     "first_right": 2,
+     "search_ms": 101
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 414
+    }
+   },
+   "rewrite": {
+    "searched": "How do I validate request body fields with Pydantic?",
+    "other_wordings": [],
+    "model_calls": 1,
+    "model_ms": 1025,
+    "embed_ms": 0,
+    "tokens_in": 168,
+    "tokens_out": 12,
+    "notes": [],
+    "vector": {
+     "first_right": 2,
+     "search_ms": 45
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 279
+    }
+   },
+   "multi": {
+    "searched": "How do I validate request body fields with Pydantic?",
+    "other_wordings": [
+     "What is the procedure for verifying incoming data fields using Pydantic?",
+     "How can I enforce schema validation on a request body with Pydantic?",
+     "Explain the process of checking request body attributes using Pydantic models."
+    ],
+    "model_calls": 1,
+    "model_ms": 1184,
+    "embed_ms": 1512,
+    "tokens_in": 178,
+    "tokens_out": 45,
+    "notes": [],
+    "vector": {
+     "first_right": 2,
+     "search_ms": 137
+    },
+    "hybrid": {
+     "first_right": 7,
+     "search_ms": 1777
+    }
+   },
+   "both": {
+    "searched": "How do I validate request body fields with Pydantic?",
+    "other_wordings": [
+     "What is the procedure for verifying incoming data fields using Pydantic?",
+     "How can I enforce schema validation on a request body with Pydantic?",
+     "Explain the process of checking request body attributes using Pydantic models."
+    ],
+    "model_calls": 2,
+    "model_ms": 2209,
+    "embed_ms": 1512,
+    "tokens_in": 346,
+    "tokens_out": 57,
+    "notes": [],
+    "vector": {
+     "first_right": 2,
+     "search_ms": 162
+    },
+    "hybrid": {
+     "first_right": 7,
+     "search_ms": 2063
+    }
+   }
+  },
+  {
+   "id": "L3",
+   "set": "labelled",
+   "query": "What is dependency injection in FastAPI?",
+   "off": {
+    "searched": "What is dependency injection in FastAPI?",
+    "other_wordings": [],
+    "model_calls": 0,
+    "model_ms": 0,
+    "embed_ms": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "notes": [],
+    "vector": {
+     "first_right": 1,
+     "search_ms": 46
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 211
+    }
+   },
+   "rewrite": {
+    "searched": "What is dependency injection in FastAPI?",
+    "other_wordings": [],
+    "model_calls": 1,
+    "model_ms": 5016,
+    "embed_ms": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "notes": [
+     "query_rewrite failed (TimeoutError): searching as asked"
+    ],
+    "vector": {
+     "first_right": 1,
+     "search_ms": 36
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 165
+    }
+   },
+   "multi": {
+    "searched": "What is dependency injection in FastAPI?",
+    "other_wordings": [
+     "Explain the concept of dependency injection within the FastAPI framework",
+     "Provide a definition of dependency injection as it is used in FastAPI"
+    ],
+    "model_calls": 1,
+    "model_ms": 1041,
+    "embed_ms": 13019,
+    "tokens_in": 173,
+    "tokens_out": 32,
+    "notes": [
+     "one wording could not be embedded: it is left out"
+    ],
+    "vector": {
+     "first_right": 1,
+     "search_ms": 116
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 1124
+    }
+   },
+   "both": {
+    "searched": "What is dependency injection in FastAPI?",
+    "other_wordings": [
+     "Explain the concept of dependency injection within the FastAPI framework",
+     "How does the FastAPI dependency injection system function",
+     "Provide a definition of dependency injection as it is used in FastAPI"
+    ],
+    "model_calls": 2,
+    "model_ms": 6057,
+    "embed_ms": 13487,
+    "tokens_in": 173,
+    "tokens_out": 32,
+    "notes": [
+     "query_rewrite failed (TimeoutError): searching as asked"
+    ],
+    "vector": {
+     "first_right": 1,
+     "search_ms": 143
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 1314
+    }
+   }
+  },
+  {
+   "id": "L4",
+   "set": "labelled",
+   "query": "How do I return a streaming response from a FastAPI route?",
+   "off": {
+    "searched": "How do I return a streaming response from a FastAPI route?",
+    "other_wordings": [],
+    "model_calls": 0,
+    "model_ms": 0,
+    "embed_ms": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "notes": [],
+    "vector": {
+     "first_right": 1,
+     "search_ms": 36
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 177
+    }
+   },
+   "rewrite": {
+    "searched": "How do I return a streaming response from a FastAPI route?",
+    "other_wordings": [],
+    "model_calls": 1,
+    "model_ms": 922,
+    "embed_ms": 0,
+    "tokens_in": 168,
+    "tokens_out": 12,
+    "notes": [],
+    "vector": {
+     "first_right": 1,
+     "search_ms": 37
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 210
+    }
+   },
+   "multi": {
+    "searched": "How do I return a streaming response from a FastAPI route?",
+    "other_wordings": [
+     "What is the procedure for sending a streaming response within a FastAPI endpoint?",
+     "How can I implement a streaming response in a FastAPI route?",
+     "Show me the method for returning a stream of data from a FastAPI path operation."
+    ],
+    "model_calls": 1,
+    "model_ms": 1308,
+    "embed_ms": 1442,
+    "tokens_in": 178,
+    "tokens_out": 44,
+    "notes": [],
+    "vector": {
+     "first_right": 1,
+     "search_ms": 161
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 989
+    }
+   },
+   "both": {
+    "searched": "How do I return a streaming response from a FastAPI route?",
+    "other_wordings": [
+     "What is the procedure for sending a streaming response within a FastAPI endpoint?",
+     "How can I implement a streaming response in a FastAPI route?",
+     "Show me the method for returning a stream of data from a FastAPI path operation."
+    ],
+    "model_calls": 2,
+    "model_ms": 2230,
+    "embed_ms": 1442,
+    "tokens_in": 346,
+    "tokens_out": 56,
+    "notes": [],
+    "vector": {
+     "first_right": 1,
+     "search_ms": 140
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 926
+    }
+   }
+  },
+  {
+   "id": "L5",
+   "set": "labelled",
+   "query": "How do I write an async endpoint in FastAPI?",
+   "off": {
+    "searched": "How do I write an async endpoint in FastAPI?",
+    "other_wordings": [],
+    "model_calls": 0,
+    "model_ms": 0,
+    "embed_ms": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "notes": [],
+    "vector": {
+     "first_right": 1,
+     "search_ms": 37
+    },
+    "hybrid": {
+     "first_right": 2,
+     "search_ms": 141
+    }
+   },
+   "rewrite": {
+    "searched": "How do I write an asynchronous endpoint in FastAPI?",
+    "other_wordings": [],
+    "model_calls": 1,
+    "model_ms": 964,
+    "embed_ms": 476,
+    "tokens_in": 166,
+    "tokens_out": 10,
+    "notes": [],
+    "vector": {
+     "first_right": 1,
+     "search_ms": 39
+    },
+    "hybrid": {
+     "first_right": 3,
+     "search_ms": 158
+    }
+   },
+   "multi": {
+    "searched": "How do I write an async endpoint in FastAPI?",
+    "other_wordings": [],
+    "model_calls": 1,
+    "model_ms": 5013,
+    "embed_ms": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "notes": [
+     "multi_query failed (TimeoutError): searching as asked"
+    ],
+    "vector": {
+     "first_right": 1,
+     "search_ms": 34
+    },
+    "hybrid": {
+     "first_right": 2,
+     "search_ms": 153
+    }
+   },
+   "both": {
+    "searched": "How do I write an asynchronous endpoint in FastAPI?",
+    "other_wordings": [
+     "How do I write an async endpoint in FastAPI?",
+     "How can I implement an asynchronous endpoint using the FastAPI framework?",
+     "Provide the code structure for defining an endpoint with the async keyword in FastAPI."
+    ],
+    "model_calls": 2,
+    "model_ms": 1955,
+    "embed_ms": 1498,
+    "tokens_in": 342,
+    "tokens_out": 52,
+    "notes": [
+     "one wording could not be embedded: it is left out"
+    ],
+    "vector": {
+     "first_right": 1,
+     "search_ms": 138
+    },
+    "hybrid": {
+     "first_right": 3,
+     "search_ms": 1247
+    }
+   }
+  },
+  {
+   "id": "L6",
+   "set": "labelled",
+   "query": "How do I add middleware to a FastAPI application?",
+   "off": {
+    "searched": "How do I add middleware to a FastAPI application?",
+    "other_wordings": [],
+    "model_calls": 0,
+    "model_ms": 0,
+    "embed_ms": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "notes": [],
+    "vector": {
+     "first_right": 1,
+     "search_ms": 40
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 198
+    }
+   },
+   "rewrite": {
+    "searched": "How do I add middleware to a FastAPI application?",
+    "other_wordings": [],
+    "model_calls": 1,
+    "model_ms": 922,
+    "embed_ms": 0,
+    "tokens_in": 166,
+    "tokens_out": 10,
+    "notes": [],
+    "vector": {
+     "first_right": 1,
+     "search_ms": 30
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 195
+    }
+   },
+   "multi": {
+    "searched": "How do I add middleware to a FastAPI application?",
+    "other_wordings": [
+     "What is the process for integrating middleware into a FastAPI project?",
+     "Steps to include custom middleware within a FastAPI application.",
+     "How can I register middleware components in my FastAPI app?"
+    ],
+    "model_calls": 1,
+    "model_ms": 1059,
+    "embed_ms": 1973,
+    "tokens_in": 176,
+    "tokens_out": 35,
+    "notes": [],
+    "vector": {
+     "first_right": 1,
+     "search_ms": 169
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 1169
+    }
+   },
+   "both": {
+    "searched": "How do I add middleware to a FastAPI application?",
+    "other_wordings": [
+     "What is the process for integrating middleware into a FastAPI project?",
+     "Steps to include custom middleware within a FastAPI application.",
+     "How can I register middleware components in my FastAPI app?"
+    ],
+    "model_calls": 2,
+    "model_ms": 1981,
+    "embed_ms": 1973,
+    "tokens_in": 342,
+    "tokens_out": 45,
+    "notes": [],
+    "vector": {
+     "first_right": 1,
+     "search_ms": 154
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 1027
+    }
+   }
+  },
+  {
+   "id": "L7",
+   "set": "labelled",
+   "query": "How does Pydantic handle field validation errors?",
+   "off": {
+    "searched": "How does Pydantic handle field validation errors?",
+    "other_wordings": [],
+    "model_calls": 0,
+    "model_ms": 0,
+    "embed_ms": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "notes": [],
+    "vector": {
+     "first_right": 5,
+     "search_ms": 41
+    },
+    "hybrid": {
+     "first_right": null,
+     "search_ms": 258
+    }
+   },
+   "rewrite": {
+    "searched": "How does Pydantic handle field validation errors?",
+    "other_wordings": [],
+    "model_calls": 1,
+    "model_ms": 1021,
+    "embed_ms": 0,
+    "tokens_in": 166,
+    "tokens_out": 10,
+    "notes": [],
+    "vector": {
+     "first_right": 5,
+     "search_ms": 40
+    },
+    "hybrid": {
+     "first_right": null,
+     "search_ms": 266
+    }
+   },
+   "multi": {
+    "searched": "How does Pydantic handle field validation errors?",
+    "other_wordings": [
+     "In what way does Pydantic manage validation failures for fields?",
+     "What is the process for processing field validation errors in Pydantic?",
+     "How are errors related to field validation managed within Pydantic?"
+    ],
+    "model_calls": 1,
+    "model_ms": 1639,
+    "embed_ms": 1645,
+    "tokens_in": 176,
+    "tokens_out": 42,
+    "notes": [],
+    "vector": {
+     "first_right": 4,
+     "search_ms": 212
+    },
+    "hybrid": {
+     "first_right": null,
+     "search_ms": 1412
+    }
+   },
+   "both": {
+    "searched": "How does Pydantic handle field validation errors?",
+    "other_wordings": [
+     "In what way does Pydantic manage validation failures for fields?",
+     "What is the process for processing field validation errors in Pydantic?",
+     "How are errors related to field validation managed within Pydantic?"
+    ],
+    "model_calls": 2,
+    "model_ms": 2660,
+    "embed_ms": 1645,
+    "tokens_in": 342,
+    "tokens_out": 52,
+    "notes": [],
+    "vector": {
+     "first_right": 4,
+     "search_ms": 167
+    },
+    "hybrid": {
+     "first_right": null,
+     "search_ms": 1355
+    }
+   }
+  },
+  {
+   "id": "L8",
+   "set": "labelled",
+   "query": "What is a Pydantic BaseModel and how do I use it?",
+   "off": {
+    "searched": "What is a Pydantic BaseModel and how do I use it?",
+    "other_wordings": [],
+    "model_calls": 0,
+    "model_ms": 0,
+    "embed_ms": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "notes": [],
+    "vector": {
+     "first_right": 2,
+     "search_ms": 42
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 561
+    }
+   },
+   "rewrite": {
+    "searched": "What is a Pydantic BaseModel and how do I use it?",
+    "other_wordings": [],
+    "model_calls": 1,
+    "model_ms": 1053,
+    "embed_ms": 0,
+    "tokens_in": 170,
+    "tokens_out": 14,
+    "notes": [],
+    "vector": {
+     "first_right": 2,
+     "search_ms": 55
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 616
+    }
+   },
+   "multi": {
+    "searched": "What is a Pydantic BaseModel and how do I use it?",
+    "other_wordings": [],
+    "model_calls": 1,
+    "model_ms": 5012,
+    "embed_ms": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "notes": [
+     "multi_query failed (TimeoutError): searching as asked"
+    ],
+    "vector": {
+     "first_right": 2,
+     "search_ms": 40
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 549
+    }
+   },
+   "both": {
+    "searched": "What is a Pydantic BaseModel and how do I use it?",
+    "other_wordings": [],
+    "model_calls": 2,
+    "model_ms": 6065,
+    "embed_ms": 0,
+    "tokens_in": 170,
+    "tokens_out": 14,
+    "notes": [
+     "multi_query failed (TimeoutError): searching as asked"
+    ],
+    "vector": {
+     "first_right": 2,
+     "search_ms": 45
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 614
+    }
+   }
+  },
+  {
+   "id": "L9",
+   "set": "labelled",
+   "query": "How do I use computed fields in Pydantic v2?",
+   "off": {
+    "searched": "How do I use computed fields in Pydantic v2?",
+    "other_wordings": [],
+    "model_calls": 0,
+    "model_ms": 0,
+    "embed_ms": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "notes": [],
+    "vector": {
+     "first_right": 1,
+     "search_ms": 44
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 646
+    }
+   },
+   "rewrite": {
+    "searched": "How do I use computed fields in Pydantic v2?",
+    "other_wordings": [],
+    "model_calls": 1,
+    "model_ms": 4467,
+    "embed_ms": 0,
+    "tokens_in": 169,
+    "tokens_out": 14,
+    "notes": [
+     "query rewrite lost a name or code: searching as asked"
+    ],
+    "vector": {
+     "first_right": 1,
+     "search_ms": 41
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 626
+    }
+   },
+   "multi": {
+    "searched": "How do I use computed fields in Pydantic v2?",
+    "other_wordings": [
+     "What is the procedure for implementing computed fields within Pydantic v2?",
+     "Explain the process of defining computed fields using the Pydantic v2 library.",
+     "How can I configure and utilize computed fields in a Pydantic v2 model?"
+    ],
+    "model_calls": 1,
+    "model_ms": 1018,
+    "embed_ms": 1481,
+    "tokens_in": 179,
+    "tokens_out": 50,
+    "notes": [],
+    "vector": {
+     "first_right": 1,
+     "search_ms": 187
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 2305
+    }
+   },
+   "both": {
+    "searched": "How do I use computed fields in Pydantic v2?",
+    "other_wordings": [
+     "What is the procedure for implementing computed fields within Pydantic v2?",
+     "Explain the process of defining computed fields using the Pydantic v2 library.",
+     "How can I configure and utilize computed fields in a Pydantic v2 model?"
+    ],
+    "model_calls": 2,
+    "model_ms": 5485,
+    "embed_ms": 1481,
+    "tokens_in": 348,
+    "tokens_out": 64,
+    "notes": [
+     "query rewrite lost a name or code: searching as asked"
+    ],
+    "vector": {
+     "first_right": 1,
+     "search_ms": 186
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 2181
+    }
+   }
+  },
+  {
+   "id": "L10",
+   "set": "labelled",
+   "query": "How do I configure Pydantic settings from environment variables?",
+   "off": {
+    "searched": "How do I configure Pydantic settings from environment variables?",
+    "other_wordings": [],
+    "model_calls": 0,
+    "model_ms": 0,
+    "embed_ms": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "notes": [],
+    "vector": {
+     "first_right": 1,
+     "search_ms": 53
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 312
+    }
+   },
+   "rewrite": {
+    "searched": "How do I configure Pydantic settings from environment variables?",
+    "other_wordings": [],
+    "model_calls": 1,
+    "model_ms": 5017,
+    "embed_ms": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "notes": [
+     "query_rewrite failed (TimeoutError): searching as asked"
+    ],
+    "vector": {
+     "first_right": 1,
+     "search_ms": 38
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 321
+    }
+   },
+   "multi": {
+    "searched": "How do I configure Pydantic settings from environment variables?",
+    "other_wordings": [],
+    "model_calls": 1,
+    "model_ms": 5002,
+    "embed_ms": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "notes": [
+     "multi_query failed (TimeoutError): searching as asked"
+    ],
+    "vector": {
+     "first_right": 1,
+     "search_ms": 32
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 256
+    }
+   },
+   "both": {
+    "searched": "How do I configure Pydantic settings from environment variables?",
+    "other_wordings": [],
+    "model_calls": 2,
+    "model_ms": 10019,
+    "embed_ms": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "notes": [
+     "query_rewrite failed (TimeoutError): searching as asked",
+     "multi_query failed (TimeoutError): searching as asked"
+    ],
+    "vector": {
+     "first_right": 1,
+     "search_ms": 38
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 260
+    }
+   }
+  },
+  {
+   "id": "L11",
+   "set": "labelled",
+   "query": "What is retrieval-augmented generation and why does it reduce hallucinations?",
+   "off": {
+    "searched": "What is retrieval-augmented generation and why does it reduce hallucinations?",
+    "other_wordings": [],
+    "model_calls": 0,
+    "model_ms": 0,
+    "embed_ms": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "notes": [],
+    "vector": {
+     "first_right": 1,
+     "search_ms": 38
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 339
+    }
+   },
+   "rewrite": {
+    "searched": "What is retrieval-augmented generation and why does it reduce hallucinations?",
+    "other_wordings": [],
+    "model_calls": 1,
+    "model_ms": 858,
+    "embed_ms": 0,
+    "tokens_in": 169,
+    "tokens_out": 13,
+    "notes": [],
+    "vector": {
+     "first_right": 1,
+     "search_ms": 33
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 324
+    }
+   },
+   "multi": {
+    "searched": "What is retrieval-augmented generation and why does it reduce hallucinations?",
+    "other_wordings": [
+     "Can you explain what retrieval-augmented generation is and the reason it lowers the occurrence of hallucinations?",
+     "Define retrieval-augmented generation and describe how this process helps to minimize hallucinations.",
+     "How does retrieval-augmented generation work and in what way does it prevent the model from generating hallucinations?"
+    ],
+    "model_calls": 1,
+    "model_ms": 1119,
+    "embed_ms": 2292,
+    "tokens_in": 179,
+    "tokens_out": 56,
+    "notes": [],
+    "vector": {
+     "first_right": 1,
+     "search_ms": 178
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 2314
+    }
+   },
+   "both": {
+    "searched": "What is retrieval-augmented generation and why does it reduce hallucinations?",
+    "other_wordings": [
+     "Can you explain what retrieval-augmented generation is and the reason it lowers the occurrence of hallucinations?",
+     "Define retrieval-augmented generation and describe how this process helps to minimize hallucinations.",
+     "How does retrieval-augmented generation work and in what way does it prevent the model from generating hallucinations?"
+    ],
+    "model_calls": 2,
+    "model_ms": 1977,
+    "embed_ms": 2292,
+    "tokens_in": 348,
+    "tokens_out": 69,
+    "notes": [],
+    "vector": {
+     "first_right": 1,
+     "search_ms": 146
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 2193
+    }
+   }
+  },
+  {
+   "id": "L12",
+   "set": "labelled",
+   "query": "How does the size of a text chunk affect retrieval-augmented generation?",
+   "off": {
+    "searched": "How does the size of a text chunk affect retrieval-augmented generation?",
+    "other_wordings": [],
+    "model_calls": 0,
+    "model_ms": 0,
+    "embed_ms": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "notes": [],
+    "vector": {
+     "first_right": 1,
+     "search_ms": 38
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 344
+    }
+   },
+   "rewrite": {
+    "searched": "How does the size of a text chunk affect retrieval-augmented generation?",
+    "other_wordings": [],
+    "model_calls": 1,
+    "model_ms": 963,
+    "embed_ms": 0,
+    "tokens_in": 170,
+    "tokens_out": 14,
+    "notes": [],
+    "vector": {
+     "first_right": 1,
+     "search_ms": 35
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 331
+    }
+   },
+   "multi": {
+    "searched": "How does the size of a text chunk affect retrieval-augmented generation?",
+    "other_wordings": [
+     "In what ways does the granularity of text segments influence retrieval-augmented generation outcomes?",
+     "What is the impact of text chunking strategies on the performance of retrieval-augmented generation systems?",
+     "How do variations in the length of retrieved text blocks alter the results of retrieval-augmented generation?"
+    ],
+    "model_calls": 1,
+    "model_ms": 1417,
+    "embed_ms": 1494,
+    "tokens_in": 180,
+    "tokens_out": 56,
+    "notes": [],
+    "vector": {
+     "first_right": 1,
+     "search_ms": 145
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 1609
+    }
+   },
+   "both": {
+    "searched": "How does the size of a text chunk affect retrieval-augmented generation?",
+    "other_wordings": [
+     "In what ways does the granularity of text segments influence retrieval-augmented generation outcomes?",
+     "What is the impact of text chunking strategies on the performance of retrieval-augmented generation systems?",
+     "How do variations in the length of retrieved text blocks alter the results of retrieval-augmented generation?"
+    ],
+    "model_calls": 2,
+    "model_ms": 2380,
+    "embed_ms": 1494,
+    "tokens_in": 350,
+    "tokens_out": 70,
+    "notes": [],
+    "vector": {
+     "first_right": 1,
+     "search_ms": 287
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 1945
+    }
+   }
+  },
+  {
+   "id": "L13",
+   "set": "labelled",
+   "query": "What is the solubility product constant (Ksp) of silver chloride?",
+   "off": {
+    "searched": "What is the solubility product constant (Ksp) of silver chloride?",
+    "other_wordings": [],
+    "model_calls": 0,
+    "model_ms": 0,
+    "embed_ms": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "notes": [],
+    "vector": {
+     "first_right": 7,
+     "search_ms": 47
+    },
+    "hybrid": {
+     "first_right": 6,
+     "search_ms": 286
+    }
+   },
+   "rewrite": {
+    "searched": "What is the solubility product constant (Ksp) of silver chloride?",
+    "other_wordings": [],
+    "model_calls": 1,
+    "model_ms": 4902,
+    "embed_ms": 0,
+    "tokens_in": 170,
+    "tokens_out": 14,
+    "notes": [],
+    "vector": {
+     "first_right": 7,
+     "search_ms": 42
+    },
+    "hybrid": {
+     "first_right": 6,
+     "search_ms": 328
+    }
+   },
+   "multi": {
+    "searched": "What is the solubility product constant (Ksp) of silver chloride?",
+    "other_wordings": [
+     "Calculate the Ksp value for silver chloride",
+     "Provide the solubility product constant for AgCl",
+     "What is the numerical value of the solubility product for silver chloride?"
+    ],
+    "model_calls": 1,
+    "model_ms": 1160,
+    "embed_ms": 1540,
+    "tokens_in": 180,
+    "tokens_out": 31,
+    "notes": [],
+    "vector": {
+     "first_right": null,
+     "search_ms": 175
+    },
+    "hybrid": {
+     "first_right": 10,
+     "search_ms": 1440
+    }
+   },
+   "both": {
+    "searched": "What is the solubility product constant (Ksp) of silver chloride?",
+    "other_wordings": [
+     "Calculate the Ksp value for silver chloride",
+     "Provide the solubility product constant for AgCl",
+     "What is the numerical value of the solubility product for silver chloride?"
+    ],
+    "model_calls": 2,
+    "model_ms": 6062,
+    "embed_ms": 1540,
+    "tokens_in": 350,
+    "tokens_out": 45,
+    "notes": [],
+    "vector": {
+     "first_right": null,
+     "search_ms": 168
+    },
+    "hybrid": {
+     "first_right": 10,
+     "search_ms": 1533
+    }
+   }
+  },
+  {
+   "id": "L14",
+   "set": "labelled",
+   "query": "What is the standard enthalpy of formation of liquid water?",
+   "off": {
+    "searched": "What is the standard enthalpy of formation of liquid water?",
+    "other_wordings": [],
+    "model_calls": 0,
+    "model_ms": 0,
+    "embed_ms": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "notes": [],
+    "vector": {
+     "first_right": null,
+     "search_ms": 45
+    },
+    "hybrid": {
+     "first_right": null,
+     "search_ms": 394
+    }
+   },
+   "rewrite": {
+    "searched": "What is the standard enthalpy of formation of liquid water?",
+    "other_wordings": [],
+    "model_calls": 1,
+    "model_ms": 982,
+    "embed_ms": 0,
+    "tokens_in": 167,
+    "tokens_out": 11,
+    "notes": [],
+    "vector": {
+     "first_right": null,
+     "search_ms": 39
+    },
+    "hybrid": {
+     "first_right": null,
+     "search_ms": 327
+    }
+   },
+   "multi": {
+    "searched": "What is the standard enthalpy of formation of liquid water?",
+    "other_wordings": [],
+    "model_calls": 1,
+    "model_ms": 5014,
+    "embed_ms": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "notes": [
+     "multi_query failed (TimeoutError): searching as asked"
+    ],
+    "vector": {
+     "first_right": null,
+     "search_ms": 44
+    },
+    "hybrid": {
+     "first_right": null,
+     "search_ms": 355
+    }
+   },
+   "both": {
+    "searched": "What is the standard enthalpy of formation of liquid water?",
+    "other_wordings": [],
+    "model_calls": 2,
+    "model_ms": 5996,
+    "embed_ms": 0,
+    "tokens_in": 167,
+    "tokens_out": 11,
+    "notes": [
+     "multi_query failed (TimeoutError): searching as asked"
+    ],
+    "vector": {
+     "first_right": null,
+     "search_ms": 47
+    },
+    "hybrid": {
+     "first_right": null,
+     "search_ms": 362
+    }
+   }
+  },
+  {
+   "id": "L15",
+   "set": "labelled",
+   "query": "FastAPI mein OAuth2 password bearer kaise use karte hain?",
+   "off": {
+    "searched": "FastAPI mein OAuth2 password bearer kaise use karte hain?",
+    "other_wordings": [],
+    "model_calls": 0,
+    "model_ms": 0,
+    "embed_ms": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "notes": [],
+    "vector": {
+     "first_right": 1,
+     "search_ms": 49
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 612
+    }
+   },
+   "rewrite": {
+    "searched": "FastAPI mein OAuth2 password bearer ka istemaal kaise karte hain?",
+    "other_wordings": [],
+    "model_calls": 1,
+    "model_ms": 1982,
+    "embed_ms": 638,
+    "tokens_in": 168,
+    "tokens_out": 14,
+    "notes": [],
+    "vector": {
+     "first_right": 1,
+     "search_ms": 45
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 151
+    }
+   },
+   "multi": {
+    "searched": "FastAPI mein OAuth2 password bearer kaise use karte hain?",
+    "other_wordings": [
+     "FastAPI mein OAuth2 password bearer ko implement karne ka tarika kya hai?",
+     "FastAPI mein OAuth2 password bearer ka upyog karne ke liye steps kya hain?",
+     "FastAPI mein OAuth2 password bearer flow ko kaise configure kiya jata hai?"
+    ],
+    "model_calls": 1,
+    "model_ms": 1086,
+    "embed_ms": 1720,
+    "tokens_in": 178,
+    "tokens_out": 50,
+    "notes": [],
+    "vector": {
+     "first_right": 1,
+     "search_ms": 212
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 1353
+    }
+   },
+   "both": {
+    "searched": "FastAPI mein OAuth2 password bearer ka istemaal kaise karte hain?",
+    "other_wordings": [
+     "FastAPI mein OAuth2 password bearer kaise use karte hain?"
+    ],
+    "model_calls": 2,
+    "model_ms": 6988,
+    "embed_ms": 638,
+    "tokens_in": 168,
+    "tokens_out": 14,
+    "notes": [
+     "multi_query failed (TimeoutError): searching as asked"
+    ],
+    "vector": {
+     "first_right": 1,
+     "search_ms": 99
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 769
+    }
+   }
+  },
+  {
+   "id": "L16",
+   "set": "labelled",
+   "query": "Pydantic model mein optional field kaise banate hain?",
+   "off": {
+    "searched": "Pydantic model mein optional field kaise banate hain?",
+    "other_wordings": [],
+    "model_calls": 0,
+    "model_ms": 0,
+    "embed_ms": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "notes": [],
+    "vector": {
+     "first_right": null,
+     "search_ms": 54
+    },
+    "hybrid": {
+     "first_right": 8,
+     "search_ms": 443
+    }
+   },
+   "rewrite": {
+    "searched": "Pydantic model mein optional field kaise banate hain?",
+    "other_wordings": [],
+    "model_calls": 1,
+    "model_ms": 1231,
+    "embed_ms": 0,
+    "tokens_in": 168,
+    "tokens_out": 12,
+    "notes": [],
+    "vector": {
+     "first_right": null,
+     "search_ms": 51
+    },
+    "hybrid": {
+     "first_right": 8,
+     "search_ms": 431
+    }
+   },
+   "multi": {
+    "searched": "Pydantic model mein optional field kaise banate hain?",
+    "other_wordings": [
+     "Pydantic model mein kisi field ko optional banane ka tarika kya hai?",
+     "Pydantic model ke andar field ko optional define karne ke liye kya syntax use hota hai?",
+     "Pydantic model mein field ko optional kaise declare kiya jata hai?"
+    ],
+    "model_calls": 1,
+    "model_ms": 1031,
+    "embed_ms": 1446,
+    "tokens_in": 178,
+    "tokens_out": 51,
+    "notes": [],
+    "vector": {
+     "first_right": null,
+     "search_ms": 183
+    },
+    "hybrid": {
+     "first_right": 9,
+     "search_ms": 2068
+    }
+   },
+   "both": {
+    "searched": "Pydantic model mein optional field kaise banate hain?",
+    "other_wordings": [
+     "Pydantic model mein kisi field ko optional banane ka tarika kya hai?",
+     "Pydantic model ke andar field ko optional define karne ke liye kya syntax use hota hai?",
+     "Pydantic model mein field ko optional kaise declare kiya jata hai?"
+    ],
+    "model_calls": 2,
+    "model_ms": 2262,
+    "embed_ms": 1446,
+    "tokens_in": 346,
+    "tokens_out": 63,
+    "notes": [],
+    "vector": {
+     "first_right": null,
+     "search_ms": 194
+    },
+    "hybrid": {
+     "first_right": 9,
+     "search_ms": 1974
+    }
+   }
+  },
+  {
+   "id": "L17",
+   "set": "labelled",
+   "query": "FastAPI ke saath background tasks kaise chalate hain?",
+   "off": {
+    "searched": "FastAPI ke saath background tasks kaise chalate hain?",
+    "other_wordings": [],
+    "model_calls": 0,
+    "model_ms": 0,
+    "embed_ms": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "notes": [],
+    "vector": {
+     "first_right": 1,
+     "search_ms": 55
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 213
+    }
+   },
+   "rewrite": {
+    "searched": "FastAPI ke saath background tasks kaise chalate hain?",
+    "other_wordings": [],
+    "model_calls": 1,
+    "model_ms": 5014,
+    "embed_ms": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "notes": [
+     "query_rewrite failed (TimeoutError): searching as asked"
+    ],
+    "vector": {
+     "first_right": 1,
+     "search_ms": 75
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 261
+    }
+   },
+   "multi": {
+    "searched": "FastAPI ke saath background tasks kaise chalate hain?",
+    "other_wordings": [],
+    "model_calls": 1,
+    "model_ms": 5014,
+    "embed_ms": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "notes": [
+     "multi_query failed (TimeoutError): searching as asked"
+    ],
+    "vector": {
+     "first_right": 1,
+     "search_ms": 60
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 225
+    }
+   },
+   "both": {
+    "searched": "FastAPI ke saath background tasks kaise chalate hain?",
+    "other_wordings": [],
+    "model_calls": 2,
+    "model_ms": 10028,
+    "embed_ms": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "notes": [
+     "query_rewrite failed (TimeoutError): searching as asked",
+     "multi_query failed (TimeoutError): searching as asked"
+    ],
+    "vector": {
+     "first_right": 1,
+     "search_ms": 57
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 213
+    }
+   }
+  },
+  {
+   "id": "L18",
+   "set": "labelled",
+   "query": "Le Chatelier ka principle kya hai?",
+   "off": {
+    "searched": "Le Chatelier ka principle kya hai?",
+    "other_wordings": [],
+    "model_calls": 0,
+    "model_ms": 0,
+    "embed_ms": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "notes": [],
+    "vector": {
+     "first_right": 1,
+     "search_ms": 63
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 112
+    }
+   },
+   "rewrite": {
+    "searched": "Le Chatelier ka principle kya hai?",
+    "other_wordings": [],
+    "model_calls": 1,
+    "model_ms": 5010,
+    "embed_ms": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "notes": [
+     "query_rewrite failed (TimeoutError): searching as asked"
+    ],
+    "vector": {
+     "first_right": 1,
+     "search_ms": 48
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 110
+    }
+   },
+   "multi": {
+    "searched": "Le Chatelier ka principle kya hai?",
+    "other_wordings": [
+     "Le Chatelier ke niyam se aap kya samajhte hain?",
+     "Le Chatelier principle ki paribhasha dijiye."
+    ],
+    "model_calls": 1,
+    "model_ms": 3183,
+    "embed_ms": 1245,
+    "tokens_in": 174,
+    "tokens_out": 37,
+    "notes": [
+     "one wording could not be embedded: it is left out"
+    ],
+    "vector": {
+     "first_right": 1,
+     "search_ms": 136
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 284
+    }
+   },
+   "both": {
+    "searched": "Le Chatelier ka principle kya hai?",
+    "other_wordings": [
+     "Le Chatelier ka principle samjhaiye.",
+     "Le Chatelier ke niyam se aap kya samajhte hain?",
+     "Le Chatelier principle ki paribhasha dijiye."
+    ],
+    "model_calls": 2,
+    "model_ms": 8193,
+    "embed_ms": 1796,
+    "tokens_in": 174,
+    "tokens_out": 37,
+    "notes": [
+     "query_rewrite failed (TimeoutError): searching as asked"
+    ],
+    "vector": {
+     "first_right": 1,
+     "search_ms": 196
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 378
+    }
+   }
+  },
+  {
+   "id": "L19",
+   "set": "labelled",
+   "query": "FastAPI में CORS कैसे enable करें?",
+   "off": {
+    "searched": "FastAPI में CORS कैसे enable करें?",
+    "other_wordings": [],
+    "model_calls": 0,
+    "model_ms": 0,
+    "embed_ms": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "notes": [],
+    "vector": {
+     "first_right": 1,
+     "search_ms": 44
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 158
+    }
+   },
+   "rewrite": {
+    "searched": "FastAPI में CORS कैसे enable करें?",
+    "other_wordings": [],
+    "model_calls": 1,
+    "model_ms": 993,
+    "embed_ms": 0,
+    "tokens_in": 164,
+    "tokens_out": 8,
+    "notes": [],
+    "vector": {
+     "first_right": 1,
+     "search_ms": 47
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 163
+    }
+   },
+   "multi": {
+    "searched": "FastAPI में CORS कैसे enable करें?",
+    "other_wordings": [
+     "FastAPI में CORS को कॉन्फ़िगर करने का तरीका क्या है?",
+     "FastAPI में CORS middleware को सेटअप करने की प्रक्रिया क्या है?"
+    ],
+    "model_calls": 1,
+    "model_ms": 1114,
+    "embed_ms": 1128,
+    "tokens_in": 174,
+    "tokens_out": 44,
+    "notes": [],
+    "vector": {
+     "first_right": 1,
+     "search_ms": 134
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 426
+    }
+   },
+   "both": {
+    "searched": "FastAPI में CORS कैसे enable करें?",
+    "other_wordings": [
+     "FastAPI में CORS को कॉन्फ़िगर करने का तरीका क्या है?",
+     "FastAPI में CORS middleware को सेटअप करने की प्रक्रिया क्या है?"
+    ],
+    "model_calls": 2,
+    "model_ms": 2107,
+    "embed_ms": 1128,
+    "tokens_in": 338,
+    "tokens_out": 52,
+    "notes": [],
+    "vector": {
+     "first_right": 1,
+     "search_ms": 125
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 490
+    }
+   }
+  },
+  {
+   "id": "L20",
+   "set": "labelled",
+   "query": "How does Matryoshka-Adaptor produce smaller embedding dimensions?",
+   "off": {
+    "searched": "How does Matryoshka-Adaptor produce smaller embedding dimensions?",
+    "other_wordings": [],
+    "model_calls": 0,
+    "model_ms": 0,
+    "embed_ms": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "notes": [],
+    "vector": {
+     "first_right": 1,
+     "search_ms": 46
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 640
+    }
+   },
+   "rewrite": {
+    "searched": "How does Matryoshka-Adaptor produce smaller embedding dimensions?",
+    "other_wordings": [],
+    "model_calls": 1,
+    "model_ms": 1106,
+    "embed_ms": 0,
+    "tokens_in": 170,
+    "tokens_out": 14,
+    "notes": [],
+    "vector": {
+     "first_right": 1,
+     "search_ms": 77
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 619
+    }
+   },
+   "multi": {
+    "searched": "How does Matryoshka-Adaptor produce smaller embedding dimensions?",
+    "other_wordings": [
+     "In what way does Matryoshka-Adaptor generate embeddings of reduced dimensionality?",
+     "What is the process by which Matryoshka-Adaptor creates smaller embedding sizes?",
+     "By what mechanism does Matryoshka-Adaptor achieve lower-dimensional embedding outputs?"
+    ],
+    "model_calls": 1,
+    "model_ms": 4083,
+    "embed_ms": 1439,
+    "tokens_in": 180,
+    "tokens_out": 55,
+    "notes": [],
+    "vector": {
+     "first_right": 1,
+     "search_ms": 240
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 2241
+    }
+   },
+   "both": {
+    "searched": "How does Matryoshka-Adaptor produce smaller embedding dimensions?",
+    "other_wordings": [
+     "In what way does Matryoshka-Adaptor generate embeddings of reduced dimensionality?",
+     "What is the process by which Matryoshka-Adaptor creates smaller embedding sizes?",
+     "By what mechanism does Matryoshka-Adaptor achieve lower-dimensional embedding outputs?"
+    ],
+    "model_calls": 2,
+    "model_ms": 5189,
+    "embed_ms": 1439,
+    "tokens_in": 350,
+    "tokens_out": 69,
+    "notes": [],
+    "vector": {
+     "first_right": 1,
+     "search_ms": 198
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 2296
+    }
+   }
+  },
+  {
+   "id": "X1",
+   "set": "exact",
+   "query": "What does the Pydantic error class-not-fully-defined mean?",
+   "off": {
+    "searched": "What does the Pydantic error class-not-fully-defined mean?",
+    "other_wordings": [],
+    "model_calls": 0,
+    "model_ms": 0,
+    "embed_ms": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "notes": [],
+    "vector": {
+     "first_right": 1,
+     "search_ms": 50
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 241
+    }
+   },
+   "rewrite": {
+    "searched": "What does the Pydantic error class-not-fully-defined mean?",
+    "other_wordings": [],
+    "model_calls": 1,
+    "model_ms": 5016,
+    "embed_ms": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "notes": [
+     "query_rewrite failed (TimeoutError): searching as asked"
+    ],
+    "vector": {
+     "first_right": 1,
+     "search_ms": 59
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 304
+    }
+   },
+   "multi": {
+    "searched": "What does the Pydantic error class-not-fully-defined mean?",
+    "other_wordings": [],
+    "model_calls": 1,
+    "model_ms": 5016,
+    "embed_ms": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "notes": [
+     "multi_query failed (TimeoutError): searching as asked"
+    ],
+    "vector": {
+     "first_right": 1,
+     "search_ms": 41
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 265
+    }
+   },
+   "both": {
+    "searched": "What does the Pydantic error class-not-fully-defined mean?",
+    "other_wordings": [],
+    "model_calls": 2,
+    "model_ms": 10032,
+    "embed_ms": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "notes": [
+     "query_rewrite failed (TimeoutError): searching as asked",
+     "multi_query failed (TimeoutError): searching as asked"
+    ],
+    "vector": {
+     "first_right": 1,
+     "search_ms": 53
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 270
+    }
+   }
+  },
+  {
+   "id": "X2",
+   "set": "exact",
+   "query": "What is the default value of validate_by_name in Pydantic's ConfigDict?",
+   "off": {
+    "searched": "What is the default value of validate_by_name in Pydantic's ConfigDict?",
+    "other_wordings": [],
+    "model_calls": 0,
+    "model_ms": 0,
+    "embed_ms": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "notes": [],
+    "vector": {
+     "first_right": 1,
+     "search_ms": 47
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 572
+    }
+   },
+   "rewrite": {
+    "searched": "What is the default value of validate_by_name in Pydantic ConfigDict?",
+    "other_wordings": [],
+    "model_calls": 1,
+    "model_ms": 844,
+    "embed_ms": 698,
+    "tokens_in": 176,
+    "tokens_out": 18,
+    "notes": [],
+    "vector": {
+     "first_right": 2,
+     "search_ms": 44
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 839
+    }
+   },
+   "multi": {
+    "searched": "What is the default value of validate_by_name in Pydantic's ConfigDict?",
+    "other_wordings": [
+     "What is the standard setting for validate_by_name within the Pydantic ConfigDict?",
+     "How is validate_by_name initialized by default inside Pydantic's ConfigDict?",
+     "Which value does validate_by_name hold automatically in the Pydantic ConfigDict configuration?"
+    ],
+    "model_calls": 1,
+    "model_ms": 929,
+    "embed_ms": 1573,
+    "tokens_in": 186,
+    "tokens_out": 59,
+    "notes": [],
+    "vector": {
+     "first_right": 1,
+     "search_ms": 190
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 2339
+    }
+   },
+   "both": {
+    "searched": "What is the default value of validate_by_name in Pydantic ConfigDict?",
+    "other_wordings": [
+     "What is the default value of validate_by_name in Pydantic's ConfigDict?",
+     "How is validate_by_name initialized by default in a Pydantic ConfigDict?",
+     "What is the standard setting for validate_by_name within the Pydantic ConfigDict class?",
+     "Could you provide the default configuration for validate_by_name in Pydantic ConfigDict?"
+    ],
+    "model_calls": 2,
+    "model_ms": 1823,
+    "embed_ms": 2234,
+    "tokens_in": 360,
+    "tokens_out": 77,
+    "notes": [],
+    "vector": {
+     "first_right": 2,
+     "search_ms": 228
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 2826
+    }
+   }
+  },
+  {
+   "id": "X3",
+   "set": "exact",
+   "query": "Which form fields does OAuth2PasswordRequestForm declare?",
+   "off": {
+    "searched": "Which form fields does OAuth2PasswordRequestForm declare?",
+    "other_wordings": [],
+    "model_calls": 0,
+    "model_ms": 0,
+    "embed_ms": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "notes": [],
+    "vector": {
+     "first_right": 2,
+     "search_ms": 45
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 331
+    }
+   },
+   "rewrite": {
+    "searched": "Which form fields does OAuth2PasswordRequestForm declare?",
+    "other_wordings": [],
+    "model_calls": 1,
+    "model_ms": 980,
+    "embed_ms": 0,
+    "tokens_in": 167,
+    "tokens_out": 11,
+    "notes": [],
+    "vector": {
+     "first_right": 2,
+     "search_ms": 43
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 419
+    }
+   },
+   "multi": {
+    "searched": "Which form fields does OAuth2PasswordRequestForm declare?",
+    "other_wordings": [],
+    "model_calls": 1,
+    "model_ms": 5006,
+    "embed_ms": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "notes": [
+     "multi_query failed (TimeoutError): searching as asked"
+    ],
+    "vector": {
+     "first_right": 2,
+     "search_ms": 51
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 381
+    }
+   },
+   "both": {
+    "searched": "Which form fields does OAuth2PasswordRequestForm declare?",
+    "other_wordings": [],
+    "model_calls": 2,
+    "model_ms": 5986,
+    "embed_ms": 0,
+    "tokens_in": 167,
+    "tokens_out": 11,
+    "notes": [
+     "multi_query failed (TimeoutError): searching as asked"
+    ],
+    "vector": {
+     "first_right": 2,
+     "search_ms": 43
+    },
+    "hybrid": {
+     "first_right": 1,
+     "search_ms": 353
+    }
+   }
+  },
+  {
+   "id": "X4",
+   "set": "exact",
+   "query": "How many layers and what vector size does granite-encoder-small-multilingual have?",
+   "off": {
+    "searched": "How many layers and what vector size does granite-encoder-small-multilingual have?",
+    "other_wordings": [],
+    "model_calls": 0,
+    "model_ms": 0,
+    "embed_ms": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "notes": [],
+    "vector": {
+     "first_right": 3,
+     "search_ms": 47
+    },
+    "hybrid": {
+     "first_right": 2,
+     "search_ms": 328
+    }
+   },
+   "rewrite": {
+    "searched": "How many layers and what vector size does granite-encoder-small-multilingual have?",
+    "other_wordings": [],
+    "model_calls": 1,
+    "model_ms": 939,
+    "embed_ms": 0,
+    "tokens_in": 174,
+    "tokens_out": 18,
+    "notes": [],
+    "vector": {
+     "first_right": 3,
+     "search_ms": 40
+    },
+    "hybrid": {
+     "first_right": 2,
+     "search_ms": 271
+    }
+   },
+   "multi": {
+    "searched": "How many layers and what vector size does granite-encoder-small-multilingual have?",
+    "other_wordings": [
+     "What is the total number of layers and the vector dimension for granite-encoder-small-multilingual?",
+     "Provide the layer count and embedding size for granite-encoder-small-multilingual.",
+     "Specify the architecture depth in layers and the vector length for granite-encoder-small-multilingual."
+    ],
+    "model_calls": 1,
+    "model_ms": 1101,
+    "embed_ms": 1743,
+    "tokens_in": 184,
+    "tokens_out": 60,
+    "notes": [],
+    "vector": {
+     "first_right": 3,
+     "search_ms": 179
+    },
+    "hybrid": {
+     "first_right": 2,
+     "search_ms": 1074
+    }
+   },
+   "both": {
+    "searched": "How many layers and what vector size does granite-encoder-small-multilingual have?",
+    "other_wordings": [
+     "What is the total number of layers and the vector dimension for granite-encoder-small-multilingual?",
+     "Provide the layer count and embedding size for granite-encoder-small-multilingual.",
+     "Specify the architecture depth in layers and the vector length for granite-encoder-small-multilingual."
+    ],
+    "model_calls": 2,
+    "model_ms": 2040,
+    "embed_ms": 1743,
+    "tokens_in": 358,
+    "tokens_out": 78,
+    "notes": [],
+    "vector": {
+     "first_right": 3,
+     "search_ms": 183
+    },
+    "hybrid": {
+     "first_right": 2,
+     "search_ms": 1237
+    }
+   }
+  },
+  {
+   "id": "X5",
+   "set": "exact",
+   "query": "What does the Henderson-Hasselbalch equation relate?",
+   "off": {
+    "searched": "What does the Henderson-Hasselbalch equation relate?",
+    "other_wordings": [],
+    "model_calls": 0,
+    "model_ms": 0,
+    "embed_ms": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "notes": [],
+    "vector": {
+     "first_right": 2,
+     "search_ms": 43
+    },
+    "hybrid": {
+     "first_right": 2,
+     "search_ms": 246
+    }
+   },
+   "rewrite": {
+    "searched": "What does the Henderson-Hasselbalch equation relate?",
+    "other_wordings": [],
+    "model_calls": 1,
+    "model_ms": 5013,
+    "embed_ms": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "notes": [
+     "query_rewrite failed (TimeoutError): searching as asked"
+    ],
+    "vector": {
+     "first_right": 2,
+     "search_ms": 41
+    },
+    "hybrid": {
+     "first_right": 2,
+     "search_ms": 236
+    }
+   },
+   "multi": {
+    "searched": "What does the Henderson-Hasselbalch equation relate?",
+    "other_wordings": [
+     "Which variables are linked by the Henderson-Hasselbalch equation?",
+     "How does the Henderson-Hasselbalch equation define the relationship between pH, pKa, and buffer concentrations?",
+     "Describe the association expressed by the Henderson-Hasselbalch equation."
+    ],
+    "model_calls": 1,
+    "model_ms": 2072,
+    "embed_ms": 1470,
+    "tokens_in": 178,
+    "tokens_out": 53,
+    "notes": [],
+    "vector": {
+     "first_right": 2,
+     "search_ms": 175
+    },
+    "hybrid": {
+     "first_right": 2,
+     "search_ms": 1079
+    }
+   },
+   "both": {
+    "searched": "What does the Henderson-Hasselbalch equation relate?",
+    "other_wordings": [
+     "Which variables are linked by the Henderson-Hasselbalch equation?",
+     "How does the Henderson-Hasselbalch equation define the relationship between pH, pKa, and buffer concentrations?",
+     "Describe the association expressed by the Henderson-Hasselbalch equation."
+    ],
+    "model_calls": 2,
+    "model_ms": 7085,
+    "embed_ms": 1470,
+    "tokens_in": 178,
+    "tokens_out": 53,
+    "notes": [
+     "query_rewrite failed (TimeoutError): searching as asked"
+    ],
+    "vector": {
+     "first_right": 2,
+     "search_ms": 176
+    },
+    "hybrid": {
+     "first_right": 2,
+     "search_ms": 1111
+    }
+   }
+  }
+ ]
+}

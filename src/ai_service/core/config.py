@@ -90,6 +90,39 @@ class Settings(BaseSettings):
     # stays the main copy: before switching to qdrant, run scripts/copy_to_qdrant.py.
     VECTOR_STORE: Literal["pgvector", "qdrant"] = "pgvector"
 
+    # How /search and /ask find chunks (Day 13, task 1). "vector": by meaning only, as before.
+    # "hybrid": by meaning and by words, merged with RRF. The keyword search always reads
+    # PostgreSQL, also when the vector store is Qdrant.
+    SEARCH_MODE: Literal["vector", "hybrid"] = "vector"
+    # how many results each of the two searches gives to the merge
+    HYBRID_CANDIDATES: int = Field(default=50, ge=1, le=100)
+
+    # A second stage that re-orders the candidates (Day 13, task 2). "none": keep their order.
+    RERANKER: Literal["none", "cohere", "bge"] = "none"
+    COHERE_API_KEY: SecretStr | None = None
+    # how many candidates the re-ranker reads before the best ones are kept
+    RERANK_CANDIDATES: int = Field(default=50, ge=1, le=100)
+    COHERE_RERANK_MODEL: str = "rerank-v5.0-fast"
+    COHERE_RERANK_URL: str = "https://api.cohere.com/v2/rerank"
+    # how long the search waits for the re-ranker before it keeps its own order
+    RERANK_TIMEOUT_SECONDS: float = Field(default=3.0, gt=0)
+    # RERANKER=bge runs this model on this computer. It must already be downloaded, and it
+    # needs torch and transformers. About 3 GB of RAM. On my processor it needed about 1.3 s
+    # for each passage of 325 tokens, so with the two values above it always runs out of time.
+    BGE_RERANK_MODEL: str = "BAAI/bge-reranker-v2-m3"
+    BGE_RERANK_REVISION: str = "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e"
+    # a longer question and passage together are cut to this many tokens
+    BGE_MAX_LENGTH: int = Field(default=512, ge=16, le=8192)
+    # passages scored at once; after a time-out the model still finishes the current batch
+    BGE_BATCH_SIZE: int = Field(default=8, ge=1)
+
+    # Query transformation before the search (Day 13, task 3). Each needs a model call.
+    QUERY_REWRITE: bool = False  # clean up the question: typos, abbreviations, filler words
+    MULTI_QUERY: bool = False  # also search other wordings of it, merged with RRF
+    MULTI_QUERY_VARIANTS: int = Field(default=3, ge=1, le=5)
+    # how long the search waits for such a call before it uses the question as it is
+    QUERY_TRANSFORM_TIMEOUT_SECONDS: float = Field(default=5.0, gt=0)
+
     # Qdrant, the second vector store (Day 10, task 5)
     # 127.0.0.1, not "localhost": Qdrant is published on IPv4 only. On my Windows machine
     # "localhost" tries ::1 first, and that cost about 260 ms on every request (qdrant-client did
@@ -150,6 +183,7 @@ class Settings(BaseSettings):
         "LLM_API_KEY",
         "ANTHROPIC_API_KEY",
         "JINA_API_KEY",
+        "COHERE_API_KEY",
         "TOKENIZER_PATH",
         "LLM_FALLBACK_BACKEND",
         mode="before",

@@ -11,6 +11,7 @@ from ai_service.api.deps import (
     DbSession,
     HttpClient,
     Llm,
+    RerankerDep,
     SessionFactory,
     VectorStoreDep,
 )
@@ -26,6 +27,8 @@ from ai_service.services.ask_service import (
     no_answer_events,
 )
 from ai_service.services.llm import CallContext, ChatMessage, LLMError, LLMRequest, StreamStart
+from ai_service.services.retrieval import find_chunks
+from ai_service.services.search_plan import plan_search
 from ai_service.services.search_service import embed_query
 
 logger = logging.getLogger("ai_service.ask")
@@ -48,6 +51,7 @@ async def ask(
     llm: Llm,
     store: VectorStoreDep,
     http_client: HttpClient,
+    reranker: RerankerDep,
 ) -> Response:
     """Ask a question about your documents and stream the answer.
 
@@ -86,11 +90,33 @@ async def ask(
     search_query = await standalone_question(
         body.question, history, client=client, context=call_context
     )
-    query_vector = await embed_query(search_query, http_client, settings)
-    results = await store.search(
-        tenant_id=user.tenant_id, query_vector=query_vector, limit=body.limit
+    plan = await plan_search(
+        search_query,
+        embed=lambda text: embed_query(text, http_client, settings),
+        model=lambda: client,
+        context=call_context,
+        settings=settings,
+        may_rewrite=not history,  # a follow-up was just rewritten
     )
-    await session.commit()
+    results = await find_chunks(
+        session,
+        store,
+        reranker,
+        settings,
+        tenant_id=user.tenant_id,
+        question=plan.question,
+        query_vector=plan.vector,
+        limit=body.limit,
+        hybrid=(body.mode or settings.SEARCH_MODE) == "hybrid",
+        other_wordings=plan.other_wordings,
+        rerank_question=search_query,
+        log_context={
+            "request_id": call_context.request_id,
+            "tenant_id": call_context.tenant_id,
+            "user_id": call_context.user_id,
+            "feature": "ask",
+        },
+    )
     ask_context = build_context(results)
 
     # 4. the answer. With nothing found there is nothing to answer from: no model call.
@@ -144,7 +170,7 @@ async def ask(
             model=served_model,
             session_factory=session_factory,
             log_context=log_context,
-            start_data={"search_query": search_query},
+            start_data={"search_query": plan.question},
             done_data=lambda answer: citation_data(answer, ask_context),
         ),
         media_type="text/event-stream",
