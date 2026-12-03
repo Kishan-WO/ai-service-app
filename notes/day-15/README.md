@@ -266,3 +266,34 @@ Built in the Langfuse web page and added to `AI Service : ask` (the dashboard no
 **Limits and what to check:** the expected answers and quotes were **drafted for me and added at my request; I have not reviewed them yet** (my own rule was to write them by hand, so I must read all five). I did not rerun retrieval or the judge on them, so there is no score for these items yet. The same pattern in all five (a general page loses to reference or neighbouring pages) is a lead for the retrieval work, not a proven cause. The earlier Day 14 numbers are for the 60-item set and are unchanged.
 
 **Review (later the same day):** I read the five items (`F01` to `F05`) and approved all of them as they are, with their expected answers, key points and source quotes. They are no longer "drafted, not reviewed". Task 5 is complete.
+
+## Step 21: the debug drill, finished (task 4, done)
+
+**The bad answer:** L1, "How do I define a path parameter in FastAPI?", answered with the refusal. Trace `b9c141cd9c5a261c670155fdd0450c05`.
+
+**What the trace shows**
+| Step | Time | Facts |
+|---|---|---|
+| request | 2.59 s | ends normally; one model call, no retry, nothing at level ERROR |
+| `embedding` | 0.68 s | |
+| `retrieval` | 0.30 s | hybrid; top chunk `found_by=both`, `vector_rank=2`, `keyword_rank=10`, `rank_before_rerank=1`; scores 0.0304, 0.028, 0.0276, 0.0275, 0.0263; `chunk_index` 17, 1, 2, 8, 6 |
+| `rerank` | 0 s | `reranked: false`, `reranker: none` (nothing is turned on) |
+| `llm stream` | 1.47 s | the 5 sources: Path Parameters, Background Tasks, Request Files, Request Body, Body - Multiple Parameters; answer: the refusal |
+
+**Root cause (one sentence):** retrieval found the **right document but the wrong piece of it**: the only chunk of the Path Parameters page that came back is chunk 17, "OpenAPI support" (a detail about paths inside paths), not the opening of the page that explains the syntax, so the model had no source for the question and **correctly** refused.
+
+**Stage:** retrieval (not the model, not speed, not an error).
+
+**One check outside the trace, to confirm it:** both source quotes of L1 are in **chunk 0** of `tutorial/path-params.md` (the page has 20 chunks). Chunk 0 is short (387 characters) and is not among the 5. From the trace alone I could only say that a late detail chunk came back and nothing explained the syntax; that the answering chunk exists is something the trace cannot show.
+
+**Fix to try (not done, not proven)**
+1. Give each chunk its page title and section path in the text that is embedded and searched, so that a short opening chunk such as chunk 0 matches "path parameter" questions.
+2. Or, when a chunk of a page is retrieved, add the page's opening chunk as an extra source.
+
+**How I would test it:** the retrieval run on the development questions, the same questions before and after, recall@5 and the list of better and worse questions; L1 and `F01` to `F05` (the same pattern: the main page loses to neighbours or reference pages) are the ones to watch. A change is kept only if the whole set does not get worse. The held-out 15 are not used. Day 14 found that neither hybrid search nor the re-ranker finds L1.
+
+**What the drill showed about the traces**
+- The `retrieval` span has ids and scores only; to see **which documents** came back I had to open the model's input. If a request failed before the model call, there would be no titles at all. **Improvement:** add each chunk's title and `chunk_index` to the retrieval span (a title, not the chunk text).
+- `chunk_index` was the clue: 17 in a page about the basics.
+
+**Who did what:** I did rounds 1 and 2 from the trace (question and answer, the five titles, scores, times, and that the refusal was fair). The root-cause sentence, the check of chunk 0, and the fix were **drafted for me** to finish the task; I did not write my own root-cause sentence first.
