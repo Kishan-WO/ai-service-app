@@ -297,3 +297,11 @@ Built in the Langfuse web page and added to `AI Service : ask` (the dashboard no
 - `chunk_index` was the clue: 17 in a page about the basics.
 
 **Who did what:** I did rounds 1 and 2 from the trace (question and answer, the five titles, scores, times, and that the refusal was fair). The root-cause sentence, the check of chunk 0, and the fix were **drafted for me** to finish the task; I did not write my own root-cause sentence first.
+
+## Step 22: close-out
+
+- `decisions.md`: entries **73 to 80** (Day 15).
+- `READING-ORDER.md`: rewritten for the `day-15` branch.
+- Learning repository: the debugging runbook has a new **section 8** (what the trace holds now, the order that worked, the first drill filled in, corrections); the Day 15 index and the reading order no longer say that the build has not started.
+- Checks on the final state: `pytest` **1210 passed** (the golden set with 65 items included), `mypy` strict clean in 154 files, `ruff check` 4 errors (the long comment lines in `core/middlewares.py`).
+- **Left open:** the drill's root-cause sentence in my own words; a shorter wait before retrying a hung model call; titles on the retrieval span; the fix for the opening-chunk miss; live traces for `/chat` and `/extract`; from Day 14, how the 30 labels were made.
