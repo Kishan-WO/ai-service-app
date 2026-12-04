@@ -51,6 +51,17 @@ class JSONFormatter(logging.Formatter):
             "keyword_rank",
             "wordings_with_chunk",
             "rank_before_rerank",
+            # one line per model reply and per tool call (services/tools/loop.py)
+            "decision",
+            "tools_asked",
+            "tools_offered",
+            "tool",
+            "tool_arguments",
+            "tool_call_id",
+            "tool_round",
+            "tool_status",
+            "tool_error",
+            "result_chars",
         )
         for attr in context_fields:
             if hasattr(record, attr):
