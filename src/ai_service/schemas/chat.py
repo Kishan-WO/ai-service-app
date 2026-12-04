@@ -15,6 +15,10 @@ class ChatRequest(BaseModel):
         default=None, description="Omit to start a new conversation"
     )
     backend: Backend = Field(default="hosted", description="Which model answers")
+    use_tools: bool = Field(
+        default=False,
+        description="Let the model use tools. The answer then arrives in one piece.",
+    )
 
     @field_validator("message")
     @classmethod

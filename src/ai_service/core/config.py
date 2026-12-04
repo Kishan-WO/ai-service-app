@@ -74,6 +74,8 @@ class Settings(BaseSettings):
     CHAT_PROMPT_VERSION: str = "v1"
     # How many of the latest stored messages are sent to the model on each turn.
     CHAT_HISTORY_LIMIT: int = Field(default=20, ge=1)
+    # Tools (Day 16): how many rounds of tool calls one answer may take.
+    CHAT_TOOL_MAX_ROUNDS: int = Field(default=4, ge=1, le=10)
 
     # Embeddings (Day 10)
     JINA_API_KEY: SecretStr | None = None

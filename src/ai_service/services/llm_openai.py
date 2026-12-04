@@ -4,8 +4,10 @@ One class serves Gemini (its OpenAI-compatible endpoint), OpenAI itself, and Oll
 base URL, key and model name differ. This is the only file that imports the OpenAI SDK.
 """
 
+import json
 import logging
 import re
+import uuid
 from collections.abc import AsyncGenerator
 from typing import Any, cast
 
@@ -36,6 +38,7 @@ from ai_service.services.llm_types import (
     StreamEvent,
     StreamStart,
     TextDelta,
+    ToolCall,
     Usage,
 )
 
@@ -99,7 +102,52 @@ def map_openai_error(exc: OpenAIError, what: str) -> LLMError:
 
 def _params(messages: list[ChatMessage]) -> Any:
     # the SDK's own type is a strict union of many message kinds; plain dicts are what it sends
-    return [{"role": m.role, "content": m.content} for m in messages]
+    return [_message(m) for m in messages]
+
+
+def _message(message: ChatMessage) -> dict[str, Any]:
+    if message.role == "tool":
+        return {"role": "tool", "tool_call_id": message.tool_call_id, "content": message.content}
+    plain: dict[str, Any] = {"role": message.role, "content": message.content}
+    if message.tool_calls:
+        plain["content"] = message.content or None
+        plain["tool_calls"] = [_sent_call(call) for call in message.tool_calls]
+    return plain
+
+
+def _sent_call(call: ToolCall) -> dict[str, Any]:
+    sent: dict[str, Any] = {
+        "id": call.id,
+        "type": "function",
+        "function": {"name": call.name, "arguments": json.dumps(call.arguments or {})},
+    }
+    if call.extra:
+        sent["extra_content"] = call.extra
+    return sent
+
+
+def _tool_args(request: LLMRequest) -> dict[str, Any]:
+    """Nothing at all without tools, so that every other call stays as it was."""
+    if not request.tools:
+        return {}
+    return {
+        "tools": [{"type": "function", "function": schema} for schema in request.tools],
+        "tool_choice": "auto" if request.allow_tool_calls else "none",
+    }
+
+
+def _received_call(raw: Any) -> ToolCall:
+    try:
+        arguments = json.loads(raw.function.arguments or "{}")
+    except json.JSONDecodeError:
+        arguments = None
+    extra = getattr(raw, "extra_content", None)
+    return ToolCall(
+        id=raw.id or f"call_{uuid.uuid4().hex}",
+        name=raw.function.name,
+        arguments=arguments if isinstance(arguments, dict) else None,
+        extra=extra if isinstance(extra, dict) else None,
+    )
 
 
 def usage_from_openai(usage: Any) -> Usage:
@@ -138,6 +186,7 @@ class OpenAICompatProvider:
                 model=self.model,
                 messages=_params(request.messages),
                 max_tokens=request.max_tokens or self._max_output_tokens,
+                **_tool_args(request),
             )
         except OpenAIError as exc:
             raise map_openai_error(exc, "the call failed") from exc
@@ -176,6 +225,9 @@ class OpenAICompatProvider:
             usage=usage,
             model=self.model,
             backend=self.backend,
+            tool_calls=tuple(
+                _received_call(raw) for raw in getattr(choice.message, "tool_calls", None) or []
+            ),
         )
 
     async def stream(self, request: LLMRequest) -> AsyncGenerator[StreamEvent]:

@@ -47,6 +47,7 @@ from ai_service.services.llm_types import (
     StreamEvent,
     StreamStart,
     TextDelta,
+    ToolCall,
     Usage,
 )
 from ai_service.services.llm_wrappers import (
@@ -87,6 +88,7 @@ __all__ = [
     "StreamEvent",
     "StreamStart",
     "TextDelta",
+    "ToolCall",
     "Usage",
 ]
 

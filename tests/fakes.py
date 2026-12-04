@@ -38,6 +38,7 @@ class FakeProvider:
         fail_json: bool = False,
         error: LLMError | None = None,  # what fail_* raise (default: a plain LLMError)
         stream_usage: Usage | None = None,
+        tool_replies: list[LLMResponse] | None = None,  # scripted answers of generate()
     ) -> None:
         self.model = model
         self.backend = backend
@@ -52,6 +53,8 @@ class FakeProvider:
         self.stream_usage = stream_usage
         self.requests: list[LLMRequest] = []  # every streamed request, in order
         self.json_calls: list[dict[str, Any]] = []
+        self.tool_replies = list(tool_replies or [])
+        self.generated: list[LLMRequest] = []  # every generate() request, in order
         self.closed = False  # True once the upstream stream has been closed
 
     def _failure(self, message: str) -> LLMError:
@@ -83,6 +86,11 @@ class FakeProvider:
             self.closed = True
 
     async def generate(self, request: LLMRequest) -> LLMResponse:
+        self.generated.append(request)
+        if self.fail_before_first:
+            raise self._failure("the provider is down")
+        if self.tool_replies:
+            return self.tool_replies.pop(0)
         return LLMResponse("".join(self.texts), "stop", Usage(1, 1), self.model, self.backend)
 
     async def generate_structured(
