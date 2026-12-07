@@ -71,14 +71,22 @@ def test_three_tools_and_no_trusted_value_in_a_schema() -> None:
 
 
 async def test_search_uses_the_tenant_of_the_login(monkeypatch: pytest.MonkeyPatch) -> None:
-    seen = fake_search(monkeypatch, [chunk("Twelve days.", "Leave policy")])
+    found = chunk("Twelve days.", "Leave policy")
+    seen = fake_search(monkeypatch, [found])
 
     outcome = await registry.execute("search_docs", {"query": "leave days"}, context())
 
     assert seen["tenant_id"] == TENANT
     assert seen["limit"] == 5
     assert outcome.result == {
-        "results": [{"source": 1, "title": "Leave policy", "text": "Twelve days."}]
+        "results": [
+            {
+                "source": 1,
+                "document_id": str(found.document_id),
+                "title": "Leave policy",
+                "text": "Twelve days.",
+            }
+        ]
     }
 
 

@@ -75,6 +75,7 @@ async def search_docs(
     results = [
         {
             "source": number,
+            "document_id": str(item.document_id),  # for get_document (MCP)
             "title": str(item.metadata.get("title") or item.heading or "Untitled"),
             "text": _shorten(item.text),
         }
