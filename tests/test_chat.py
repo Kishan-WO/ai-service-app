@@ -432,6 +432,7 @@ async def test_a_client_gone_by_the_first_token_stores_nothing(
             session_factory=session_factory,
             settings=get_settings(),
             llm=llm,
+            mcp_transport=None,
         )
         stored = await session.scalar(select(Conversation))
 

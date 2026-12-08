@@ -41,6 +41,7 @@ from ai_service.services.llm_types import (
     StreamEvent,
     StreamStart,
     TextDelta,
+    ToolCall,
     Usage,
 )
 
@@ -101,8 +102,42 @@ def split_system(messages: list[ChatMessage], *, cache: bool) -> tuple[list[dict
     if cache and system:
         # everything up to and including this block is cached (tools, then system)
         system[-1]["cache_control"] = {"type": "ephemeral"}
-    rest: Any = [{"role": m.role, "content": m.content} for m in messages if m.role != "system"]
+    rest: Any = _turns([m for m in messages if m.role != "system"])
     return system, rest
+
+
+def _turns(messages: list[ChatMessage]) -> list[dict[str, Any]]:
+    """Here a tool call is a block of the assistant's turn, and the results of one round are
+    blocks of ONE user turn."""
+    turns: list[dict[str, Any]] = []
+    results: list[dict[str, Any]] | None = None  # the user turn that is collecting results
+    for message in messages:
+        if message.role == "tool":
+            if results is None:
+                results = []
+                turns.append({"role": "user", "content": results})
+            results.append(
+                {
+                    "type": "tool_result",
+                    "tool_use_id": message.tool_call_id,
+                    "content": message.content,
+                    "is_error": message.is_error,
+                }
+            )
+            continue
+        results = None
+        if not message.tool_calls:
+            turns.append({"role": message.role, "content": message.content})
+            continue
+        blocks: list[dict[str, Any]] = []
+        if message.content:
+            blocks.append({"type": "text", "text": message.content})
+        blocks.extend(
+            {"type": "tool_use", "id": c.id, "name": c.name, "input": c.arguments or {}}
+            for c in message.tool_calls
+        )
+        turns.append({"role": message.role, "content": blocks})
+    return turns
 
 
 class AnthropicProvider:
@@ -124,7 +159,9 @@ class AnthropicProvider:
             args["system"] = system
         return args
 
-    def _response(self, message: Any, text: str) -> LLMResponse:
+    def _response(
+        self, message: Any, text: str, tool_calls: tuple[ToolCall, ...] = ()
+    ) -> LLMResponse:
         stop = message.stop_reason
         return LLMResponse(
             text=text,
@@ -132,15 +169,36 @@ class AnthropicProvider:
             usage=usage_from_anthropic(message.usage) if message.usage else None,
             model=self.model,
             backend=self.backend,
+            tool_calls=tool_calls,
         )
 
     async def generate(self, request: LLMRequest) -> LLMResponse:
+        args = self._args(request)
+        if request.tools:
+            args["tools"] = [
+                {
+                    "name": schema["name"],
+                    "description": schema["description"],
+                    "input_schema": schema["parameters"],
+                }
+                for schema in request.tools
+            ]
+            args["tool_choice"] = {"type": "auto" if request.allow_tool_calls else "none"}
         try:
-            message = await self._client.messages.create(**self._args(request))
+            message = await self._client.messages.create(**args)
         except AnthropicError as exc:
             raise map_anthropic_error(exc, "the call failed") from exc
         text = "".join(block.text for block in message.content if block.type == "text")
-        return self._response(message, text)
+        calls = tuple(
+            ToolCall(
+                id=block.id,
+                name=block.name,
+                arguments=block.input if isinstance(block.input, dict) else None,
+            )
+            for block in message.content
+            if block.type == "tool_use"
+        )
+        return self._response(message, text, calls)
 
     async def generate_structured(
         self, request: LLMRequest, *, schema_name: str, schema: dict[str, Any]

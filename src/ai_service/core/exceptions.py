@@ -197,3 +197,11 @@ class RerankerNotConfiguredError(AppError):
     status_code = 503
     code = "RERANKER_NOT_CONFIGURED"
     message = "The chosen re-ranker is not set up on this server."
+
+
+class ToolServerUnavailableError(AppError):
+    """The MCP server cannot be reached, or refused our token. Details stay in the logs."""
+
+    status_code = 503
+    code = "TOOL_SERVER_UNAVAILABLE"
+    message = "The tool server could not be reached. Please try again."

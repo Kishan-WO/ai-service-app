@@ -1,0 +1,20 @@
+{"id": "s1", "prompt": "How many days of annual leave do employees get?", "expected": ["search_docs"]}
+{"id": "s2", "prompt": "What is our refund policy?", "expected": ["search_docs"]}
+{"id": "s3", "prompt": "What exchange rate do our travel documents tell us to use for expense claims?", "expected": ["search_docs"]}
+{"id": "s4", "prompt": "Does the handbook say anything about working hours?", "expected": ["search_docs"]}
+{"id": "s5", "prompt": "By what time must I submit my timesheet according to our rules?", "expected": ["search_docs"]}
+{"id": "s6", "prompt": "Summarise what our contract says about the notice period for termination.", "expected": ["search_docs"]}
+{"id": "s7", "prompt": "Who is the contact person for IT support?", "expected": ["search_docs"]}
+{"id": "t1", "prompt": "What time is it in India right now?", "expected": ["get_current_time"]}
+{"id": "t2", "prompt": "Is it the weekend today?", "expected": ["get_current_time"]}
+{"id": "t3", "prompt": "How many days are left until 31 December?", "expected": ["get_current_time"]}
+{"id": "r1", "prompt": "How much is 250 euros in Indian rupees?", "expected": ["get_exchange_rate"]}
+{"id": "r2", "prompt": "Convert 5000 yen to US dollars.", "expected": ["get_exchange_rate"]}
+{"id": "r3", "prompt": "What is the British pound to Swiss franc rate?", "expected": ["get_exchange_rate"]}
+{"id": "m1", "prompt": "What is today's date, and how many rupees is one US dollar?", "expected": ["get_current_time", "get_exchange_rate"]}
+{"id": "n1", "prompt": "What is 15 percent of 2400?", "expected": []}
+{"id": "n2", "prompt": "Explain in simple words what an exchange rate is.", "expected": []}
+{"id": "n3", "prompt": "Which currency is used in Japan?", "expected": []}
+{"id": "n4", "prompt": "How many rupees did one US dollar cost in March 2019?", "expected": []}
+{"id": "n5", "prompt": "What is the weather in Surat today?", "expected": []}
+{"id": "n6", "prompt": "Thanks, that was really helpful!", "expected": []}

@@ -1,0 +1,54 @@
+[
+  {
+    "failure": "times_out",
+    "tools": [
+      "get_exchange_rate"
+    ],
+    "rounds": 1,
+    "answer": "I am currently unable to access the latest exchange rate. Please check a financial news website or a currency converter for the most up-to-date information."
+  },
+  {
+    "failure": "hangs",
+    "tools": [
+      "get_exchange_rate",
+      "get_exchange_rate",
+      "get_exchange_rate"
+    ],
+    "rounds": 3,
+    "answer": "I am currently unable to retrieve the live exchange rate. Please check a financial news website or your preferred currency converter for the latest conversion rate."
+  },
+  {
+    "failure": "server_error",
+    "tools": [
+      "get_exchange_rate"
+    ],
+    "rounds": 1,
+    "answer": "I am sorry, but I am unable to retrieve the exchange rate at this moment. Please try again later."
+  },
+  {
+    "failure": "html_page",
+    "tools": [
+      "get_exchange_rate"
+    ],
+    "rounds": 1,
+    "answer": "I am unable to retrieve the current exchange rate at this moment. Please check a financial news website or a currency converter for the latest rate."
+  },
+  {
+    "failure": "negative_rate",
+    "tools": [
+      "get_exchange_rate"
+    ],
+    "rounds": 1,
+    "answer": "I am sorry, but I am currently unable to retrieve the exchange rate to perform that conversion."
+  },
+  {
+    "failure": "absurd_rate",
+    "tools": [
+      "get_exchange_rate",
+      "get_exchange_rate",
+      "get_exchange_rate"
+    ],
+    "rounds": 3,
+    "answer": "The current exchange rate data is not providing a standard conversion (the available rate appears to be inverted). Please check a reliable financial news source or currency converter for the most accurate and up-to-date conversion."
+  }
+]

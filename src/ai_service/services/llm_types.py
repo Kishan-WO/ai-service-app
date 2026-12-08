@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 from typing import Any, Literal, Protocol
 
 Backend = Literal["hosted", "hosted_large", "local", "anthropic"]
-Role = Literal["system", "user", "assistant"]
+Role = Literal["system", "user", "assistant", "tool"]
 
 # Stop reasons are mapped to this small vocabulary by every adapter.
 STOP = "stop"  # the model finished by itself
@@ -86,9 +86,23 @@ class BadRequestError(LLMError):
 
 
 @dataclass(frozen=True)
+class ToolCall:
+    """The model asking for one tool. Our code decides whether and how to run it."""
+
+    id: str  # the result is sent back under this id
+    name: str
+    arguments: dict[str, Any] | None  # None = the model did not send a readable JSON object
+    # provider data that must be sent back unchanged (Gemini's thought signature)
+    extra: dict[str, Any] | None = None
+
+
+@dataclass(frozen=True)
 class ChatMessage:
     role: Role
     content: str
+    tool_calls: tuple[ToolCall, ...] = ()  # on an assistant message that asks for tools
+    tool_call_id: str | None = None  # on a "tool" message: which call it answers
+    is_error: bool = False  # on a "tool" message: the call failed
 
 
 @dataclass(frozen=True)
@@ -109,6 +123,9 @@ class LLMRequest:
     max_tokens: int | None = None  # None = the adapter's default cap
     cache_system: bool = False  # the system prompt is stable: let the provider cache it
     context: CallContext = field(default_factory=CallContext)
+    # tool schemas ({name, description, parameters}) offered to the model; only generate() uses them
+    tools: tuple[dict[str, Any], ...] = ()
+    allow_tool_calls: bool = True  # False: the tools are known, but the model must answer in text
 
 
 @dataclass(frozen=True)
@@ -145,6 +162,7 @@ class LLMResponse:
     usage: Usage | None  # None = the provider did not say
     model: str  # the model that really answered (a fallback can differ from the one asked for)
     backend: str
+    tool_calls: tuple[ToolCall, ...] = ()
 
 
 @dataclass(frozen=True)

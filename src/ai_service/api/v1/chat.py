@@ -2,13 +2,26 @@
 
 import logging
 import uuid
+from datetime import timedelta
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Query, Request, Response, status
 from fastapi.responses import StreamingResponse
+from sqlalchemy.ext.asyncio import AsyncSession
 
-from ai_service.api.deps import AppSettings, CurrentUser, DbSession, Llm, SessionFactory, trace_user
+from ai_service.api.deps import (
+    AppSettings,
+    CurrentUser,
+    DbSession,
+    Llm,
+    McpTransport,
+    SessionFactory,
+    get_http_client,
+    get_reranker,
+    trace_user,
+)
 from ai_service.core.exceptions import LLMUnavailableError
+from ai_service.mcp_server.auth import MCP_URL, create_mcp_token
 from ai_service.schemas.chat import (
     ChatRequest,
     ConversationDetail,
@@ -24,8 +37,18 @@ from ai_service.services.llm import (
     LLMRequest,
     StreamStart,
 )
+from ai_service.services.qdrant_store import QdrantStore
+from ai_service.services.tools.builtin import ToolContext
+from ai_service.services.tools.builtin import registry as tool_registry
+from ai_service.services.tools.loop import replay, run_tool_loop
+from ai_service.services.tools.mcp_tools import McpConnection, McpTools
+from ai_service.services.tools.registry import ToolSet
+from ai_service.services.vector_store import PgVectorStore, VectorStore
 
 logger = logging.getLogger("ai_service.chat")
+
+# one answer takes seconds, so the token /chat makes for the MCP server lives only minutes
+MCP_CHAT_TOKEN_LIFETIME = timedelta(minutes=5)
 
 router = APIRouter(prefix="/chat", tags=["chat"], dependencies=[Depends(trace_user)])
 
@@ -43,12 +66,16 @@ async def chat(
     session_factory: SessionFactory,
     settings: AppSettings,
     llm: Llm,
+    mcp_transport: McpTransport,
 ) -> Response:
     """Send a message and stream the answer.
 
     Events: `start` (ids), many `token` (`text`), then `done` (message id, stop reason, token
     counts) or `error`. Omit `conversation_id` to start a new conversation; the first event
     carries its id.
+
+    With `use_tools` the model may search your documents, ask for the time or an exchange rate.
+    The answer then comes as a single `token`, and `done` lists the tools that were used.
     """
     client = llm.get(body.backend)
 
@@ -88,8 +115,48 @@ async def chat(
     # Wait for the first text before answering. Until then nothing has been sent or stored, so a
     # provider that is down can still be reported as a normal 502, and nothing is left behind.
     # (Retries and the fallback backend also happen in this wait, below this route.)
-    events = client.stream(LLMRequest(messages, cache_system=True, context=call_context))
+    llm_request = LLMRequest(messages, cache_system=True, context=call_context)
     served_model = client.model
+    done_data = None
+    if body.use_tools:
+
+        def make_store(tool_session: AsyncSession) -> VectorStore:
+            if settings.VECTOR_STORE == "qdrant":
+                return QdrantStore(request.app.state.qdrant, settings.QDRANT_COLLECTION)
+            return PgVectorStore(tool_session)
+
+        http_client = get_http_client(request)
+        tool_context = ToolContext(
+            tenant_id=user.tenant_id,  # from the login, never from the model
+            session_factory=session_factory,
+            store_factory=make_store,
+            reranker=get_reranker(settings, http_client),
+            settings=settings,
+            http_client=http_client,
+        )
+        tools: ToolSet = tool_registry
+        if settings.CHAT_TOOLS_SOURCE == "mcp":
+            # a short token for this user: the server takes the tenant from it
+            token = create_mcp_token(user.id, user.tenant_id, MCP_CHAT_TOKEN_LIFETIME)
+            connection = McpConnection(MCP_URL, token, mcp_transport)
+            tools = await McpTools.connect(connection, local=tool_registry)
+        try:
+            outcome = await run_tool_loop(
+                client,
+                llm_request,
+                tools,
+                tool_context,
+                max_rounds=settings.CHAT_TOOL_MAX_ROUNDS,
+            )
+        except LLMError as exc:
+            raise LLMUnavailableError() from exc
+
+        def done_data(_answer: str) -> dict[str, object]:
+            return {"tools": list(outcome.tools_used), "tool_rounds": outcome.rounds}
+
+        events = replay(outcome)
+    else:
+        events = client.stream(llm_request)
     try:
         first = await anext(events)
         if isinstance(first, StreamStart):  # which model really answers (maybe the fallback)
@@ -132,6 +199,7 @@ async def chat(
             model=served_model,
             session_factory=session_factory,
             log_context=context,
+            done_data=done_data,
         ),
         media_type="text/event-stream",
         headers={

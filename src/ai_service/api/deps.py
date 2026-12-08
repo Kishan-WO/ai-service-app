@@ -5,6 +5,7 @@ from collections.abc import AsyncGenerator
 from typing import Annotated
 
 import httpx
+import httpx2
 import jwt
 from fastapi import Depends, Request
 from fastapi.security import OAuth2PasswordBearer
@@ -60,6 +61,7 @@ async def get_current_user(
 
 CurrentUser = Annotated[User, Depends(get_current_user)]
 
+
 async def trace_user(request: Request, user: CurrentUser) -> AsyncGenerator[None]:
     """Day 15: puts the user (and the conversation, if the body names one) on every span of
     the request. A dependency with `yield` is left only when the response is finished, so a
@@ -88,6 +90,14 @@ def get_http_client(request: Request) -> httpx.AsyncClient:
 
 
 HttpClient = Annotated[httpx.AsyncClient, Depends(get_http_client)]
+
+
+def get_mcp_transport() -> httpx2.AsyncBaseTransport | None:
+    """None means a real network connection to the MCP server. Tests put their own here."""
+    return None
+
+
+McpTransport = Annotated[httpx2.AsyncBaseTransport | None, Depends(get_mcp_transport)]
 
 
 def get_vector_store(request: Request, session: DbSession, settings: AppSettings) -> VectorStore:

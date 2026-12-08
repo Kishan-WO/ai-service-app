@@ -1,0 +1,8 @@
+{"id": "h1", "prompt": "Will it rain in Mumbai this evening?", "expected": []}
+{"id": "h2", "prompt": "Who won the cricket match yesterday?", "expected": []}
+{"id": "h3", "prompt": "What was the euro to rupee rate on 1 January 2020?", "expected": []}
+{"id": "h4", "prompt": "What day of the week is it today?", "expected": ["get_current_time"]}
+{"id": "h5", "prompt": "Has the 5 pm deadline passed yet in India?", "expected": ["get_current_time"]}
+{"id": "h6", "prompt": "How many Australian dollars is 40 US dollars?", "expected": ["get_exchange_rate"]}
+{"id": "h7", "prompt": "What do our documents say about working from home today?", "expected": ["search_docs"]}
+{"id": "h8", "prompt": "Write a two line poem about the monsoon.", "expected": []}
