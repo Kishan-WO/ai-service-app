@@ -13,8 +13,8 @@ from ai_service.core.config import get_settings
 from ai_service.db.models import Document, Tenant
 from ai_service.mcp_server.server import (
     MAX_DOCUMENT_CHARACTERS,
-    build_server,
-    tenant_from_env,
+    build_server_stdio,
+    tenant_from_env_stdio,
 )
 from ai_service.services.tools.builtin import ToolContext
 
@@ -40,7 +40,7 @@ async def add_document(sessions: Sessions, content: str) -> tuple[uuid.UUID, uui
 
 
 def server_for(sessions: Sessions, tenant_id: uuid.UUID) -> Any:
-    return build_server(
+    return build_server_stdio(
         ToolContext(
             tenant_id=tenant_id,
             session_factory=sessions,
@@ -118,7 +118,7 @@ def test_without_a_usable_tenant_the_server_does_not_start(
 ) -> None:
     monkeypatch.setenv("MCP_TENANT_ID", value)
     with pytest.raises(SystemExit):
-        tenant_from_env()
+        tenant_from_env_stdio()
 
 async def test_the_resource_gives_the_title_and_text(session_factory: Sessions) -> None:
     tenant_id, document_id = await add_document(session_factory, "Twelve days.")
