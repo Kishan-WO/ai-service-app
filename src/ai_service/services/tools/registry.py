@@ -12,7 +12,7 @@ import inspect
 import logging
 from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Any
+from typing import Any, Protocol
 
 from pydantic import BaseModel, ConfigDict, ValidationError, create_model
 
@@ -61,6 +61,20 @@ class ToolResult:
     result: Any = None
     error: str | None = None
     hint: str | None = None
+
+
+class ToolSet(Protocol):
+    """What the tool loop needs. ToolRegistry offers it, and so does McpTools."""
+
+    def names(self) -> list[str]: ...
+
+    def schemas(self) -> list[dict[str, Any]]: ...
+
+    def describe_arguments(self, name: str, raw_args: dict[str, Any] | None) -> dict[str, Any]: ...
+
+    async def execute(
+        self, name: str, raw_args: dict[str, Any], ctx: object | None = None
+    ) -> ToolResult: ...
 
 
 class ToolRegistry:

@@ -2,6 +2,7 @@
 
 import logging
 import uuid
+from datetime import timedelta
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Query, Request, Response, status
@@ -13,12 +14,14 @@ from ai_service.api.deps import (
     CurrentUser,
     DbSession,
     Llm,
+    McpTransport,
     SessionFactory,
     get_http_client,
     get_reranker,
     trace_user,
 )
 from ai_service.core.exceptions import LLMUnavailableError
+from ai_service.mcp_server.auth import MCP_URL, create_mcp_token
 from ai_service.schemas.chat import (
     ChatRequest,
     ConversationDetail,
@@ -38,9 +41,14 @@ from ai_service.services.qdrant_store import QdrantStore
 from ai_service.services.tools.builtin import ToolContext
 from ai_service.services.tools.builtin import registry as tool_registry
 from ai_service.services.tools.loop import replay, run_tool_loop
+from ai_service.services.tools.mcp_tools import McpConnection, McpTools
+from ai_service.services.tools.registry import ToolSet
 from ai_service.services.vector_store import PgVectorStore, VectorStore
 
 logger = logging.getLogger("ai_service.chat")
+
+# one answer takes seconds, so the token /chat makes for the MCP server lives only minutes
+MCP_CHAT_TOKEN_LIFETIME = timedelta(minutes=5)
 
 router = APIRouter(prefix="/chat", tags=["chat"], dependencies=[Depends(trace_user)])
 
@@ -58,6 +66,7 @@ async def chat(
     session_factory: SessionFactory,
     settings: AppSettings,
     llm: Llm,
+    mcp_transport: McpTransport,
 ) -> Response:
     """Send a message and stream the answer.
 
@@ -125,11 +134,17 @@ async def chat(
             settings=settings,
             http_client=http_client,
         )
+        tools: ToolSet = tool_registry
+        if settings.CHAT_TOOLS_SOURCE == "mcp":
+            # a short token for this user: the server takes the tenant from it
+            token = create_mcp_token(user.id, user.tenant_id, MCP_CHAT_TOKEN_LIFETIME)
+            connection = McpConnection(MCP_URL, token, mcp_transport)
+            tools = await McpTools.connect(connection, local=tool_registry)
         try:
             outcome = await run_tool_loop(
                 client,
                 llm_request,
-                tool_registry,
+                tools,
                 tool_context,
                 max_rounds=settings.CHAT_TOOL_MAX_ROUNDS,
             )

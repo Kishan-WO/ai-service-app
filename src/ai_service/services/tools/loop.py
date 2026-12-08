@@ -29,7 +29,7 @@ from ai_service.services.llm_types import (
     ToolCall,
     Usage,
 )
-from ai_service.services.tools.registry import MAX_LOGGED_CHARACTERS, ToolRegistry, ToolResult
+from ai_service.services.tools.registry import MAX_LOGGED_CHARACTERS, ToolResult, ToolSet
 
 logger = logging.getLogger("ai_service.tools")
 
@@ -52,7 +52,7 @@ class ToolLoopResult:
 async def run_tool_loop(
     client: LLMClient,
     request: LLMRequest,
-    registry: ToolRegistry,
+    registry: ToolSet,
     ctx: object,
     *,
     max_rounds: int,
@@ -111,7 +111,7 @@ async def run_tool_loop(
 
 
 async def _run(
-    registry: ToolRegistry,
+    registry: ToolSet,
     call: ToolCall,
     ctx: object,
     context: CallContext,
@@ -156,7 +156,7 @@ def _who(context: CallContext) -> dict[str, object]:
 
 
 def _log_decision(
-    registry: ToolRegistry,
+    registry: ToolSet,
     context: CallContext,
     response: LLMResponse,
     *,
@@ -184,9 +184,7 @@ def _log_decision(
     )
 
 
-async def _decide(
-    registry: ToolRegistry, call: ToolCall, ctx: object, *, allowed: bool
-) -> ToolResult:
+async def _decide(registry: ToolSet, call: ToolCall, ctx: object, *, allowed: bool) -> ToolResult:
     """Whether a call runs at all."""
     if not allowed:
         return ToolResult(

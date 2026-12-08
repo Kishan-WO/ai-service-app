@@ -76,6 +76,8 @@ class Settings(BaseSettings):
     CHAT_HISTORY_LIMIT: int = Field(default=20, ge=1)
     # Tools (Day 16): how many rounds of tool calls one answer may take.
     CHAT_TOOL_MAX_ROUNDS: int = Field(default=4, ge=1, le=10)
+    # Day 17: where /chat gets its document tools. "mcp" needs the HTTP MCP server running.
+    CHAT_TOOLS_SOURCE: Literal["local", "mcp"] = "local"
 
     # Embeddings (Day 10)
     JINA_API_KEY: SecretStr | None = None
