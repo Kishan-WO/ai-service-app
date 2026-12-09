@@ -8,6 +8,7 @@ Run it like this:
 import argparse
 import asyncio
 import json
+from decimal import Decimal
 
 import httpx
 from sqlalchemy import select
@@ -16,7 +17,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_asyn
 from ai_service.api.deps import get_reranker
 from ai_service.core.config import get_settings
 from ai_service.db.models import User
-from ai_service.services.agent import run_agent
+from ai_service.services.agent import AgentLimits, run_agent
 from ai_service.services.llm import CallContext, SettingsLLMRegistry
 from ai_service.services.llm_accounting import DbCallRecorder
 from ai_service.services.prompt_registry import get_prompt
@@ -24,7 +25,7 @@ from ai_service.services.tools.builtin import ToolContext, registry
 from ai_service.services.vector_store import PgVectorStore
 
 
-async def run(email: str, question: str, max_steps: int) -> None:
+async def run(email: str, question: str, limits: AgentLimits) -> None:
     settings = get_settings()
     assert settings.VECTOR_STORE == "pgvector", "this script supports pgvector only"
     engine = create_async_engine(settings.DATABASE_URL, hide_parameters=True)
@@ -51,7 +52,8 @@ async def run(email: str, question: str, max_steps: int) -> None:
                 registry,
                 ctx,
                 system=get_prompt("agent_system", "v1").render(),
-                max_steps=max_steps,
+                prices=settings.LLM_PRICES,
+                limits=limits,
                 context=CallContext(
                     tenant_id=str(user.tenant_id), user_id=str(user.id), feature="agent"
                 ),
@@ -71,6 +73,7 @@ async def run(email: str, question: str, max_steps: int) -> None:
     )
     if used:
         print(f"tokens: {used.prompt_tokens} in, {used.output_tokens} out")
+    print(f"cost: {result.cost_usd} USD" if result.cost_usd is not None else "cost: unknown")
     print(f"\n{result.answer}")
 
 
@@ -78,9 +81,17 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Run the Day 18 agent on one question.")
     parser.add_argument("email", help="whose documents to search")
     parser.add_argument("question")
-    parser.add_argument("--max-steps", type=int, default=6)
+    defaults = AgentLimits()
+    parser.add_argument("--max-steps", type=int, default=defaults.max_steps)
+    parser.add_argument("--max-seconds", type=float, default=defaults.max_seconds)
+    parser.add_argument("--max-cost", type=Decimal, default=defaults.max_cost_usd, help="USD")
     arguments = parser.parse_args()
-    asyncio.run(run(arguments.email, arguments.question, arguments.max_steps))
+    limits = AgentLimits(
+        max_steps=arguments.max_steps,
+        max_seconds=arguments.max_seconds,
+        max_cost_usd=arguments.max_cost,
+    )
+    asyncio.run(run(arguments.email, arguments.question, limits))
 
 
 if __name__ == "__main__":
