@@ -1,0 +1,518 @@
+{
+ "A01:agent": {
+  "answer": "To achieve a dynamic status code (201 for created, 200 for updated) while still having your `response_model` filter the data, you should use the **`Response` parameter method** rather than returning a `JSONResponse` directly.\n\n### The Recommended Way: Use a `Response` parameter\nBy declaring a `Response` object in your path operation function's parameters, you can set the `status_code` on that object. FastAPI will still process your returned data through the `response_model` you defined in the decorator.\n\n*   **Why:** FastAPI extracts the status code (and any headers/cookies) from this temporary `Response` object, but it still performs the normal serialization and filtering logic on the object you return from the function.\n\n### The Other Way: `JSONResponse` (What you give up)\nIf you return a `JSONResponse` directly (e.g., `return JSONResponse(content=..., status_code=201)`), you are bypassing FastAPI's automated response handling.\n\n*   **What you give up:** You lose all the automated features of the `response_model`. The data returned in a `JSONResponse` is **not** validated, filtered, or serialized by your Pydantic model. You would have to manually filter or serialize the data yourself before passing it to the `JSONResponse`.\n\n***\n\n**Summary of sources:**\n*   **Response - Change Status Code:** Explains using a `Response` parameter to set the status code while keeping `response_model` functionality.\n*   **Additional Status Codes:** Warns that returning a `JSONResponse` directly skips serialization and model filtering.",
+  "stop_reason": "answered",
+  "steps": 2,
+  "model_calls": 3,
+  "searches": 2,
+  "cost_usd": "0.00217950",
+  "tokens_in": 6246,
+  "tokens_out": 412,
+  "titles_seen": [
+   "Additional Responses in OpenAPI",
+   "Additional Status Codes",
+   "Response - Change Status Code",
+   "Response Model - Return Type",
+   "Response Status Code",
+   "SQL (Relational) Databases"
+  ],
+  "path": [
+   {
+    "tool": "search_docs",
+    "arguments": {
+     "query": "FastAPI 201 200 response_model update create"
+    },
+    "ok": true
+   },
+   {
+    "tool": "search_docs",
+    "arguments": {
+     "query": "FastAPI dynamic status code 201 200 response_model"
+    },
+    "ok": true
+   }
+  ],
+  "ms": 15855,
+  "path_ok": true,
+  "verdict": "pass",
+  "reason": "The answer correctly identifies using a Response parameter to set the status code while preserving response_model filtering, and correctly explains what is given up by returning a Response directly (losing serialization/filtering with a model)."
+ },
+ "A01:rag": {
+  "titles_seen": [
+   "Additional Status Codes",
+   "Response Model - Return Type"
+  ],
+  "searches": 1,
+  "answer": "I don't know based on the provided documents.",
+  "model_calls": 1,
+  "cost_usd": "0.00036725",
+  "tokens_in": 1403,
+  "tokens_out": 11,
+  "ms": 10158,
+  "path_ok": false,
+  "verdict": "fail",
+  "reason": "refused"
+ },
+ "A02:agent": {
+  "answer": "To enable your JavaScript in a browser on another origin to read the custom `X-Request-Id` header, you must configure your CORS settings to include this header in the `expose_headers` parameter.\n\nAccording to the document **\"CORS (Cross-Origin Resource Sharing)\"**, the `expose_headers` parameter is used to indicate response headers that should be made accessible to the browser. The default value for this setting is an empty list (`[]`).",
+  "stop_reason": "answered",
+  "steps": 1,
+  "model_calls": 2,
+  "searches": 1,
+  "cost_usd": "0.00085775",
+  "tokens_in": 2723,
+  "tokens_out": 118,
+  "titles_seen": [
+   "About HTTPS",
+   "CORS (Cross-Origin Resource Sharing)",
+   "Response Headers"
+  ],
+  "path": [
+   {
+    "tool": "search_docs",
+    "arguments": {
+     "query": "X-Request-Id header browser JavaScript CORS"
+    },
+    "ok": true
+   }
+  ],
+  "ms": 8732,
+  "path_ok": true,
+  "verdict": "pass",
+  "reason": "The answer correctly identifies that the header name must be added to 'expose_headers' in the CORS configuration (CORSMiddleware) and states that the default value is an empty list, thus covering all key points without any false statements."
+ },
+ "A02:rag": {
+  "titles_seen": [
+   "Behind a Proxy",
+   "CORS (Cross-Origin Resource Sharing)",
+   "Response Headers"
+  ],
+  "searches": 1,
+  "answer": "To allow a browser on another origin to see a custom header, you must add it to the `expose_headers` parameter in your CORS configuration [3]. The default value for `expose_headers` is `[]` [2].",
+  "model_calls": 1,
+  "cost_usd": "0.00042050",
+  "tokens_in": 1394,
+  "tokens_out": 48,
+  "ms": 2659,
+  "path_ok": true,
+  "verdict": "pass",
+  "reason": "The answer correctly identifies that the header must be added to the expose_headers parameter in the CORS configuration (CORSMiddleware) and states the default value is an empty list ([]), covering all key points without any false statements."
+ },
+ "A03:agent": {
+  "answer": "To add an authentication dependency to your entire FastAPI application and manage it during testing, you can use the built-in global dependencies feature and dependency overrides.\n\n### 1. Adding a Global Dependency\nYou can add a dependency to your entire FastAPI application by including it in the `dependencies` parameter when initializing your `FastAPI` instance. This ensures the dependency is executed for every path operation in your application.\n\n```python\nfrom fastapi import FastAPI, Depends\n\n# Your auth dependency\nasync def verify_token():\n    # Authentication logic here\n    pass\n\napp = FastAPI(dependencies=[Depends(verify_token)])\n```\n*(Reference: \"Global Dependencies\")*\n\n### 2. Overriding the Dependency for Testing\nTo bypass or replace the authentication dependency during testing, you use the `app.dependency_overrides` attribute. This is a dictionary where the key is the original dependency function and the value is your replacement function.\n\n```python\nfrom fastapi.testclient import TestClient\nfrom my_app import app, verify_token\n\n# Define an override function that does nothing (or returns a dummy user)\nasync def override_verify_token():\n    return {\"user\": \"test_user\"}\n\n# Apply the override\napp.dependency_overrides[verify_token] = override_verify_token\n\nclient = TestClient(app)\n# Perform your tests here...\n```\n*(Reference: \"Testing Dependencies with Overrides\")*\n\n### 3. Undoing the Replacement\nTo remove the override after your tests are complete, you can either clear the entire `dependency_overrides` dictionary or delete the specific key for your dependency. It is best practice to do this in a test teardown method or within a `try/finally` block to ensure it is always executed.\n\n```python\n# To remove a specific override:\napp.dependency_overrides.pop(verify_token, None)\n\n# Or to clear all overrides:\napp.dependency_overrides = {}\n```\n*(Reference: \"Testing Dependencies with Overrides\")*",
+  "stop_reason": "answered",
+  "steps": 1,
+  "model_calls": 2,
+  "searches": 1,
+  "cost_usd": "0.00125600",
+  "tokens_in": 2306,
+  "tokens_out": 453,
+  "titles_seen": [
+   "Bigger Applications - Multiple Files",
+   "Dependencies in path operation decorators",
+   "Frontend",
+   "Global Dependencies",
+   "Testing Dependencies with Overrides"
+  ],
+  "path": [
+   {
+    "tool": "search_docs",
+    "arguments": {
+     "query": "FastAPI auth dependency whole app"
+    },
+    "ok": true
+   }
+  ],
+  "ms": 7653,
+  "path_ok": true,
+  "verdict": "pass",
+  "reason": "The answer correctly explains how to add global dependencies to the FastAPI app, how to use app.dependency_overrides to replace the dependency in tests, and how to reset it afterwards, covering all key points accurately."
+ },
+ "A03:rag": {
+  "titles_seen": [
+   "About FastAPI versions",
+   "Bigger Applications - Multiple Files",
+   "Dependencies in path operation decorators",
+   "Global Dependencies",
+   "Testing Dependencies with Overrides"
+  ],
+  "searches": 1,
+  "answer": "You can add a dependency to the whole application by adding it to the `FastAPI` application [2][5]. To replace this dependency during a test, use the `app.dependency_overrides` attribute, setting the original dependency as the key and your override function as the value [1]. You can reset the overrides by setting `app.dependency_overrides` to an empty dictionary [1]. If you want to override the dependency only for a specific test, set the override at the beginning of the test function and reset it at the end [1].",
+  "model_calls": 1,
+  "cost_usd": "0.00043625",
+  "tokens_in": 1055,
+  "tokens_out": 115,
+  "ms": 1905,
+  "path_ok": true,
+  "verdict": "pass",
+  "reason": "The answer covers all key points including applying the dependency to the FastAPI app, using app.dependency_overrides with the original dependency as the key and override as the value, and resetting it by setting app.dependency_overrides to an empty dictionary."
+ },
+ "A04:agent": {
+  "answer": "The primary difference between adding `dependencies` to a path operation decorator versus the `FastAPI` app lies in their scope:\n\n*   **Path operation decorator:** The dependencies apply only to that specific path operation.\n*   **FastAPI app:** The dependencies apply to **all** path operations in the entire application.\n\n### Do the return values reach your function?\n\n**No.** When you add dependencies using the `dependencies` parameter (whether in a path operation decorator or the `FastAPI` app), **their return values are not passed to your path operation function.**\n\nFastAPI executes these dependencies—solving them exactly as it would any other dependency—but it does not inject their results into the arguments of your function. \n\nThis approach is intended for scenarios where you need a dependency to execute (e.g., for validation, logging, or setting up a database session) but do not need to access its returned value within your function logic. It also helps avoid linting errors in editors that might otherwise flag \"unused\" function arguments.\n\nIf you **do** need the return value of a dependency to be used inside your function, you should declare it as a parameter in your path operation function using `Depends()` instead.\n\n***\n\n*Sources:*\n* *Dependencies in path operation decorators*\n* *Global Dependencies*\n* *Bigger Applications - Multiple Files*",
+  "stop_reason": "answered",
+  "steps": 2,
+  "model_calls": 3,
+  "searches": 2,
+  "cost_usd": "0.00201150",
+  "tokens_in": 6024,
+  "tokens_out": 337,
+  "titles_seen": [
+   "Bigger Applications - Multiple Files",
+   "Dependencies",
+   "Dependencies in path operation decorators",
+   "Dependencies with yield",
+   "First Steps",
+   "Global Dependencies"
+  ],
+  "path": [
+   {
+    "tool": "search_docs",
+    "arguments": {
+     "query": "dependencies in path operation decorator vs FastAPI app difference reach function"
+    },
+    "ok": true
+   },
+   {
+    "tool": "search_docs",
+    "arguments": {
+     "query": "Do dependency values from dependencies parameter in decorator reach the path operation function?"
+    },
+    "ok": true
+   }
+  ],
+  "ms": 14515,
+  "path_ok": true,
+  "verdict": "pass",
+  "reason": "The answer correctly covers all key points: path operation decorator dependencies apply only to that path operation, dependencies on the FastAPI app apply to all path operations, and return values from these dependencies do not reach the function."
+ },
+ "A04:rag": {
+  "titles_seen": [
+   "Dependencies",
+   "Dependencies in path operation decorators",
+   "Dependencies with yield",
+   "First Steps"
+  ],
+  "searches": 1,
+  "answer": "When you add `dependencies` to a path operation decorator, they are executed/solved the same way as normal dependencies, but their return value (if any) is not passed to your path operation function [3].\n\nThe provided documents do not contain information regarding giving dependencies to a FastAPI app or how that differs from using them in a path operation decorator.",
+  "model_calls": 1,
+  "cost_usd": "0.00051150",
+  "tokens_in": 1620,
+  "tokens_out": 71,
+  "ms": 2706,
+  "path_ok": false,
+  "verdict": "fail",
+  "reason": "The answer fails because it misses one of the key points, which is that dependencies given to the FastAPI application apply to all path operations."
+ },
+ "A05:agent": {
+  "answer": "To protect an endpoint with HTTP Basic Authentication in FastAPI, you typically use FastAPI's dependency injection system along with the `HTTPBasic` and `HTTPBasicCredentials` utilities.\n\n### 1. How to implement HTTP Basic Auth in FastAPI\n\nYou define a dependency that extracts the credentials and verifies them. If verification fails, you raise an `HTTPException` with a `WWW-Authenticate` header, which triggers the browser's built-in login prompt.\n\n```python\nfrom fastapi import FastAPI, Depends, HTTPException, status\nfrom fastapi.security import HTTPBasic, HTTPBasicCredentials\nimport secrets\n\napp = FastAPI()\nsecurity = HTTPBasic()\n\n# This is a mock verification function\ndef verify_credentials(credentials: HTTPBasicCredentials = Depends(security)):\n    correct_username = \"admin\"\n    correct_password = \"secret_password\"\n    \n    # Use secrets.compare_digest for timing-attack resistance\n    is_username_correct = secrets.compare_digest(credentials.username, correct_username)\n    is_password_correct = secrets.compare_digest(credentials.password, correct_password)\n    \n    if not (is_username_correct and is_password_correct):\n        raise HTTPException(\n            status_code=status.HTTP_401_UNAUTHORIZED,\n            detail=\"Incorrect email or password\",\n            headers={\"WWW-Authenticate\": \"Basic\"},\n        )\n    return credentials.username\n\n@app.get(\"/users/me\")\ndef read_current_user(username: str = Depends(verify_credentials)):\n    return {\"username\": username}\n```\n\n### 2. What it returns when credentials are missing\nWhen the request lacks the `Authorization` header, or the provided credentials are invalid, FastAPI returns:\n*   **Status Code:** `401 Unauthorized`\n*   **Response Headers:** A `WWW-Authenticate: Basic` header. This header instructs the browser or client to display its native authentication dialog box to the user.\n\n### 3. Resisting timing attacks with non-English characters\nTo prevent timing attacks, you must compare strings in constant time. \n\n*   **`secrets.compare_digest`**: This is the standard, secure way to compare secrets in Python. It is designed to take the same amount of time regardless of how many characters match, effectively neutralizing timing attacks.\n*   **Non-English characters:** Because Python 3 strings are Unicode by default, `secrets.compare_digest` handles non-English characters (e.g., `é`, `Ω`, `中`) correctly. It compares the underlying character codes in a constant-time manner.\n*   **Normalization:** Before comparison, ensure your strings are in the same Unicode normalization form (usually NFC or NFKC) using `unicodedata.normalize()`. This ensures that characters that can be represented in multiple ways (e.g., an \"e\" with an accent vs. a separate accent mark) are treated as identical before you pass them to `compare_digest`.\n\n```python\nimport unicodedata\nimport secrets\n\ndef secure_compare(provided, stored):\n    # Normalize both strings to the same NFC form\n    provided = unicodedata.normalize('NFC', provided)\n    stored = unicodedata.normalize('NFC', stored)\n    \n    # Constant-time comparison\n    return secrets.compare_digest(provided, stored)\n``` \n\n*Note: While `secrets.compare_digest` is excellent for passwords, always ensure you are storing your passwords using a slow, salted hashing algorithm (like Argon2 or bcrypt) rather than storing them in plain text.*",
+  "stop_reason": "answered",
+  "steps": 0,
+  "model_calls": 1,
+  "searches": 0,
+  "cost_usd": "0.00133775",
+  "tokens_in": 707,
+  "tokens_out": 774,
+  "titles_seen": [],
+  "path": [],
+  "ms": 2699,
+  "path_ok": false,
+  "verdict": "pass",
+  "reason": "The answer covers all key points including HTTPBasic and HTTPBasicCredentials, HTTP 401 with WWW-Authenticate header for missing credentials, using secrets.compare_digest() for timing attacks, and handling non-ASCII/non-English characters via UTF-8/Unicode normalization."
+ },
+ "A05:rag": {
+  "titles_seen": [
+   "HTTP Basic Auth",
+   "OAuth2 scopes",
+   "Response Model - Return Type",
+   "Security",
+   "Simple OAuth2 with Password and Bearer"
+  ],
+  "searches": 1,
+  "answer": "The provided sources do not explain how to implement HTTP Basic authentication in FastAPI or what is returned when credentials are missing. Regarding timing attacks, the sources explain that they occur because Python may stop comparing strings as soon as it finds a mismatch, causing the application to respond faster for certain inputs [2]. To resist timing attacks, you should avoid the behavior where the application stops comparing as soon as the first characters differ [2]. The provided documents do not contain information on how to handle names with non-English characters in this context.",
+  "model_calls": 1,
+  "cost_usd": "0.00057100",
+  "tokens_in": 1654,
+  "tokens_out": 105,
+  "ms": 11111,
+  "path_ok": true,
+  "verdict": "fail",
+  "reason": "The answer fails to provide the FastAPI implementation details, states that the sources do not contain the necessary information, and misses multiple key points."
+ },
+ "A06:agent": {
+  "answer": "To serve an existing Flask app under `/v1` inside your FastAPI project, you should use the `a2wsgi` package.\n\nAccording to the document \"Including WSGI - Flask, Django, others,\" here are the steps:\n\n*   **Package needed:** Install `a2wsgi` (e.g., using `uv add a2wsgi`).\n*   **What to wrap and mount:** Wrap your Flask app instance with `WSGIMiddleware` from `a2wsgi` and then mount that wrapped app to your FastAPI instance under the `/v1` path using `app.mount()`.\n*   **Recommended Import:** You should import `WSGIMiddleware` from `a2wsgi`.\n*   **Note on previous practices:** Previously, it was recommended to import `WSGIMiddleware` from `fastapi.middleware.wsgi`, but that is now deprecated. You should use the `a2wsgi` package instead.\n\n**Document Source:**\n*   *Including WSGI - Flask, Django, others*",
+  "stop_reason": "answered",
+  "steps": 1,
+  "model_calls": 2,
+  "searches": 1,
+  "cost_usd": "0.00107050",
+  "tokens_in": 2824,
+  "tokens_out": 243,
+  "titles_seen": [
+   "FastAPI CLI",
+   "Frontend",
+   "Including WSGI - Flask, Django, others",
+   "Run a Server Manually"
+  ],
+  "path": [
+   {
+    "tool": "search_docs",
+    "arguments": {
+     "query": "serve Flask app under /v1 in FastAPI"
+    },
+    "ok": true
+   }
+  ],
+  "ms": 7487,
+  "path_ok": true,
+  "verdict": "pass",
+  "reason": "The answer correctly covers all key points: using the a2wsgi package, wrapping and mounting the Flask app with WSGIMiddleware, and noting that the import from fastapi.middleware.wsgi is deprecated."
+ },
+ "A06:rag": {
+  "titles_seen": [
+   "FastAPI CLI",
+   "FastAPI in Containers - Docker",
+   "Frontend",
+   "Including WSGI - Flask, Django, others",
+   "Run a Server Manually"
+  ],
+  "searches": 1,
+  "answer": "To serve a Flask app under `/v1` in a FastAPI project, you need the `a2wsgi` package [1]. You must wrap the Flask app with the `WSGIMiddleware` imported from `a2wsgi` and mount that middleware under the path `/v1` [1]. It was previously recommended to use `WSGIMiddleware` from `fastapi.middleware.wsgi`, but that is now deprecated [1].",
+  "model_calls": 1,
+  "cost_usd": "0.00056075",
+  "tokens_in": 1685,
+  "tokens_out": 93,
+  "ms": 6487,
+  "path_ok": true,
+  "verdict": "pass",
+  "reason": "The answer correctly covers all key points: it mentions the a2wsgi package, wrapping and mounting the Flask app with WSGIMiddleware, and that the old import from fastapi.middleware.wsgi is deprecated."
+ },
+ "A07:agent": {
+  "answer": "To configure the upload limits and allow JSON requests without a `Content-Type` header, you can use the following settings:\n\n### Upload Limits\n*   **Setting:** You use the `max_body_size` parameter.\n    *   Set `max_body_size=1024 * 1024` (1 MiB in bytes) when creating your `FastAPI` app.\n    *   Set `max_body_size=100 * 1024 * 1024` (100 MiB in bytes) in your `APIRouter`.\n*   **Status Code:** When a request exceeds these limits, the client receives a **413 Request Entity Too Large** status code.\n\n*(Source: \"Request Body Limits\")*\n\n### JSON without `Content-Type`\n*   **Setting:** To allow requests without a `Content-Type` header, set `strict_content_type=False` in your `FastAPI` app configuration.\n*   **Version:** This setting and behavior were added in **FastAPI 0.132.0**.\n\n*(Source: \"Strict Content-Type Checking\")*",
+  "stop_reason": "answered",
+  "steps": 1,
+  "model_calls": 2,
+  "searches": 2,
+  "cost_usd": "0.00147475",
+  "tokens_in": 4033,
+  "tokens_out": 311,
+  "titles_seen": [
+   "Custom Response - HTML, Stream, File, others",
+   "Custom Response Classes - File, HTML, Redirect, Streaming, etc.",
+   "Form Data",
+   "Handling Errors",
+   "Request Body Limits",
+   "Response Status Code",
+   "Strict Content-Type Checking"
+  ],
+  "path": [
+   {
+    "tool": "search_docs",
+    "arguments": {
+     "query": "app-wide upload limit MiB uploads router limit 100 MiB status code"
+    },
+    "ok": true
+   },
+   {
+    "tool": "search_docs",
+    "arguments": {
+     "query": "JSON without Content-Type header rejected setting FastAPI version"
+    },
+    "ok": true
+   }
+  ],
+  "ms": 17059,
+  "path_ok": true,
+  "verdict": "pass",
+  "reason": "The answer correctly identifies max_body_size for the upload limits, HTTP 413 for exceeding it, strict_content_type=False for allowing JSON without Content-Type, and FastAPI version 0.132.0."
+ },
+ "A07:rag": {
+  "titles_seen": [
+   "Request Body Limits",
+   "Strict Content-Type Checking"
+  ],
+  "searches": 1,
+  "answer": "To set an app-wide upload limit of 1 MiB and a 100 MiB limit on your uploads router, you use `max_body_size` [1]. When a request exceeds this limit, FastAPI returns an HTTP **413 Content Too Large** response [4].\n\nTo allow requests without a `Content-Type` header, you set `strict_content_type=False` [3]. This setting was added in FastAPI 0.132.0 [3].",
+  "model_calls": 1,
+  "cost_usd": "0.00052050",
+  "tokens_in": 1446,
+  "tokens_out": 106,
+  "ms": 2082,
+  "path_ok": true,
+  "verdict": "pass",
+  "reason": "The answer correctly covers all key points including max_body_size, the HTTP 413 status code, strict_content_type=False, and the FastAPI version 0.132.0."
+ },
+ "A08:agent": {
+  "answer": "Regarding your questions about FastAPI lifespans and sub-applications:\n\n### Do sub-applications run lifespan code?\nNo, the lifespan events (startup and shutdown) are **only executed for the main application**. They are not executed for mounted sub-applications.\n\n### What happens if I keep old-style startup and shutdown handlers?\nYou should not mix them. According to the documentation:\n\n*   If you provide a `lifespan` parameter to your `FastAPI` app, any `startup` and `shutdown` event handlers you have defined **will no longer be called**.\n*   It is an \"all or nothing\" situation: you either use the modern `lifespan` parameter approach or the old-style event handler approach, but not both. The recommended approach is to use the `lifespan` parameter.\n\nSource: *Lifespan Events* document.",
+  "stop_reason": "answered",
+  "steps": 1,
+  "model_calls": 2,
+  "searches": 1,
+  "cost_usd": "0.00093175",
+  "tokens_in": 2479,
+  "tokens_out": 208,
+  "titles_seen": [
+   "Lifespan Events",
+   "Sub Applications - Mounts"
+  ],
+  "path": [
+   {
+    "tool": "search_docs",
+    "arguments": {
+     "query": "FastAPI lifespan sub-application startup shutdown handlers"
+    },
+    "ok": true
+   }
+  ],
+  "ms": 2951,
+  "path_ok": true,
+  "verdict": "pass",
+  "reason": "The answer correctly states that sub-applications do not run lifespan code and that providing a lifespan parameter disables old-style startup and shutdown handlers, matching all key points."
+ },
+ "A08:rag": {
+  "titles_seen": [
+   "Lifespan Events",
+   "Sub Applications - Mounts"
+  ],
+  "searches": 1,
+  "answer": "Lifespan events are only executed for the main application, not for mounted sub-applications [2]. Regarding old-style event handlers, if you provide a `lifespan` parameter, `startup` and `shutdown` event handlers will no longer be called [3].",
+  "model_calls": 1,
+  "cost_usd": "0.00034900",
+  "tokens_in": 1060,
+  "tokens_out": 56,
+  "ms": 3672,
+  "path_ok": true,
+  "verdict": "pass",
+  "reason": "The answer correctly states both that lifespan events run only for the main app and not sub-apps, and that old-style event handlers are not called if a lifespan parameter is provided."
+ },
+ "A09:agent": {
+  "answer": "According to the document \"Request Body Limits,\" if you do not set a `max_body_size`, the default is `None`, which means FastAPI leaves the request body size **unlimited**.\n\nThe provided documentation does not contain information regarding a recommended size limit for WebSocket messages.",
+  "stop_reason": "answered",
+  "steps": 2,
+  "model_calls": 3,
+  "searches": 2,
+  "cost_usd": "0.00170275",
+  "tokens_in": 6187,
+  "tokens_out": 104,
+  "titles_seen": [
+   "Query Parameters and String Validations",
+   "Request Body Limits",
+   "WebSockets"
+  ],
+  "path": [
+   {
+    "tool": "search_docs",
+    "arguments": {
+     "query": "max_body_size FastAPI default WebSocket message limit recommendation"
+    },
+    "ok": true
+   },
+   {
+    "tool": "search_docs",
+    "arguments": {
+     "query": "FastAPI WebSocket message limit recommendation"
+    },
+    "ok": true
+   }
+  ],
+  "ms": 18430,
+  "path_ok": true,
+  "verdict": "pass",
+  "reason": "The answer correctly states that the default max_body_size is None (meaning unlimited / inherits from router or app) and correctly notes that the documentation does not provide a recommended size limit for WebSocket messages."
+ },
+ "A09:rag": {
+  "titles_seen": [
+   "Query Parameters and String Validations",
+   "Request Body Limits"
+  ],
+  "searches": 1,
+  "answer": "If you leave `max_body_size` at its default of `None`, FastAPI leaves the body size unlimited [1]. The provided documents do not contain information regarding a recommended message size limit for WebSocket messages.",
+  "model_calls": 1,
+  "cost_usd": "0.00045300",
+  "tokens_in": 1554,
+  "tokens_out": 43,
+  "ms": 3194,
+  "path_ok": false,
+  "verdict": "pass",
+  "reason": "The answer correctly identifies that the default max_body_size is None resulting in an unlimited body size (inheriting from router/app), and correctly states that the documents provide no recommended limit for WebSocket messages."
+ },
+ "A10:agent": {
+  "answer": "I reached the step limit before I could finish. Tool calls so far: search_docs, search_docs, search_docs, search_docs, search_docs, search_docs.",
+  "stop_reason": "step_limit",
+  "steps": 6,
+  "model_calls": 7,
+  "searches": 6,
+  "cost_usd": "0.00863400",
+  "tokens_in": 33270,
+  "tokens_out": 211,
+  "titles_seen": [
+   "2D Matryoshka Training for Information Retrieval",
+   "A Survey of Multimodal Retrieval-Augmented Generation",
+   "Engineering the RAG Stack: A Comprehensive Review of the Architecture and Trust Frameworks for Retrieval-Augmented Generation Systems",
+   "Granite Embedding Multilingual R2 Models",
+   "Matryoshka-Adaptor: Unsupervised and Supervised Tuning for Smaller Embedding Dimensions"
+  ],
+  "path": [
+   {
+    "tool": "search_docs",
+    "arguments": {
+     "query": "2D Matryoshka Training reproducibility study method beat models trained separately layer dimension setup generalise retrieval settings"
+    },
+    "ok": true
+   },
+   {
+    "tool": "search_docs",
+    "arguments": {
+     "query": "\"generalise\" retrieval settings \"2D Matryoshka\" reproducibility study"
+    },
+    "ok": true
+   },
+   {
+    "tool": "search_docs",
+    "arguments": {
+     "query": "\"generalise\" retrieval \"two settings\" \"2D Matryoshka\""
+    },
+    "ok": true
+   },
+   {
+    "tool": "search_docs",
+    "arguments": {
+     "query": "\"generalise to retrieval tasks\" \"two retrieval settings\""
+    },
+    "ok": true
+   },
+   {
+    "tool": "search_docs",
+    "arguments": {
+     "query": "\"generalise\" retrieval \"two settings\""
+    },
+    "ok": true
+   },
+   {
+    "tool": "search_docs",
+    "arguments": {
+     "query": "\"2D Matryoshka\" retrieval \"generalise\" \"two settings\""
+    },
+    "ok": true
+   }
+  ],
+  "ms": 24624,
+  "path_ok": true,
+  "verdict": "fail",
+  "reason": "The answer states that the step limit was reached and provides no information addressing the question."
+ },
+ "A10:rag": {
+  "titles_seen": [
+   "2D Matryoshka Training for Information Retrieval"
+  ],
+  "searches": 1,
+  "answer": "No, the study found that 2D Matryoshka training does not outperform models trained separately on specific sub-layer and sub-dimension setups [1]. The results generalized well to retrieval tasks in both supervised (MS-MARCO) and zero-shot (BEIR) settings [1].",
+  "model_calls": 1,
+  "cost_usd": "0.00064475",
+  "tokens_in": 2213,
+  "tokens_out": 61,
+  "ms": 2674,
+  "path_ok": true,
+  "verdict": "pass",
+  "reason": "The answer correctly states that the method did not outperform models trained separately, and accurately identifies the two retrieval settings as supervised (MS-MARCO) and zero-shot (BEIR). All key points are present and correct."
+ }
+}

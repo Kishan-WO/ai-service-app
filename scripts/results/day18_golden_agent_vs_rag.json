@@ -1,0 +1,1629 @@
+{
+ "N02:agent": {
+  "answer": "In Pydantic V2, the `anystr_strip_whitespace` config setting has been renamed to `str_strip_whitespace`.\n\nSource: Migration",
+  "stop_reason": "answered",
+  "steps": 1,
+  "model_calls": 2,
+  "searches": 1,
+  "cost_usd": "0.00081675",
+  "tokens_in": 2889,
+  "tokens_out": 63,
+  "titles_seen": [
+   "JSON",
+   "Migration",
+   "Mypy",
+   "Types"
+  ],
+  "path": [
+   {
+    "tool": "search_docs",
+    "arguments": {
+     "query": "anystr_strip_whitespace Pydantic V2 name change"
+    },
+    "ok": true
+   }
+  ],
+  "ms": 5048,
+  "verdict": "pass",
+  "reason": "The answer correctly identifies the new name of the config setting as str_strip_whitespace and contains no false statements."
+ },
+ "N02:rag": {
+  "titles_seen": [
+   "JSON",
+   "Migration"
+  ],
+  "searches": 1,
+  "answer": "The new name for `anystr_strip_whitespace` is `str_strip_whitespace` [1].",
+  "model_calls": 1,
+  "cost_usd": "0.00046200",
+  "tokens_in": 1704,
+  "tokens_out": 24,
+  "ms": 39768,
+  "verdict": "pass",
+  "reason": "The answer correctly identifies the new name as str_strip_whitespace and contains no false statements."
+ },
+ "Q1:agent": {
+  "answer": "Based on the \"Metadata and Docs URLs\" document, here are the FastAPI metadata fields for the API categorized by their type:\n\n### Fields that are Strings (`str`)\n*   **`title`**: The title of the API.\n*   **`summary`**: A short summary of the API.\n*   **`description`**: A short description of the API (supports Markdown).\n*   **`version`**: The version of your application.\n*   **`terms_of_service`**: A URL to the Terms of Service.\n\n### Fields that are Dictionaries (`dict`)\n*   **`contact`**: Contains contact information for the API (fields include `name`, `url`, and `email`).\n*   **`license_info`**: Contains license information for the API (fields include `name`, `identifier`, and `url`).\n\nAdditionally, the **`openapi_tags`** parameter used for grouping path operations accepts a list of dictionaries. Each dictionary within that list can contain string fields (`name`, `description`) and a nested dictionary field (`externalDocs`).",
+  "stop_reason": "answered",
+  "steps": 2,
+  "model_calls": 3,
+  "searches": 2,
+  "cost_usd": "0.00182375",
+  "tokens_in": 5663,
+  "tokens_out": 272,
+  "titles_seen": [
+   "Form Data",
+   "General - How To - Recipes",
+   "Metadata and Docs URLs",
+   "Pydantic Validation",
+   "Response Model - Return Type"
+  ],
+  "path": [
+   {
+    "tool": "search_docs",
+    "arguments": {
+     "query": "FastAPI metadata fields strings dictionaries"
+    },
+    "ok": true
+   },
+   {
+    "tool": "search_docs",
+    "arguments": {
+     "query": "FastAPI metadata fields dict dictionary contact license"
+    },
+    "ok": true
+   }
+  ],
+  "ms": 22604,
+  "verdict": "pass",
+  "reason": "The answer correctly identifies all the requested string and dictionary metadata fields according to the expected answer, without including any false statements."
+ },
+ "Q1:rag": {
+  "titles_seen": [
+   "Alternatives, Inspiration and Comparisons",
+   "Body - Multiple Parameters",
+   "Metadata and Docs URLs",
+   "Response Model - Return Type"
+  ],
+  "searches": 1,
+  "answer": "The `title`, `summary`, `description`, `version`, and `terms_of_service` fields are strings [1]. The `license_info` field is a dictionary [2].",
+  "model_calls": 1,
+  "cost_usd": "0.00047800",
+  "tokens_in": 1672,
+  "tokens_out": 40,
+  "ms": 5565,
+  "verdict": "fail",
+  "reason": "The answer misses the 'contact' field which is required as a dictionary according to the key points."
+ },
+ "Q2:agent": {
+  "answer": "Based on the \"Migration\" document, the table titled \"Deprecated and moved in Pydantic V2\" lists the following items that moved to `pydantic.deprecated`:\n\n| Pydantic V1 | Pydantic V2 |\n| :--- | :--- |\n| `pydantic.tools.schema_of` | `pydantic.deprecated.tools.schema_of` |\n| `pydantic.tools.parse_obj_as` | `pydantic.deprecated.tools.parse_obj_as` |\n| `pydantic.tools.schema_json_of` | `pydantic.deprecated.tools.schema_json_of` |\n| `pydantic.json.pydantic_encoder` | `pydantic.deprecated.json.pydantic_encoder` |\n| `pydantic.validate_arguments` | `pydantic.deprecated.decorator.validate_arguments` |\n| `pydantic.json.custom_pydantic_encoder` | `pydantic.deprecated.json.custom_pydantic_encoder` |\n| `pydantic.json.ENCODERS_BY_TYPE` | `pydantic.deprecated.json.ENCODERS_BY_TYPE` |\n| `pydantic.json.timedelta_isoformat` | `pydantic.deprecated.json.timedelta_isoformat` |\n\nThe provided documentation does not include a table of items moved specifically to `pydantic.v1`. However, the document \"Migrate from Pydantic v1 to Pydantic v2\" explains that `pydantic.v1` serves as a namespace provided within Pydantic V2 to allow users to continue accessing Pydantic V1 models and functionality during a gradual migration.\n\nSource: *Migration* (Document ID: `ff5bf44c-8e72-4770-a0e8-824d09bcfe87`), *Migrate from Pydantic v1 to Pydantic v2* (Document ID: `29b06de0-6242-4ff3-8295-406060e83870`).",
+  "stop_reason": "answered",
+  "steps": 1,
+  "model_calls": 2,
+  "searches": 1,
+  "cost_usd": "0.00152225",
+  "tokens_in": 2921,
+  "tokens_out": 528,
+  "titles_seen": [
+   "Migrate from Pydantic v1 to Pydantic v2",
+   "Migration"
+  ],
+  "path": [
+   {
+    "tool": "search_docs",
+    "arguments": {
+     "query": "Pydantic V2 migration table deprecated moved items pydantic.deprecated pydantic.v1"
+    },
+    "ok": true
+   }
+  ],
+  "ms": 32056,
+  "verdict": "fail",
+  "reason": "The answer fails to provide the 11 items that moved to pydantic.v1, claiming the documentation does not include them."
+ },
+ "Q2:rag": {
+  "titles_seen": [
+   "Migrate from Pydantic v1 to Pydantic v2",
+   "Migration"
+  ],
+  "searches": 1,
+  "answer": "The provided sources do not mention any items moving to `pydantic.v1`. The items listed in the migration table move to `pydantic.deprecated` namespaces [1].",
+  "model_calls": 1,
+  "cost_usd": "0.00047025",
+  "tokens_in": 1653,
+  "tokens_out": 38,
+  "ms": 2587,
+  "verdict": "fail",
+  "reason": "The answer fails because it states that no items moved to pydantic.v1, missing all 11 expected items and their correct classification."
+ },
+ "Q3:agent": {
+  "answer": "In FastAPI, you must declare **/users/me** before **/users/{user_id}**.\n\n### Why?\n\nFastAPI evaluates routes **in the order they are defined** (top to bottom).\n\nWhen a request comes in, FastAPI attempts to match the request path against the defined routes one by one. If you define `/users/{user_id}` first, FastAPI will treat the literal string \"me\" as a valid value for the path parameter `{user_id}`.\n\n*   **If `/users/{user_id}` is first:** A request to `/users/me` will be intercepted by the `{user_id}` route, and the code will try to treat \"me\" as the ID.\n*   **If `/users/me` is first:** FastAPI matches the static path \"me\" exactly. If the request is for anything else (e.g., `/users/123`), it will fail to match the first route and fall through to the second route, where \"123\" is correctly captured as the `user_id`.\n\n**Example:**\n\n```python\nfrom fastapi import FastAPI\n\napp = FastAPI()\n\n# Declare specific static routes first\n@app.get(\"/users/me\")\nasync def read_user_me():\n    return {\"user_id\": \"the current user\"}\n\n# Declare dynamic/parameterized routes after\n@app.get(\"/users/{user_id}\")\nasync def read_user(user_id: str):\n    return {\"user_id\": user_id}\n```",
+  "stop_reason": "answered",
+  "steps": 0,
+  "model_calls": 1,
+  "searches": 0,
+  "cost_usd": "0.00066225",
+  "tokens_in": 693,
+  "tokens_out": 326,
+  "titles_seen": [],
+  "path": [],
+  "ms": 9089,
+  "verdict": "pass",
+  "reason": "The answer correctly states that /users/me must be declared first and explains that routes are evaluated in order, preventing /users/{user_id} from capturing 'me' as the user_id."
+ },
+ "Q3:rag": {
+  "titles_seen": [
+   "Body - Multiple Parameters",
+   "Generating SDKs",
+   "Get Current User",
+   "OAuth2 scopes",
+   "Path Parameters"
+  ],
+  "searches": 1,
+  "answer": "You must declare the path for `/users/me` before the one for `/users/{user_id}` [1]. This is because path operations are evaluated in order; if `/users/{user_id}` is declared first, it would match `/users/me` and incorrectly treat `\"me\"` as the value for the `user_id` parameter [1].",
+  "model_calls": 1,
+  "cost_usd": "0.00049750",
+  "tokens_in": 1540,
+  "tokens_out": 75,
+  "ms": 4783,
+  "verdict": "pass",
+  "reason": "The answer includes both key points: it specifies that /users/me must be declared first, and explains that otherwise /users/{user_id} would match it and treat 'me' as the user_id due to the order of evaluation."
+ },
+ "Q4:agent": {
+  "answer": "According to the \"Background Tasks\" document, the `add_task()` method receives the following arguments:\n\n*   **A task function** to be run in the background.\n*   **Any sequence of arguments** that should be passed to the task function in order.\n*   **Any keyword arguments** that should be passed to the task function.",
+  "stop_reason": "answered",
+  "steps": 1,
+  "model_calls": 2,
+  "searches": 1,
+  "cost_usd": "0.00075775",
+  "tokens_in": 2455,
+  "tokens_out": 96,
+  "titles_seen": [
+   "Background Tasks",
+   "OpenTelemetry"
+  ],
+  "path": [
+   {
+    "tool": "search_docs",
+    "arguments": {
+     "query": "add_task method FastAPI BackgroundTasks arguments"
+    },
+    "ok": true
+   }
+  ],
+  "ms": 18313,
+  "verdict": "pass",
+  "reason": "The answer correctly identifies all key points: the task function, positional arguments in order, and keyword arguments, without containing any false statements."
+ },
+ "Q4:rag": {
+  "titles_seen": [
+   "Background Tasks"
+  ],
+  "searches": 1,
+  "answer": "The `.add_task()` method receives the following arguments: a task function to be run in the background, any sequence of arguments to be passed to that function, and any keyword arguments to be passed to that function [3].",
+  "model_calls": 1,
+  "cost_usd": "0.00034525",
+  "tokens_in": 1105,
+  "tokens_out": 46,
+  "ms": 3758,
+  "verdict": "pass",
+  "reason": "The answer correctly identifies the task function, positional arguments (referred to as a sequence of arguments), and keyword arguments passed to the method."
+ },
+ "Q5:agent": {
+  "answer": "In FastAPI, when you use `yield` in a dependency, the function acts as a generator. Here is how the execution flow works:\n\n### When does the code after `yield` run?\n\nThe code after the `yield` statement runs **after the request has been processed and the response has been sent to the client.**\n\nThis pattern is typically used for cleanup tasks, such as:\n*   Closing database connections.\n*   Cleaning up temporary files.\n*   Committing or rolling back transactions.\n\n### What happens if you put `yield` inside a `try` block?\n\nIf you place `yield` inside a `try...finally` block, it ensures that your cleanup code runs **regardless of whether the request succeeded or raised an exception.**\n\nThis is the recommended pattern for robust dependency management in FastAPI.\n\n#### Example Pattern:\n\n```python\nfrom fastapi import Depends\n\ndef get_db():\n    db = connect_to_database()\n    try:\n        yield db  # The dependency is injected into the route handler here\n    finally:\n        # This code is guaranteed to run after the response is sent,\n        # even if an exception occurred in the route handler.\n        db.close()\n```\n\n### Key behaviors to keep in mind:\n\n1.  **Response Handling:** Because the code after `yield` runs *after* the response is sent, you cannot modify the response body or headers from within the `finally` block or the code following the `yield`.\n2.  **Exception Handling:** If your route handler raises an exception, the exception will propagate up. Even if FastAPI catches it to generate an error response, the `finally` block in your dependency will still execute before the request lifecycle is fully complete.\n3.  **Dependencies with Dependencies:** If you have dependencies that depend on other dependencies (all using `yield`), they will be executed in a \"nested\" order (like a stack). The `finally` blocks will execute in the reverse order of the `yield` statements.",
+  "stop_reason": "answered",
+  "steps": 0,
+  "model_calls": 1,
+  "searches": 0,
+  "cost_usd": "0.00080775",
+  "tokens_in": 693,
+  "tokens_out": 423,
+  "titles_seen": [],
+  "path": [],
+  "ms": 3190,
+  "verdict": "pass",
+  "reason": "The answer correctly identifies that code after yield runs after the response is sent, and explains that using try/finally with yield ensures cleanup code runs when the dependency is used, addressing both key points."
+ },
+ "Q5:rag": {
+  "titles_seen": [
+   "Advanced Dependencies",
+   "Dependencies with yield"
+  ],
+  "searches": 1,
+  "answer": "In FastAPI 0.118.0 and later, the exit code after `yield` runs after the response is sent [1]. Before version 0.118.0, there was a period (starting in 0.106.0) where the exit code ran after the path operation function returned but before the response was sent [1], and prior to 0.106.0, it ran after the response was sent [2].\n\nIf you put `yield` inside a `try` block, you will receive any exception that was thrown in other dependencies or the path operation [5]. You can use `except` to catch these exceptions or `finally` to ensure exit steps are executed regardless of whether an exception occurred [5].",
+  "model_calls": 1,
+  "cost_usd": "0.00063725",
+  "tokens_in": 1595,
+  "tokens_out": 159,
+  "ms": 29850,
+  "verdict": "pass",
+  "reason": "The answer correctly states that the code after yield runs after the response (with historical context) and that putting yield inside a try block allows catching exceptions thrown while the dependency is used. Both key points are fully covered and correct."
+ },
+ "Q6:agent": {
+  "answer": "To enable Pydantic strict mode for specific use cases, you can use the following approaches based on the documentation:\n\n### For just one validation call\nYou can enable strict mode on a per-validation-call basis by passing `strict=True` to Pydantic's validation methods (such as `model_validate`, `validate_python`, or `validate_json`):\n\n```python\nfrom pydantic import BaseModel\n\nclass MyModel(BaseModel):\n    x: int\n\n# Validates in strict mode for this specific call\nMyModel.model_validate({'x': '123'}, strict=True)\n```\n\nThis works for Pydantic models as well as `TypeAdapter` validation calls.\n\n### For just one field\nYou can enable strict mode at the field level using the `Field` function or the `Annotated` pattern with `Strict` metadata:\n\n*   **Using `Field()`**: Set the `strict` parameter to `True`.\n    ```python\n    from pydantic import BaseModel, Field\n\n    class User(BaseModel):\n        name: str\n        age: int = Field(strict=True)  # Only this field is in strict mode\n    ```\n\n*   **Using `Annotated`**: You can use the `Strict` metadata class or convenience aliases like `StrictInt`.\n    ```python\n    from typing import Annotated\n    from pydantic import BaseModel, StrictInt\n\n    class User(BaseModel):\n        age: Annotated[int, StrictInt()]\n    ```\n\n**Note:** The validation parameter (`strict=True` passed to a method) takes priority over the field-level setting.\n\n*Source: Document \"Strict Mode\"*",
+  "stop_reason": "answered",
+  "steps": 1,
+  "model_calls": 2,
+  "searches": 1,
+  "cost_usd": "0.00132950",
+  "tokens_in": 3002,
+  "tokens_out": 386,
+  "titles_seen": [
+   "Fields",
+   "Strict Mode"
+  ],
+  "path": [
+   {
+    "tool": "search_docs",
+    "arguments": {
+     "query": "Pydantic strict mode single call single field"
+    },
+    "ok": true
+   }
+  ],
+  "ms": 33090,
+  "verdict": "pass",
+  "reason": "The answer correctly addresses both ways to enable strict mode: passing strict=True to the validation method for a single call, and using Field(strict=True) or Annotated for a single field."
+ },
+ "Q6:rag": {
+  "titles_seen": [
+   "Fields",
+   "Strict Mode",
+   "Why use Pydantic Validation?"
+  ],
+  "searches": 1,
+  "answer": "To turn on strict mode for a single validation call, you can use the `strict=True` parameter when calling validation methods like `model_validate()` on Pydantic models or `validate_python()` on type adapters [1][2].\n\nTo turn on strict mode for a single field, you set the `strict` parameter of the `Field()` function to `True` [3][5].",
+  "model_calls": 1,
+  "cost_usd": "0.00056100",
+  "tokens_in": 1746,
+  "tokens_out": 83,
+  "ms": 35247,
+  "verdict": "pass",
+  "reason": "The answer correctly covers both ways to enable strict mode: using strict=True on validation methods for a single call, and using Field(strict=True) for a single field."
+ },
+ "Q7:agent": {
+  "answer": "I reached the step limit before I could finish. Tool calls so far: search_docs, search_docs, search_docs, search_docs, search_docs, search_docs.",
+  "stop_reason": "step_limit",
+  "steps": 6,
+  "model_calls": 7,
+  "searches": 6,
+  "cost_usd": "0.00806772",
+  "tokens_in": 32978,
+  "tokens_out": 185,
+  "titles_seen": [
+   "A Survey of Multimodal Retrieval-Augmented Generation",
+   "AnglE-optimized Text Embeddings",
+   "Separate OpenAPI Schemas for Input and Output or Not",
+   "The Effect of Text Chunk Size on Retrieval-Augmented Generation Performance"
+  ],
+  "path": [
+   {
+    "tool": "search_docs",
+    "arguments": {
+     "query": "text chunk size RAG mathematics textbook narrative text"
+    },
+    "ok": true
+   },
+   {
+    "tool": "search_docs",
+    "arguments": {
+     "query": "\"narrative text\" chunking best performance"
+    },
+    "ok": true
+   },
+   {
+    "tool": "search_docs",
+    "arguments": {
+     "query": "\"narrative text\" chunking result"
+    },
+    "ok": true
+   },
+   {
+    "tool": "search_docs",
+    "arguments": {
+     "query": "\"Figure 5\" \"Figure 6\" \"narrative text\""
+    },
+    "ok": true
+   },
+   {
+    "tool": "search_docs",
+    "arguments": {
+     "query": "\"Figure 5\" \"narrative text\" \"highest\""
+    },
+    "ok": true
+   },
+   {
+    "tool": "search_docs",
+    "arguments": {
+     "query": "\"Figure 6\" \"narrative text\" \"best\""
+    },
+    "ok": true
+   }
+  ],
+  "ms": 54101,
+  "verdict": "fail",
+  "reason": "The answer failed to provide any of the key points because it stopped due to reaching a step limit."
+ },
+ "Q7:rag": {
+  "titles_seen": [
+   "The Effect of Text Chunk Size on Retrieval-Augmented Generation Performance"
+  ],
+  "searches": 1,
+  "answer": "For the mathematics textbook, paragraph-level chunking achieved the highest average retrieval score [1]. For the narrative text, sentence-level chunking significantly outperformed all other methods [1].",
+  "model_calls": 1,
+  "cost_usd": "0.00058925",
+  "tokens_in": 2135,
+  "tokens_out": 37,
+  "ms": 2896,
+  "verdict": "pass",
+  "reason": "The answer correctly identifies paragraph-level chunking as the best for the mathematics textbook and sentence-level for the narrative text, matching all key points without containing any false statements."
+ },
+ "Q8:agent": {
+  "answer": "Based on the training stage ablation results for the `granite-embedding-311m-multilingual-r2` model presented in Table 4 of the document \"Granite Embedding Multilingual R2 Models,\" the MTEB Code scores at the specified stages were:\n\n*   **After Contrastive Fine-tuning:** 53.5\n*   **After Knowledge Distillation:** 62.0\n\nSource: *Granite Embedding Multilingual R2 Models*",
+  "stop_reason": "answered",
+  "steps": 1,
+  "model_calls": 2,
+  "searches": 1,
+  "cost_usd": "0.00108775",
+  "tokens_in": 3493,
+  "tokens_out": 143,
+  "titles_seen": [
+   "Granite Embedding Multilingual R2 Models"
+  ],
+  "path": [
+   {
+    "tool": "search_docs",
+    "arguments": {
+     "query": "granite-embedding-311m-multilingual-r2 ablation MTEB Code score contrastive fine-tuning knowledge distillation"
+    },
+    "ok": true
+   }
+  ],
+  "ms": 7540,
+  "verdict": "pass",
+  "reason": "The answer correctly identifies both the MTEB Code score after contrastive fine-tuning (53.5) and after knowledge distillation (62.0), matching all key points without any false statements."
+ },
+ "Q8:rag": {
+  "titles_seen": [
+   "Granite Embedding Multilingual R2 Models"
+  ],
+  "searches": 1,
+  "answer": "In the training stage ablation for the granite-embedding-311m-multilingual-r2 model, the MTEB Code score was 53.5 after the contrastive fine-tuning stage and 62.0 after the knowledge distillation stage [1].",
+  "model_calls": 1,
+  "cost_usd": "0.00073725",
+  "tokens_in": 2607,
+  "tokens_out": 57,
+  "ms": 16912,
+  "verdict": "pass",
+  "reason": "The answer correctly states both key points: 53.5 after contrastive fine-tuning and 62.0 after knowledge distillation."
+ },
+ "Q9:agent": {
+  "answer": "The provided documents do not contain information detailing the four specific steps typically involved in heterogeneous catalysis.",
+  "stop_reason": "answered",
+  "steps": 2,
+  "model_calls": 3,
+  "searches": 2,
+  "cost_usd": "0.00155475",
+  "tokens_in": 5835,
+  "tokens_out": 64,
+  "titles_seen": [
+   "Chapter 12 Kinetics"
+  ],
+  "path": [
+   {
+    "tool": "search_docs",
+    "arguments": {
+     "query": "four steps of heterogeneous catalysis"
+    },
+    "ok": true
+   },
+   {
+    "tool": "search_docs",
+    "arguments": {
+     "query": "\"heterogeneous catalysis\" four steps OR 4 steps"
+    },
+    "ok": true
+   }
+  ],
+  "ms": 24085,
+  "verdict": "fail",
+  "reason": "The answer states that the information is not contained in the documents, failing to provide the key points."
+ },
+ "Q9:rag": {
+  "titles_seen": [
+   "Chapter 12 Kinetics"
+  ],
+  "searches": 1,
+  "answer": "Heterogeneous catalysis typically involves the following four processes:\n1. Adsorption of the reactant(s) onto the surface of the catalyst [1]\n2. Activation of the adsorbed reactant(s) [1]\n3. Reaction of the adsorbed reactant(s) [1]\n4. Desorption of product(s) from the surface of the catalyst [1]",
+  "model_calls": 1,
+  "cost_usd": "0.00063200",
+  "tokens_in": 2066,
+  "tokens_out": 77,
+  "ms": 1783,
+  "verdict": "pass",
+  "reason": "The answer contains all four required key points correctly stated without any false information."
+ },
+ "Q10:agent": {
+  "answer": "नहीं, प्रथम-कोटि (first-order) अभिक्रिया की अर्ध-आयु (half-life) अभिकारक की प्रारंभिक सांद्रता पर निर्भर **नहीं** करती है।\n\nप्रथम-कोटि अभिक्रिया के लिए अर्ध-आयु का सूत्र इस प्रकार है:\n\n$$t_{1/2} = \\frac{0.693}{k}$$\n\nयहाँ $k$ दर नियतांक (rate constant) है। जैसा कि आप इस सूत्र में देख सकते हैं, इसमें अभिकारक की सांद्रता (concentration) का कोई पद नहीं है, जिसका अर्थ है कि $t_{1/2}$ सांद्रता से स्वतंत्र है।",
+  "stop_reason": "answered",
+  "steps": 0,
+  "model_calls": 1,
+  "searches": 0,
+  "cost_usd": "0.00036575",
+  "tokens_in": 683,
+  "tokens_out": 130,
+  "titles_seen": [],
+  "path": [],
+  "ms": 12846,
+  "verdict": "pass",
+  "reason": "The answer correctly states in Hindi that the half-life of a first-order reaction does not depend on the reactant's concentration and includes all key points accurately."
+ },
+ "Q10:rag": {
+  "titles_seen": [
+   "Chapter 12 Kinetics"
+  ],
+  "searches": 1,
+  "answer": "नहीं, first-order reaction की half-life अभिकारक की सांद्रता (concentration) पर निर्भर नहीं करती है [1][4][5]।",
+  "model_calls": 1,
+  "cost_usd": "0.00058925",
+  "tokens_in": 2177,
+  "tokens_out": 30,
+  "ms": 3142,
+  "verdict": "pass",
+  "reason": "The answer correctly states in Hindi that the half-life of a first-order reaction does not depend on the reactant's concentration, matching all key points and the expected answer."
+ },
+ "X1:agent": {
+  "answer": "I ran out of time before I could finish. Tool calls so far: search_docs.",
+  "stop_reason": "time_limit",
+  "steps": 1,
+  "model_calls": 1,
+  "searches": 1,
+  "cost_usd": "0.00021200",
+  "tokens_in": 680,
+  "tokens_out": 28,
+  "titles_seen": [
+   "Migration",
+   "Models",
+   "Usage Errors",
+   "Visual Studio Code"
+  ],
+  "path": [
+   {
+    "tool": "search_docs",
+    "arguments": {
+     "query": "Pydantic \"class-not-fully-defined\" error"
+    },
+    "ok": true
+   }
+  ],
+  "ms": 60013,
+  "verdict": "fail",
+  "reason": "The answer does not provide any information regarding the Pydantic error and states that the user ran out of time."
+ },
+ "X1:rag": {
+  "titles_seen": [
+   "Models",
+   "Resolving Annotations",
+   "Usage Errors",
+   "Visual Studio Code"
+  ],
+  "searches": 1,
+  "answer": "The `class-not-fully-defined` error is raised when a type referenced in an annotation of a pydantic-validated type (such as a `BaseModel` subclass or a pydantic `dataclass`) is not defined [1]. This can occur when the referenced type has not been defined yet at the time of the class's creation [1][2].",
+  "model_calls": 1,
+  "cost_usd": "0.00056125",
+  "tokens_in": 1777,
+  "tokens_out": 78,
+  "ms": 12276,
+  "verdict": "pass",
+  "reason": "The answer correctly identifies that a type referenced in an annotation is not defined, meeting all key points without introducing false information."
+ },
+ "X2:agent": {
+  "answer": "The default value of `validate_by_name` in Pydantic's `ConfigDict` is `False`.\n\nThis information is sourced from the **Alias** documentation.",
+  "stop_reason": "answered",
+  "steps": 1,
+  "model_calls": 2,
+  "searches": 1,
+  "cost_usd": "0.00081525",
+  "tokens_in": 2865,
+  "tokens_out": 66,
+  "titles_seen": [
+   "Alias",
+   "Fields",
+   "Migration"
+  ],
+  "path": [
+   {
+    "tool": "search_docs",
+    "arguments": {
+     "query": "default value of validate_by_name in Pydantic ConfigDict"
+    },
+    "ok": true
+   }
+  ],
+  "ms": 13434,
+  "verdict": "pass",
+  "reason": "The answer correctly states that the default value is False and contains no false statements."
+ },
+ "X2:rag": {
+  "titles_seen": [
+   "Alias",
+   "Fields",
+   "Migration"
+  ],
+  "searches": 1,
+  "answer": "The default value of `validate_by_name` in Pydantic's `ConfigDict` is `False` [1].",
+  "model_calls": 1,
+  "cost_usd": "0.00048825",
+  "tokens_in": 1785,
+  "tokens_out": 28,
+  "ms": 1911,
+  "verdict": "pass",
+  "reason": "The answer correctly states that the default value of validate_by_name in Pydantic's ConfigDict is False, matching the expected answer and key point without containing any false statements."
+ },
+ "X3:agent": {
+  "answer": "According to the document \"Simple OAuth2 with Password and Bearer,\" the `OAuth2PasswordRequestForm` class dependency declares the following form fields:\n\n*   **`username`**\n*   **`password`**\n*   **`scope`**: An optional field (represented as a big string of space-separated strings).\n*   **`grant_type`**: An optional field.\n*   **`client_id`**: An optional field.\n*   **`client_secret`**: An optional field.",
+  "stop_reason": "answered",
+  "steps": 1,
+  "model_calls": 2,
+  "searches": 1,
+  "cost_usd": "0.00087975",
+  "tokens_in": 2727,
+  "tokens_out": 132,
+  "titles_seen": [
+   "Fields",
+   "Form Models",
+   "Simple OAuth2 with Password and Bearer"
+  ],
+  "path": [
+   {
+    "tool": "search_docs",
+    "arguments": {
+     "query": "OAuth2PasswordRequestForm fields"
+    },
+    "ok": true
+   }
+  ],
+  "ms": 3519,
+  "verdict": "pass",
+  "reason": "The answer correctly lists all the key points including username, password, and the optional fields scope, grant_type, client_id, and client_secret without any false statements."
+ },
+ "X3:rag": {
+  "titles_seen": [
+   "Form Data",
+   "Form Models",
+   "Simple OAuth2 with Password and Bearer"
+  ],
+  "searches": 1,
+  "answer": "`OAuth2PasswordRequestForm` declares the following form fields:\n\n*   `username` [1]\n*   `password` [1]\n*   An optional `scope` field (a big string of space-separated strings) [1][4]\n*   An optional `grant_type` [1]\n*   An optional `client_id` [1]\n*   An optional `client_secret` [1]",
+  "model_calls": 1,
+  "cost_usd": "0.00053075",
+  "tokens_in": 1559,
+  "tokens_out": 94,
+  "ms": 2555,
+  "verdict": "pass",
+  "reason": "The answer correctly lists all required key points: username, password, and optional scope, grant_type, client_id, and client_secret without any false statements."
+ },
+ "X4:agent": {
+  "answer": "According to the document \"Granite Embedding Multilingual R2 Models,\" the `granite-encoder-small-multilingual` model has 12 layers and a vector size of 384.",
+  "stop_reason": "answered",
+  "steps": 1,
+  "model_calls": 2,
+  "searches": 1,
+  "cost_usd": "0.00082950",
+  "tokens_in": 2904,
+  "tokens_out": 69,
+  "titles_seen": [
+   "Granite Embedding Multilingual R2 Models"
+  ],
+  "path": [
+   {
+    "tool": "search_docs",
+    "arguments": {
+     "query": "granite-encoder-small-multilingual layers vector size"
+    },
+    "ok": true
+   }
+  ],
+  "ms": 23157,
+  "verdict": "pass",
+  "reason": "The answer correctly states both key points: 12 layers and a vector size of 384, with no false or contradictory statements."
+ },
+ "X4:rag": {
+  "titles_seen": [
+   "Granite Embedding Multilingual R2 Models"
+  ],
+  "searches": 1,
+  "answer": "The granite-encoder-small-multilingual model has 12 layers and a vector size of 384 [2][3].",
+  "model_calls": 1,
+  "cost_usd": "0.00064700",
+  "tokens_in": 2414,
+  "tokens_out": 29,
+  "ms": 1900,
+  "verdict": "pass",
+  "reason": "The answer correctly identifies both key points: 12 layers and a vector size of 384, with no false or contradictory statements."
+ },
+ "X5:agent": {
+  "answer": "The Henderson-Hasselbalch equation relates the pH of a solution containing a mixture of a weak acid and its conjugate base to the $pK_a$ of the acid and the ratio of the concentrations of the conjugate base and the weak acid.\n\nMathematically, it is expressed as:\n\n$$pH = pK_a + \\log_{10} \\left( \\frac{[A^-]}{[HA]} \\right)$$\n\nWhere:\n*   **$pH$** is the acidity of the solution.\n*   **$pK_a$** is the acid dissociation constant of the weak acid.\n*   **$[A^-]$** is the concentration of the conjugate base.\n*   **$[HA]$** is the concentration of the weak acid.",
+  "stop_reason": "answered",
+  "steps": 0,
+  "model_calls": 1,
+  "searches": 0,
+  "cost_usd": "0.00040900",
+  "tokens_in": 676,
+  "tokens_out": 160,
+  "titles_seen": [],
+  "path": [],
+  "ms": 2154,
+  "verdict": "pass",
+  "reason": "The answer correctly relates the pH, the pKa (ionization constant of the weak acid), and the concentrations of the weak conjugate acid-base pair without any false statements."
+ },
+ "X5:rag": {
+  "titles_seen": [
+   "Chapter 14 Acid-Base Equilibria",
+   "Chapter 9 Gases"
+  ],
+  "searches": 1,
+  "answer": "The Henderson-Hasselbalch equation relates the pH, the ionization constant of a weak acid, and the concentrations of the weak conjugate acid-base pair in a buffered solution [2].",
+  "model_calls": 1,
+  "cost_usd": "0.00057375",
+  "tokens_in": 2067,
+  "tokens_out": 38,
+  "ms": 17226,
+  "verdict": "pass",
+  "reason": "The answer includes all the key points: pH, the ionization constant of the weak acid (pKa), and the concentrations of the weak conjugate acid-base pair, without any false statements."
+ },
+ "L1:agent": {
+  "answer": "To define a path parameter in FastAPI, you use the standard Python format string syntax (curly braces `{}`) within the path decorator (e.g., `@app.get(\"/items/{item_id}\")`). \n\nThe parameter name enclosed in the curly braces must match the name of the argument in your function definition. FastAPI will then automatically extract the value from the URL path and pass it to your function as that argument.\n\n### Example\n```python\nfrom fastapi import FastAPI\n\napp = FastAPI()\n\n# The path parameter is {item_id}\n@app.get(\"/items/{item_id}\")\nasync def read_item(item_id: int):\n    return {\"item_id\": item_id}\n```\n\n### Key details:\n*   **Type Declaration:** You should declare the type of the path parameter in your function (e.g., `item_id: int`). FastAPI will automatically perform **data conversion** and **validation** for you. If you pass a value that cannot be converted to the declared type, FastAPI will return a clear error response.\n*   **Automatic Documentation:** FastAPI uses these type hints to generate interactive API documentation (Swagger UI/ReDoc) automatically.\n*   **Order Matters:** Make sure your path operations are defined in the correct order. If you have a generic route like `/users/me` and another with a path parameter like `/users/{user_id}`, the `/users/me` route must be defined **before** the one with the path parameter so it is matched first.",
+  "stop_reason": "answered",
+  "steps": 0,
+  "model_calls": 1,
+  "searches": 0,
+  "cost_usd": "0.00064850",
+  "tokens_in": 674,
+  "tokens_out": 320,
+  "titles_seen": [],
+  "path": [],
+  "ms": 1609,
+  "verdict": "pass",
+  "reason": "The answer correctly includes both key points: using Python format string syntax in the path and having the parameter passed to the function as an argument with the same name."
+ },
+ "L1:rag": {
+  "titles_seen": [
+   "Background Tasks",
+   "Body - Multiple Parameters",
+   "Path Parameters",
+   "Request Body",
+   "Request Files"
+  ],
+  "searches": 1,
+  "answer": "I don't know based on the provided documents.",
+  "model_calls": 1,
+  "cost_usd": "0.00024100",
+  "tokens_in": 898,
+  "tokens_out": 11,
+  "ms": 1769,
+  "verdict": "fail",
+  "reason": "refused"
+ },
+ "L2:agent": {
+  "answer": "To validate request body fields using Pydantic, you typically define a model that inherits from `pydantic.BaseModel` and then use that model within your framework (most commonly FastAPI).\n\nHere is the standard approach:\n\n### 1. Define your Model\nCreate a class that inherits from `BaseModel`. You define your fields with type hints, and Pydantic will perform validation automatically. You can also use `Field` to add constraints (like minimum/maximum values, regex patterns, or descriptions).\n\n```python\nfrom pydantic import BaseModel, Field\n\nclass UserRequest(BaseModel):\n    username: str = Field(..., min_length=3, max_length=50)\n    age: int = Field(..., ge=18, le=100)\n    email: str  # Pydantic validates basic email format if imported from pydantic.networks\n```\n\n### 2. Use the Model in a Framework (e.g., FastAPI)\nIf you are using FastAPI, simply declare the model as a parameter in your path operation function. FastAPI will automatically parse the JSON request body, validate it against your model, and return a `422 Unprocessable Entity` error if the validation fails.\n\n```python\nfrom fastapi import FastAPI\n\napp = FastAPI()\n\n@app.post(\"/users/\")\nasync def create_user(user: UserRequest):\n    return {\"message\": \"User created\", \"data\": user}\n```\n\n### Key Validation Features\n*   **Type Enforcement:** If a user sends a string where an integer is expected, Pydantic will attempt to coerce the value (e.g., `\"25\"` to `25`) or raise an error if coercion is impossible.\n*   **Constraints:** Use `Field(...)` to enforce rules:\n    *   `min_length`/`max_length`: For strings.\n    *   `ge` (greater than or equal), `le` (less than or equal): For numbers.\n    *   `regex`: For custom string patterns.\n*   **Required vs. Optional:** Fields without a default value are **required**. Fields with a default value (e.g., `role: str = \"user\"`) are **optional**.\n\n### Advanced Validation\nIf you need logic that spans multiple fields (e.g., \"confirm password\" must match \"password\"), use `@model_validator`:\n\n```python\nfrom pydantic import model_validator\n\nclass UserCreate(BaseModel):\n    password: str\n    confirm_password: str\n\n    @model_validator(mode='after')\n    def check_passwords_match(self):\n        if self.password != self.confirm_password:\n            raise ValueError('passwords do not match')\n        return self\n```\n\nFor more complex, field-specific logic, you can use the `@field_validator` decorator on a specific field.",
+  "stop_reason": "answered",
+  "steps": 0,
+  "model_calls": 1,
+  "searches": 0,
+  "cost_usd": "0.00109900",
+  "tokens_in": 676,
+  "tokens_out": 620,
+  "titles_seen": [],
+  "path": [],
+  "ms": 2069,
+  "verdict": "pass",
+  "reason": "The answer correctly explains that request body fields are validated by declaring a Pydantic model and using Field for validation constraints, covering all key points without any false statements."
+ },
+ "L2:rag": {
+  "titles_seen": [
+   "Alias",
+   "Body - Fields",
+   "Body - Multiple Parameters",
+   "Migration"
+  ],
+  "searches": 1,
+  "answer": "You can declare validation and metadata inside Pydantic models using Pydantic's `Field` [1]. When validating data, you can enable population of attributes by attribute name, alias, or both using configurations such as `validate_by_alias` or `validate_by_name` in `ConfigDict` [4], or by using flags like `by_alias` and `by_name` on methods like `model_validate()` [5].",
+  "model_calls": 1,
+  "cost_usd": "0.00057400",
+  "tokens_in": 1726,
+  "tokens_out": 95,
+  "ms": 1691,
+  "verdict": "fail",
+  "reason": "The answer mentions using Field inside Pydantic models for validation, but fails to mention declaring the request body as a Pydantic model."
+ },
+ "L3:agent": {
+  "answer": "In FastAPI, **Dependency Injection** is a system that allows your code (specifically, your path operation functions) to declare the dependencies it requires to function. The FastAPI framework then automatically handles the process of providing or \"injecting\" those dependencies.\n\nKey aspects of this system include:\n\n*   **Functionality**: It allows you to define shared logic that is executed before your path operation function runs. FastAPI then automatically executes these dependencies and passes their results into your function.\n*   **Purpose**: This system is used to minimize code repetition. It is highly effective for tasks such as:\n    *   Sharing database connections.\n    *   Enforcing security, authentication, and role requirements.\n    *   Implementing shared business logic.\n*   **Hierarchy**: Dependencies can themselves have dependencies, creating a hierarchy or \"graph\" of dependencies that FastAPI manages automatically.\n*   **Integration**: The system supports automatic validation for parameters defined in dependencies and can augment path operation constraints and automatic documentation. It is designed to be highly compatible with various databases, external APIs, and authentication systems.\n\nOther terms often used for this concept include components, resources, services, or providers.\n\n*Sources: \"Dependencies\", \"Features\"*",
+  "stop_reason": "answered",
+  "steps": 1,
+  "model_calls": 2,
+  "searches": 1,
+  "cost_usd": "0.00098900",
+  "tokens_in": 2342,
+  "tokens_out": 269,
+  "titles_seen": [
+   "Dependencies",
+   "Features"
+  ],
+  "path": [
+   {
+    "tool": "search_docs",
+    "arguments": {
+     "query": "what is dependency injection in FastAPI"
+    },
+    "ok": true
+   }
+  ],
+  "ms": 3289,
+  "verdict": "pass",
+  "reason": "The answer correctly includes all key points, stating that code declares what it needs and FastAPI provides it, with no false or contradictory statements."
+ },
+ "L3:rag": {
+  "titles_seen": [
+   "Dependencies",
+   "Features"
+  ],
+  "searches": 1,
+  "answer": "Dependency Injection in FastAPI is a system that allows your code, specifically path operation functions, to declare requirements known as \"dependencies\" [1]. FastAPI then takes care of providing these dependencies by executing them and injecting the results before your path operation function runs [1][2]. This system is used for shared logic, sharing database connections, enforcing security, and authentication [1]. It is also referred to as resources, providers, services, injectables, or components [2][3][4].",
+  "model_calls": 1,
+  "cost_usd": "0.00039750",
+  "tokens_in": 1002,
+  "tokens_out": 98,
+  "ms": 3667,
+  "verdict": "pass",
+  "reason": "The answer correctly captures all key points, stating that the code declares what it needs and FastAPI provides them, without containing any false statements."
+ },
+ "L4:agent": {
+  "answer": "To return a streaming response from a FastAPI route, you use the **`StreamingResponse`** class from `fastapi.responses`.\n\nYou provide `StreamingResponse` with an asynchronous generator (or a standard iterator) that yields chunks of data.\n\n### Basic Example\n\nHere is how to stream a simple text sequence:\n\n```python\nfrom fastapi import FastAPI\nfrom fastapi.responses import StreamingResponse\nimport asyncio\n\napp = FastAPI()\n\nasync def generate_data():\n    for i in range(10):\n        yield f\"Line {i}\\n\"\n        await asyncio.sleep(1)  # Simulate delay\n\n@app.get(\"/stream\")\nasync def stream():\n    return StreamingResponse(generate_data(), media_type=\"text/plain\")\n```\n\n### Key Concepts\n\n1.  **`StreamingResponse`**: This class is designed to send the response body piece-by-piece rather than waiting for the entire function to finish.\n2.  **`yield`**: Inside your generator function, use `yield` to push each chunk of data to the client.\n3.  **`media_type`**: It is important to set the appropriate `media_type` (e.g., `text/event-stream` for Server-Sent Events (SSE), `text/csv`, etc.) so the client knows how to handle the incoming data.\n4.  **Async Generators**: Using `async def` with `yield` is recommended, especially if you are performing I/O operations (like reading from a database or an external API) inside the loop, as it avoids blocking the event loop.\n\n### Common Use Cases\n\n*   **Server-Sent Events (SSE)**: Set `media_type=\"text/event-stream\"`. The client will listen for events pushed by the server.\n*   **Large File Downloads**: If you are reading a large file, you can `yield` chunks of bytes (e.g., `file.read(1024 * 1024)`).\n*   **Real-time logs/updates**: Streaming output from a background task or process.\n\n### Important Considerations\n*   **Client Timeouts**: Depending on your server deployment (e.g., Gunicorn, Uvicorn, Nginx), ensure your timeouts are configured correctly so the connection isn't closed if the stream is slow.\n*   **Cleanup**: If you need to handle closing resources (like closing a file or a database connection) after the stream ends, you can use a `try...finally` block inside your generator.",
+  "stop_reason": "answered",
+  "steps": 0,
+  "model_calls": 1,
+  "searches": 0,
+  "cost_usd": "0.00098200",
+  "tokens_in": 676,
+  "tokens_out": 542,
+  "titles_seen": [],
+  "path": [],
+  "ms": 2132,
+  "verdict": "pass",
+  "reason": "The answer correctly mentions using StreamingResponse and yielding chunks of data, successfully meeting all key points."
+ },
+ "L4:rag": {
+  "titles_seen": [
+   "Advanced Dependencies",
+   "Custom Response - HTML, Stream, File, others",
+   "Custom Response Classes - File, HTML, Redirect, Streaming, etc.",
+   "Return a Response Directly",
+   "Stream Data"
+  ],
+  "searches": 1,
+  "answer": "You can return a `StreamingResponse` by creating an instance of it and returning it directly from your path operation [2]. Because FastAPI will not attempt to convert or serialize the data when using a `StreamingResponse`, you have the freedom and responsibility to encode the data bytes exactly as you need them sent [5]. Additionally, you can declare the `StreamingResponse` class in the path operation decorator using the `response_class` parameter [1].",
+  "model_calls": 1,
+  "cost_usd": "0.00046625",
+  "tokens_in": 1325,
+  "tokens_out": 90,
+  "ms": 1986,
+  "verdict": "fail",
+  "reason": "The answer mentions using the response_class parameter for StreamingResponse, but it fails to mention using yield to send each chunk of data."
+ },
+ "L5:agent": {
+  "answer": "To write an asynchronous endpoint in FastAPI, you simply define your path operation function using the `async def` syntax.\n\nHere is a basic example:\n\n```python\nfrom fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/\")\nasync def read_root():\n    # You can await asynchronous operations here, \n    # such as database queries or HTTP requests\n    return {\"message\": \"Hello World\"}\n```\n\n### Key Points:\n*   **`async def`**: By declaring your function with `async def`, you tell FastAPI that it should handle the function as a coroutine. \n*   **Performance**: Using `async def` allows FastAPI to handle other incoming requests while your code is waiting for an I/O operation (like a database query or an external API call) to complete.\n*   **Standard functions**: If your code performs blocking, CPU-intensive operations that do not have asynchronous libraries available, you can still use a standard `def` (without `async`). FastAPI will run these in a separate thread pool so they don't block the main event loop. \n\nFor more advanced use cases or specific implementation details, you can consult the official [FastAPI documentation on `async` and `await`](https://fastapi.tiangolo.com/async/).",
+  "stop_reason": "answered",
+  "steps": 0,
+  "model_calls": 1,
+  "searches": 0,
+  "cost_usd": "0.00057350",
+  "tokens_in": 674,
+  "tokens_out": 270,
+  "titles_seen": [],
+  "path": [],
+  "ms": 2135,
+  "verdict": "pass",
+  "reason": "The answer correctly covers both key points: it explains that path operation functions are declared with async def, and mentions the use of await for asynchronous operations."
+ },
+ "L5:rag": {
+  "titles_seen": [
+   "Async Tests",
+   "Concurrency and async / await",
+   "Dependencies",
+   "FastAPI",
+   "Using Dataclasses"
+  ],
+  "searches": 1,
+  "answer": "To write an async endpoint in FastAPI, you use the `async def` syntax when defining your path operation function [1]. You can combine `def` and `async def` as needed within your application [4][5].",
+  "model_calls": 1,
+  "cost_usd": "0.00039775",
+  "tokens_in": 1315,
+  "tokens_out": 46,
+  "ms": 1723,
+  "verdict": "fail",
+  "reason": "The answer mentions declaring the path operation function with async def, but it fails to mention that 'await' can only be used inside functions created with async def."
+ },
+ "L6:agent": {
+  "answer": "I ran out of time before I could finish. Tool calls so far: search_docs, search_docs.",
+  "stop_reason": "time_limit",
+  "steps": 2,
+  "model_calls": 2,
+  "searches": 2,
+  "cost_usd": "0.00067975",
+  "tokens_in": 2461,
+  "tokens_out": 43,
+  "titles_seen": [
+   "Advanced Middleware",
+   "Frontend",
+   "Including WSGI - Flask, Django, others",
+   "Middleware"
+  ],
+  "path": [
+   {
+    "tool": "search_docs",
+    "arguments": {
+     "query": "add middleware FastAPI"
+    },
+    "ok": true
+   },
+   {
+    "tool": "search_docs",
+    "arguments": {
+     "query": "how to use app.add_middleware in FastAPI"
+    },
+    "ok": true
+   }
+  ],
+  "ms": 60011,
+  "verdict": "fail",
+  "reason": "The answer does not provide any of the key points and states that the user ran out of time."
+ },
+ "L6:rag": {
+  "titles_seen": [
+   "Advanced Middleware",
+   "CORS (Cross-Origin Resource Sharing)",
+   "Frontend",
+   "Global Dependencies",
+   "Middleware"
+  ],
+  "searches": 1,
+  "answer": "You can add middleware to a **FastAPI** application using `app.add_middleware()`, which takes the middleware class as the first argument and any additional arguments required [2]. Additionally, you can use `CORSMiddleware` by importing it, defining allowed origins, and adding it as a middleware to your application [5].",
+  "model_calls": 1,
+  "cost_usd": "0.00042175",
+  "tokens_in": 1279,
+  "tokens_out": 68,
+  "ms": 2553,
+  "verdict": "pass",
+  "reason": "The answer correctly identifies app.add_middleware() and states that the middleware class is the first argument, fulfilling all key points without containing any false statements."
+ },
+ "L7:agent": {
+  "answer": "Pydantic handles field validation errors primarily through the `ValidationError` exception. When validation fails—whether due to standard field constraints or custom logic—Pydantic collects these errors and raises a `ValidationError` containing details about what went wrong.\n\nBased on the documentation, here are the key aspects of how Pydantic handles these errors:\n\n### 1. Raising Validation Errors\nWhen writing custom validators (using decorators like `@field_validator`), you can trigger a validation error by raising one of the following:\n*   **`ValueError`**: The most common way to raise a standard validation error.\n*   **`AssertionError`**: Useful for simple checks, though note that these may be skipped if Python is run with optimization flags (`-O`).\n*   **`PydanticCustomError`**: A more verbose option from `pydantic_core` that offers greater flexibility in defining the error structure.\n\n### 2. Catching and Inspecting Errors\nWhen a `ValidationError` is raised, you can catch it to inspect the errors. The exception object provides methods to access the error details:\n*   **`exc.errors()`**: Returns a list of error dictionaries containing information about each failure, such as the specific field name, the error type (e.g., `int_parsing`, `greater_than`), and the input value that caused the issue.\n*   **String representation**: Printing the `ValidationError` object provides a human-readable summary of the errors that occurred.\n\n### 3. Special Error Scenarios\n*   **Default Value Validation**: By default, Pydantic does not validate default values. You can enable this behavior using the `validate_default=True` parameter within `Field` or via the model's `ConfigDict`. If validation of a default value fails, it will raise a `ValidationError` just like any other input.\n*   **Default Factory Errors**: If a `default_factory` depends on previously validated fields and those earlier validations fail, Pydantic may raise a `default_factory_not_called` error, indicating that the dependency could not be fulfilled.\n\nSources:\n*   *Validators*\n*   *Fields*\n*   *Validation Errors*",
+  "stop_reason": "answered",
+  "steps": 1,
+  "model_calls": 2,
+  "searches": 1,
+  "cost_usd": "0.00144050",
+  "tokens_in": 2864,
+  "tokens_out": 483,
+  "titles_seen": [
+   "Fields",
+   "Usage Errors",
+   "Validation Errors",
+   "Validators"
+  ],
+  "path": [
+   {
+    "tool": "search_docs",
+    "arguments": {
+     "query": "Pydantic field validation errors"
+    },
+    "ok": true
+   }
+  ],
+  "ms": 3479,
+  "verdict": "pass",
+  "reason": "The answer correctly identifies that Pydantic raises a ValidationError when it finds an error, and notes that it collects the errors into one exception."
+ },
+ "L7:rag": {
+  "titles_seen": [
+   "Experimental Features",
+   "Models",
+   "Unions",
+   "Validators"
+  ],
+  "searches": 1,
+  "answer": "Pydantic raises a `ValidationError` exception whenever it finds an error in the data it is validating [2]. A single exception is raised regardless of the number of errors found, and this validation error contains information about all the errors and how they occurred [2]. Field order is preserved in these validation errors [4]. When validating, fields are validated in order [4]. In the case of partial validation, Pydantic will ignore all errors in the last element of the input data to avoid breaking validation due to incomplete inputs [5].",
+  "model_calls": 1,
+  "cost_usd": "0.00064100",
+  "tokens_in": 1916,
+  "tokens_out": 108,
+  "ms": 2416,
+  "verdict": "pass",
+  "reason": "The answer correctly states that Pydantic raises a ValidationError and that a single exception holds information about all errors, while also mentioning extra details that do not contradict the expected answer."
+ },
+ "L8:agent": {
+  "answer": "In Python, **Pydantic** is a library used for data validation and settings management. A `BaseModel` is the core building block of Pydantic.\n\nWhen you create a class that inherits from `pydantic.BaseModel`, you are defining a **data schema**. Pydantic uses type hints to ensure that the data you provide matches the types you specified. If the data is invalid, Pydantic raises a clear error.\n\n### How to use a Pydantic BaseModel\n\n#### 1. Installation\nIf you haven't already, install Pydantic:\n```bash\npip install pydantic\n```\n\n#### 2. Defining a Model\nYou define a class and inherit from `BaseModel`, then declare your fields using standard Python type hints.\n\n```python\nfrom pydantic import BaseModel\n\nclass User(BaseModel):\n    id: int\n    username: str\n    email: str\n    is_active: bool = True  # Field with a default value\n```\n\n#### 3. Using the Model\nOnce the class is defined, you can create instances of it. Pydantic will validate the data immediately upon instantiation.\n\n```python\n# Valid data\nuser = User(id=1, username=\"johndoe\", email=\"john@example.com\")\nprint(user)\n# Output: id=1 username='johndoe' email='john@example.com' is_active=True\n\n# Invalid data (this will raise a ValidationError)\ntry:\n    user = User(id=\"not-an-int\", username=\"johndoe\", email=\"john@example.com\")\nexcept Exception as e:\n    print(e)\n```\n\n### Key Features of `BaseModel`\n*   **Validation:** It automatically converts input data into the specified types (e.g., if you pass a string `\"123\"` to an `int` field, it will try to cast it to `123`).\n*   **Data Serialization:** You can easily convert your model to a dictionary or JSON using `.model_dump()` or `.model_dump_json()`.\n*   **IDE Support:** Because you are using standard Python type hints, you get excellent autocompletion and type-checking support in editors like VS Code or PyCharm.\n*   **Flexibility:** You can add custom validators, define complex nested models, and configure how the model behaves (e.g., ignoring extra fields).\n\n### When to use it?\n`BaseModel` is perfect for:\n*   **API Development:** Validating request bodies in frameworks like FastAPI (which is built on Pydantic).\n*   **Configuration:** Loading settings from environment variables or `.env` files.\n*   **Data Parsing:** Cleaning up raw data coming from databases, CSVs, or JSON files.",
+  "stop_reason": "answered",
+  "steps": 0,
+  "model_calls": 1,
+  "searches": 0,
+  "cost_usd": "0.00107550",
+  "tokens_in": 678,
+  "tokens_out": 604,
+  "titles_seen": [],
+  "path": [],
+  "ms": 1915,
+  "verdict": "pass",
+  "reason": "The answer correctly explains that a Pydantic BaseModel is a class that inherits from BaseModel, uses annotated attributes/type hints for fields, and validates the passed data against those types."
+ },
+ "L8:rag": {
+  "titles_seen": [
+   "Architecture",
+   "Config",
+   "Models",
+   "Type Adapter",
+   "Visual Studio Code"
+  ],
+  "searches": 1,
+  "answer": "A Pydantic `BaseModel` is a class used to define models based on existing Python typing constructs [1]. Models support various configuration values, which can be defined either by using the `model_config` class attribute (which accepts a `ConfigDict` or a plain dictionary) or by using class arguments [1][3][5].\n\nTo use a `BaseModel`:\n\n*   **Define the model:** Create a class that inherits from `BaseModel` and define fields using Python type hints [1]. Fields can be required or have default values, and can be customized using the `Field()` function [1].\n*   **Instantiate the model:** You can create an instance of the model by passing data to the class constructor [1].\n*   **Validate and serialize:** Validation and serialization occur at the instance level [4]. You can use the `model_validate` method to validate data [4] and the `model_dump` method to serialize the model [4].\n\nAdditionally, static type checkers better recognize class arguments for configuration, such as `frozen=True`, which prevents instance mutation [3][5].",
+  "model_calls": 1,
+  "cost_usd": "0.00081500",
+  "tokens_in": 1856,
+  "tokens_out": 234,
+  "ms": 2776,
+  "verdict": "pass",
+  "reason": "The answer correctly covers all the key points: it mentions inheriting from BaseModel, defining fields as annotated attributes/type hints, and validating passed data to the field types."
+ },
+ "L9:agent": {
+  "answer": "In Pydantic v2, you use the `@computed_field` decorator to define properties that should be included in the model's serialized output (e.g., when calling `.model_dump()` or `.model_dump_json()`).\n\nHere is how to use it:\n\n### Basic Example\nYou decorate a standard Python `@property` with `@computed_field`.\n\n```python\nfrom pydantic import BaseModel, computed_field\n\nclass Rectangle(BaseModel):\n    width: float\n    height: float\n\n    @computed_field\n    @property\n    def area(self) -> float:\n        return self.width * self.height\n\nrect = Rectangle(width=10, height=5)\n\n# 'area' is included in the dictionary output\nprint(rect.model_dump())\n# Output: {'width': 10.0, 'height': 5.0, 'area': 50.0}\n```\n\n### Key Things to Know:\n\n1.  **Serialization:** By default, computed fields are included when you export the model. You can control this using the `when_used` argument if you only want the field to appear under specific conditions (e.g., `when_used='json'` or `when_used='always'`).\n2.  **Validation:** Computed fields are **not** validated by Pydantic during instantiation because they are calculated from other fields rather than being provided as input.\n3.  **Return Type:** Pydantic uses the return type annotation of the function to determine how to serialize the result of the computed field.\n4.  **Alias:** You can provide an `alias` argument to the decorator if you want the field to have a different name in the serialized output:\n    ```python\n    @computed_field(alias=\"total_area\")\n    @property\n    def area(self) -> float:\n        return self.width * self.height\n    ```\n\n### When to use it?\nUse `@computed_field` when you have a piece of data that is derived from your model's fields, but you want that data to appear in your JSON output as if it were a standard field in your schema.",
+  "stop_reason": "answered",
+  "steps": 0,
+  "model_calls": 1,
+  "searches": 0,
+  "cost_usd": "0.00087575",
+  "tokens_in": 677,
+  "tokens_out": 471,
+  "titles_seen": [],
+  "path": [],
+  "ms": 1882,
+  "verdict": "pass",
+  "reason": "The answer correctly explains the use of the @computed_field decorator on a property and mentions that it is included in serialization, covering all key points without any false statements."
+ },
+ "L9:rag": {
+  "titles_seen": [
+   "Fields",
+   "Migration",
+   "Models"
+  ],
+  "searches": 1,
+  "answer": "To use a computed field, you apply the `@computed_field` decorator to a method [1][2]. While it will implicitly convert the method to a `@property` if not specified, it is preferable to explicitly include the `@property` decorator for type checking purposes [1].\n\nComputed fields can be used to include properties or cached properties when serializing a model or dataclass, and they will be included in the JSON schema in serialization mode [2]. You can also mark these fields as deprecated by using the `@deprecated` decorator [1]. \n\nAdditionally, computed fields can be conditionally excluded from serialization output using the `exclude_if` parameter of the `@computed_field` decorator [2]. Note that Pydantic does not perform validation or cache invalidation logic on the wrapped property [2].",
+  "model_calls": 1,
+  "cost_usd": "0.00072025",
+  "tokens_in": 1897,
+  "tokens_out": 164,
+  "ms": 2359,
+  "verdict": "pass",
+  "reason": "The answer correctly identifies the use of the @computed_field decorator on properties and mentions that they are included in serialization, satisfying all key points without contradicting the expected answer."
+ },
+ "L10:agent": {
+  "answer": "To configure Pydantic settings from environment variables, you can use the `pydantic-settings` library. Here is the process as outlined in the documentation:\n\n1.  **Use `BaseSettings`**: Import `BaseSettings` from `pydantic_settings` and create a subclass, similar to how you define a standard Pydantic model. Define your configuration fields with type annotations and default values as needed.\n2.  **Automatic Loading**: When you create an instance of your `BaseSettings` class, Pydantic will automatically read the corresponding environment variables. \n3.  **Case-Insensitivity**: Pydantic reads environment variables in a case-insensitive manner. For example, an environment variable named `APP_NAME` will automatically be mapped to an attribute named `app_name` in your class.\n4.  **Validation**: Pydantic will validate the values loaded from the environment variables against the type annotations you provided. If a value does not match the expected type, it will raise a `ValidationError`.\n\nAdditionally, if you prefer to manage your settings in a file (such as a `.env` file), Pydantic supports loading these automatically as well.\n\nFor further details and advanced configuration, you can refer to the official [Pydantic Settings documentation](https://github.com/pydantic/pydantic-settings).\n\n**Sources:**\n*   *Settings Management*\n*   *Settings and Environment Variables*",
+  "stop_reason": "answered",
+  "steps": 1,
+  "model_calls": 2,
+  "searches": 1,
+  "cost_usd": "0.00111425",
+  "tokens_in": 2507,
+  "tokens_out": 325,
+  "titles_seen": [
+   "Settings Management",
+   "Settings and Environment Variables"
+  ],
+  "path": [
+   {
+    "tool": "search_docs",
+    "arguments": {
+     "query": "Pydantic settings environment variables"
+    },
+    "ok": true
+   }
+  ],
+  "ms": 3051,
+  "verdict": "pass",
+  "reason": "The answer correctly explains that you need to subclass BaseSettings and that creating an instance reads environment variables case-insensitively, fulfilling all key points without any false statements."
+ },
+ "L10:rag": {
+  "titles_seen": [
+   "Settings Management",
+   "Settings and Environment Variables"
+  ],
+  "searches": 1,
+  "answer": "To configure Pydantic settings from environment variables, you should import `BaseSettings` from Pydantic and create a sub-class, declaring your class attributes with type annotations [4]. When you create an instance of this `Settings` class, Pydantic will read environment variables in a case-insensitive way—for example, an upper-case `APP_NAME` will be read for an attribute named `app_name`—and then validate and convert the data into the declared types [4]. You can also use `Pydantic Settings` to load settings from environment variables or secrets files [2]. Additionally, you can use `.env` files to manage these settings by adding the `python-dotenv` library to your project [1].",
+  "model_calls": 1,
+  "cost_usd": "0.00053075",
+  "tokens_in": 1205,
+  "tokens_out": 153,
+  "ms": 1939,
+  "verdict": "pass",
+  "reason": "The answer correctly covers subclassing BaseSettings and mentions that creating an instance reads environment variables case-insensitively, fulfilling all key points without any false statements."
+ },
+ "L11:agent": {
+  "answer": "Retrieval-Augmented Generation (RAG) is an AI framework that improves the accuracy and reliability of large language models (LLMs) by connecting them to external, authoritative data sources rather than relying solely on the information the model was trained on.\n\n### How RAG Works\nInstead of asking an LLM to generate an answer based only on its internal \"memory\" (the data it processed during its original training phase), the RAG process typically follows these three steps:\n\n1.  **Retrieval:** When a user asks a question, the system searches a specified set of trusted documents or databases for relevant information.\n2.  **Augmentation:** The system takes the retrieved information and combines it with the user's original prompt.\n3.  **Generation:** The LLM uses this provided, context-rich information to generate a grounded and accurate response.\n\n---\n\n### Why RAG Reduces Hallucinations\n\"Hallucinations\" occur when an LLM confidently produces false information, often because its training data is outdated, incomplete, or the model is attempting to fill in knowledge gaps. RAG reduces these errors in several ways:\n\n*   **Grounding in Reality:** By forcing the model to generate an answer based on specific, provided documents, RAG constrains the model to stick to the facts present in that source material. It acts as an \"open-book exam\" for the AI.\n*   **Access to Up-to-Date Information:** LLMs have a \"knowledge cutoff date\" based on when their training finished. RAG allows the system to access real-time data, ensuring answers are based on the latest facts rather than stale training data.\n*   **Transparency and Verification:** Because the system retrieves specific documents, it can provide citations or links to the sources used to generate the answer. This allows users to verify the information independently, which helps identify and catch any potential errors.\n*   **Reduced Reliance on Internal Probabilities:** LLMs work by predicting the most likely next word in a sequence. Without RAG, the model might \"guess\" the next word based on patterns in its training data, even if the fact is wrong. With RAG, the model is guided by the context of the retrieved documents, significantly lowering the chance of it wandering into incorrect territory.",
+  "stop_reason": "answered",
+  "steps": 0,
+  "model_calls": 1,
+  "searches": 0,
+  "cost_usd": "0.00087725",
+  "tokens_in": 677,
+  "tokens_out": 472,
+  "titles_seen": [],
+  "path": [],
+  "ms": 3471,
+  "verdict": "pass",
+  "reason": "The answer correctly explains retrieval-augmented generation as using external information at answer time and states that it reduces hallucinations by grounding the model in external knowledge."
+ },
+ "L11:rag": {
+  "titles_seen": [
+   "A Survey of Multimodal Retrieval-Augmented Generation"
+  ],
+  "searches": 1,
+  "answer": "Retrieval-Augmented Generation (RAG) is a two-step process involving retrieval and generation [1]. In the retrieval step, the system quickly locates relevant knowledge that is semantically similar to a query from a large-scale document collection [1]. In the generation step, the retrieved document chunks are combined with the query to form an augmented input, providing the large language model (LLM) with context that includes external knowledge [1]. \n\nRAG reduces hallucinations by grounding generated responses in factual, external information rather than relying solely on static, pre-trained knowledge [1]. By referencing this retrieved knowledge, the system ensures that responses are accurate and context-relevant [1].",
+  "model_calls": 1,
+  "cost_usd": "0.00071700",
+  "tokens_in": 2034,
+  "tokens_out": 139,
+  "ms": 2553,
+  "verdict": "pass",
+  "reason": "The answer correctly explains that RAG uses external information at answer time and that this external knowledge is what reduces hallucinations, matching all key points without any false statements."
+ },
+ "L12:agent": {
+  "answer": "In Retrieval-Augmented Generation (RAG), the size of the text chunks—often called the \"chunk size\"—is a critical factor that directly influences the quality of the model's output. There is no single \"perfect\" size; instead, it is a balancing act between context, noise, and semantic density.\n\nHere is how chunk size affects the RAG process:\n\n### 1. Small Chunk Sizes\n*   **Precision:** Smaller chunks are more precise. They allow the embedding model to represent the specific meaning of a narrow concept accurately.\n*   **Reduced Noise:** There is less \"irrelevant information\" packed into the chunk, which helps the LLM focus on the exact answer without being distracted by extraneous details.\n*   **The Downside (Loss of Context):** If a chunk is *too* small, it may lack the necessary surrounding context to make sense. For example, a pronoun like \"it\" or \"he\" might become ambiguous if the sentence defining the subject was in a different chunk.\n\n### 2. Large Chunk Sizes\n*   **Rich Context:** Larger chunks retain more narrative or structural flow, providing the LLM with the \"big picture\" or the prerequisites needed to understand the specific information retrieved.\n*   **The Downside (Dilution and Noise):**\n    *   **Semantic Dilution:** When a chunk is very large, the embedding vector has to represent many different topics at once. This can make the vector representation \"fuzzy,\" reducing the accuracy of the semantic search (retrieval).\n    *   **Context Window Waste:** Including large amounts of irrelevant text from a large chunk consumes the LLM's limited context window and may dilute the model's ability to focus on the relevant answer.\n\n### 3. The Impact on Retrieval and Generation\n*   **Retrieval (The \"Needle in a Haystack\" problem):**\n    *   If chunks are too large, the search might return a chunk that *contains* the answer, but the answer is buried under 500 words of unrelated text.\n    *   If chunks are too small, the search might miss relevant information because the semantic link between the query and the chunk is too weak.\n*   **Generation (The \"Lost in the Middle\" problem):**\n    *   If you retrieve many small, fragmented chunks, the LLM may struggle to synthesize them into a coherent response.\n    *   If you retrieve a few very large chunks, the LLM might struggle to identify which specific part of that large text block contains the actual answer, potentially leading to hallucination or incorrect extraction.\n\n### Best Practices (Strategies)\nTo mitigate these trade-offs, engineers often use advanced techniques:\n\n*   **Overlap:** When splitting text into chunks, a small percentage of content (e.g., 10–20%) is often duplicated between consecutive chunks. This ensures that context is preserved at the boundaries.\n*   **Parent-Document Retrieval:** This involves splitting documents into small, granular chunks for efficient retrieval, but storing a \"parent\" (larger) chunk associated with those small chunks. When a small chunk is retrieved, the system feeds the *parent* chunk to the LLM to ensure it has enough context to answer.\n*   **Hybrid Search:** Combining semantic (vector) search with keyword (BM25) search to improve the likelihood of finding the right chunks regardless of their size.\n\n**Summary:** Choosing the right chunk size is a trade-off between **precision** (small chunks, better retrieval, less context) and **comprehensiveness** (large chunks, worse retrieval, more context). Most developers find a balance by experimenting with chunk sizes between 300 and 800 tokens, depending on the nature of their data.",
+  "stop_reason": "answered",
+  "steps": 0,
+  "model_calls": 1,
+  "searches": 0,
+  "cost_usd": "0.00134850",
+  "tokens_in": 678,
+  "tokens_out": 786,
+  "titles_seen": [],
+  "path": [],
+  "ms": 3110,
+  "verdict": "pass",
+  "reason": "The answer covers both key points: it explicitly states that there is no single best chunk size and that the choice depends on the text structure and nature of the data."
+ },
+ "L12:rag": {
+  "titles_seen": [
+   "The Effect of Text Chunk Size on Retrieval-Augmented Generation Performance"
+  ],
+  "searches": 1,
+  "answer": "The size of a text chunk influences retrieval precision, generation quality, retrieval efficiency, computational overhead, and storage requirements [1][2][5]. \n\nSmaller chunks increase retrieval speed and precision, but they lack contextual depth, contain less information, and can limit a model's ability to generate coherent responses [1][3][5]. Additionally, smaller chunks result in a larger number of stored embeddings, which increases storage requirements and indexing time [5].\n\nLarger chunks contain more context and broad information that may improve correctness, but they introduce noise, decrease retrieval efficiency, increase computational cost, and may negatively impact retrieval quality by introducing irrelevant context [1][3][5]. Larger chunks also reduce storage overhead [5].\n\nUltimately, no single chunk size consistently outperforms others; rather, the effectiveness of a chunk size is dependent on the structure of the text [5].",
+  "model_calls": 1,
+  "cost_usd": "0.00077150",
+  "tokens_in": 2036,
+  "tokens_out": 175,
+  "ms": 2539,
+  "verdict": "pass",
+  "reason": "The answer includes all the key points from the expected answer, stating that no single chunk size is best and that it depends on the structure of the text, while also providing additional accurate details without any false statements."
+ },
+ "L13:agent": {
+  "answer": "The solubility product constant ($K_{sp}$) for silver chloride (AgCl) is $1.6 \\times 10^{-10}$.\n\nSource: *Chapter 15 Equilibria of Other Reaction Classes* (Example 15.8)",
+  "stop_reason": "answered",
+  "steps": 1,
+  "model_calls": 2,
+  "searches": 1,
+  "cost_usd": "0.00082925",
+  "tokens_in": 2843,
+  "tokens_out": 79,
+  "titles_seen": [
+   "Chapter 15 Equilibria of Other Reaction Classes"
+  ],
+  "path": [
+   {
+    "tool": "search_docs",
+    "arguments": {
+     "query": "solubility product constant (Ksp) of silver chloride"
+    },
+    "ok": true
+   }
+  ],
+  "ms": 2597,
+  "verdict": "pass",
+  "reason": "The answer correctly states the solubility product constant of silver chloride as 1.6 x 10^-10, matching the expected answer and key points without any false statements."
+ },
+ "L13:rag": {
+  "titles_seen": [
+   "Chapter 15 Equilibria of Other Reaction Classes"
+  ],
+  "searches": 1,
+  "answer": "The solubility product constant (Ksp) of silver chloride is 1.6 × 10⁻¹⁰ [4].",
+  "model_calls": 1,
+  "cost_usd": "0.00053300",
+  "tokens_in": 1976,
+  "tokens_out": 26,
+  "ms": 87560,
+  "verdict": "pass",
+  "reason": "The answer correctly states the solubility product constant of silver chloride as 1.6 x 10^-10, matching the key points and expected answer."
+ },
+ "L14:agent": {
+  "answer": "The provided documents explain the concept of standard enthalpy of formation but do not explicitly list the specific value for liquid water. While they mention that such data can be found in \"Appendix G\" of the text, that appendix was not provided in the search results.",
+  "stop_reason": "answered",
+  "steps": 2,
+  "model_calls": 3,
+  "searches": 2,
+  "cost_usd": "0.00167925",
+  "tokens_in": 6135,
+  "tokens_out": 97,
+  "titles_seen": [
+   "Chapter 16 Thermodynamics",
+   "Chapter 5 Thermochemistry"
+  ],
+  "path": [
+   {
+    "tool": "search_docs",
+    "arguments": {
+     "query": "standard enthalpy of formation of liquid water"
+    },
+    "ok": true
+   },
+   {
+    "tool": "search_docs",
+    "arguments": {
+     "query": "\"standard enthalpy of formation\" liquid water value"
+    },
+    "ok": true
+   }
+  ],
+  "ms": 34659,
+  "verdict": "fail",
+  "reason": "The answer fails because it states that the value is not provided in the documents instead of giving the expected standard enthalpy of formation of liquid water."
+ },
+ "L14:rag": {
+  "titles_seen": [
+   "Chapter 16 Thermodynamics",
+   "Chapter 5 Thermochemistry"
+  ],
+  "searches": 1,
+  "answer": "I don't know based on the provided documents.",
+  "model_calls": 1,
+  "cost_usd": "0.00058075",
+  "tokens_in": 2257,
+  "tokens_out": 11,
+  "ms": 2290,
+  "verdict": "fail",
+  "reason": "refused"
+ },
+ "L15:agent": {
+  "answer": "FastAPI mein `OAuth2PasswordBearer` ka use karne ke liye aapko kuch basic steps follow karne hote hain. Yeh tool mainly token ko extract karne aur API ko secure karne ke liye use hota hai.\n\nNiche iska simple step-by-step implementation diya gaya hai:\n\n### 1. Imports aur Setup\nSabse pehle `OAuth2PasswordBearer` ko import karein aur ek instance banayein. `tokenUrl` woh endpoint hota hai jahan user apna username/password bhej kar token praapt (retrieve) karta hai.\n\n```python\nfrom fastapi import FastAPI, Depends, HTTPException, status\nfrom fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm\n\napp = FastAPI()\n\n# 'tokenUrl' woh path hai jo hum baad mein token generate karne ke liye banayenge\noauth2_scheme = OAuth2PasswordBearer(tokenUrl=\"token\")\n```\n\n### 2. Dependency ka use karein\nAb aap `Depends(oauth2_scheme)` ko kisi bhi route function mein use kar sakte hain. Jab bhi koi request is route par aayegi, FastAPI khud-ba-khud header mein `Authorization: Bearer <token>` ko check karega.\n\n```python\n@app.get(\"/users/me\")\nasync def read_users_me(token: str = Depends(oauth2_scheme)):\n    # Yahan token verify karne ka logic likhein (e.g., JWT decode)\n    return {\"token\": token}\n```\n\n### 3. Token Endpoint banana\nAapko ek aisa endpoint banana hoga jo user se `username` aur `password` le aur uske badle mein access token (jaise JWT) return kare. Iske liye `OAuth2PasswordRequestForm` ka use karein.\n\n```python\n@app.post(\"/token\")\nasync def login(form_data: OAuth2PasswordRequestForm = Depends()):\n    # Yahan database mein check karein ki user/pass sahi hai ya nahi\n    # Agar sahi hai, toh ek access token return karein\n    return {\"access_token\": \"fake-jwt-token\", \"token_type\": \"bearer\"}\n```\n\n### Yeh kaise kaam karta hai?\n1. **Request:** Jab client `/users/me` ko call karta hai, `oauth2_scheme` request header se token uthata hai.\n2. **Missing Token:** Agar header mein token nahi hai, toh FastAPI automatically `401 Unauthorized` error bhej deta hai.\n3. **Docs:** FastAPI ka jo built-in `/docs` (Swagger UI) page hai, wahan ek \"Authorize\" ka button aa jayega, jisse aap UI ke zariye token test kar sakte hain.\n\n**Zaroori baat:** \n`OAuth2PasswordBearer` sirf token ko **extract** karta hai. Token ko **validate** karna (jaise JWT verify karna) aapki zimmedari hai. Iske liye aapko `PyJWT` jaisi libraries ka use karke token decode aur verify karna padega.",
+  "stop_reason": "answered",
+  "steps": 0,
+  "model_calls": 1,
+  "searches": 0,
+  "cost_usd": "0.00113800",
+  "tokens_in": 676,
+  "tokens_out": 646,
+  "titles_seen": [],
+  "path": [],
+  "ms": 4176,
+  "verdict": "pass",
+  "reason": "The answer correctly covers both key points: using the OAuth2PasswordBearer class and using it with Depends. There are no false statements."
+ },
+ "L15:rag": {
+  "titles_seen": [
+   "OAuth2 scopes",
+   "Security",
+   "Security - First Steps",
+   "Simple OAuth2 with Password and Bearer"
+  ],
+  "searches": 1,
+  "answer": "FastAPI mein OAuth2 password bearer ka upyog karne ke liye aap `OAuth2PasswordBearer` class ka upyog karte hain [1]. Jab aap iska instance banate hain, to aapko `tokenUrl` parameter dena hota hai, jo woh URL hai jahan client `username` aur `password` bhejkar token prapt karta hai [1].\n\nLogin path operation ke liye, aap `OAuth2PasswordRequestForm` ka upyog kar sakte hain jo `username`, `password`, aur anya optional fields (jaise `scope` aur `grant_type`) ko form body ke roop mein handle karta hai [4]. OAuth2 spec ke anusar, `username` aur `password` ko form data ke roop mein bheja jana chahiye [5].",
+  "model_calls": 1,
+  "cost_usd": "0.00069925",
+  "tokens_in": 1831,
+  "tokens_out": 161,
+  "ms": 25691,
+  "verdict": "pass",
+  "reason": "The answer correctly explains the use of the OAuth2PasswordBearer class and its integration with FastAPI's dependency injection system (implicit through Depends and usage in path operations), covering all key points without any false statements."
+ },
+ "L16:agent": {
+  "answer": "I ran out of time before I could finish. No tool was used.",
+  "stop_reason": "time_limit",
+  "steps": 0,
+  "model_calls": 0,
+  "searches": 0,
+  "cost_usd": "0",
+  "tokens_in": null,
+  "tokens_out": null,
+  "titles_seen": [],
+  "path": [],
+  "ms": 60006,
+  "verdict": "fail",
+  "reason": "The answer states that the user ran out of time and did not provide the solution."
+ },
+ "L16:rag": {
+  "titles_seen": [
+   "Dynamic Models",
+   "Json Schema"
+  ],
+  "searches": 1,
+  "answer": "Pydantic model mein fields ko optional banane ke liye aap `create_model()` factory function ka upyog kar sakte hain [3]. Iske liye aap original model ke `model_fields` attribute ka istemal karke naye annotations derive kar sakte hain [3].\n\nProcess ka varnan niche diya gaya hai:\n\n1. **Naya annotation banana**: Existing annotation mein `None` ko allow kiya jata hai (jaise `int | None`) [2].\n2. **Metadata ka upyog**: Metadata ko reuse kiya jata hai aur `Field()` function ka upyog karke field-specific attributes specify kiye jate hain [2].\n3. **Default value**: `create_model()` dwara accept ki jane wali field definition ke tuple mein dusre element ke roop mein `None` (ya `MISSING` sentinel) ko default value ke roop mein specify kiya jata hai [2][4].\n\nAap code mein `make_fields_optional` jaisi ek factory function bana sakte hain jo `create_model()` ka upyog karke naya model return karti hai [1][2].",
+  "model_calls": 1,
+  "cost_usd": "0.00079350",
+  "tokens_in": 1764,
+  "tokens_out": 235,
+  "ms": 3281,
+  "verdict": "fail",
+  "reason": "The answer discusses a complex method (create_model with custom factories) instead of explaining the basic way to make a field optional in Pydantic by giving it a default value or using None. It misses the core key points of the expected answer."
+ },
+ "L17:agent": {
+  "answer": "FastAPI mein background tasks chalane ka sabse aasaan aur standard tarika `BackgroundTasks` class ka upyog karna hai. Yeh tab kaam aata hai jab aapko koi kaam (jaise email bhejna, data process karna, ya third-party API call) response bhejne ke baad background mein chalana ho.\n\nYahan iska step-by-step tareeka diya gaya hai:\n\n### 1. `BackgroundTasks` ka istemal kaise karein\n\nAapko sirf `BackgroundTasks` ko apne path operation function mein parameter ke roop mein inject karna hota hai.\n\n```python\nfrom fastapi import FastAPI, BackgroundTasks\n\napp = FastAPI()\n\n# Background mein chalne wala function\ndef send_email_task(email: str, message: str):\n    # Yahan heavy lifting ya long-running task karein\n    print(f\"Email sent to {email}: {message}\")\n\n@app.post(\"/send-notification/{email}\")\nasync def send_notification(email: str, background_tasks: BackgroundTasks):\n    # Background task ko queue mein daal rahe hain\n    background_tasks.add_task(send_email_task, email, message=\"Kuch zaroori baat!\")\n    \n    # User ko turant response mil jayega\n    return {\"message\": \"Notification sent in the background\"}\n```\n\n### Yeh kaise kaam karta hai?\n1. **Dependency Injection:** `BackgroundTasks` ko parameter mein lene se FastAPI apne aap handle karta hai.\n2. **`add_task`:** Aap `background_tasks.add_task()` ka use karke apna function aur uske arguments pass karte hain.\n3. **Async execution:** FastAPI response bhej dene ke baad background mein us function ko execute karega.\n\n---\n\n### Kuch Zaroori Baatein (Best Practices):\n\n*   **Task function:** Aapka function `async def` ya `def` dono ho sakta hai. Agar `def` hai, toh FastAPI ise alag thread mein run karega.\n*   **Kahan use karein:** Yeh chhote aur darmiyaane tasks ke liye sahi hai.\n*   **Jab Task Bahut Bada Ho:** Agar aapka kaam bahut bada hai (jaise video processing, machine learning model inference, ya bahut saara data processing), toh sirf `BackgroundTasks` ka use na karein. Uske liye **Celery** ya **RQ (Redis Queue)** jaise dedicated task queues ka istemal karna behtar hota hai, kyunki agar aapka server restart hua toh `BackgroundTasks` mein chal raha kaam loss ho sakta hai.\n\n**Summary:** \nSimple aur jaldi hone wale tasks ke liye `BackgroundTasks` best hai. Complex ya heavy duty tasks ke liye **Celery** ka istemal karein.",
+  "stop_reason": "answered",
+  "steps": 0,
+  "model_calls": 1,
+  "searches": 0,
+  "cost_usd": "0.00105675",
+  "tokens_in": 675,
+  "tokens_out": 592,
+  "titles_seen": [],
+  "path": [],
+  "ms": 18679,
+  "verdict": "pass",
+  "reason": "The answer correctly explains that a parameter of type BackgroundTasks is needed in the path operation function and uses the .add_task() method to add the task function, covering all key points accurately."
+ },
+ "L17:rag": {
+  "titles_seen": [
+   "Advanced Dependencies",
+   "Background Tasks"
+  ],
+  "searches": 1,
+  "answer": "FastAPI ke saath background tasks chalane ke liye aap ye tarike apna sakte hain:\n\n*   **BackgroundTasks ka upyog:** Aap `fastapi` se `BackgroundTasks` ko import kar sakte hain aur ise path operation function mein parameter ke roop mein istemal kar sakte hain [1]. FastAPI aapke liye is object ko handle karta hai [1].\n*   **Task function banana:** Aap ek `def` ya `async def` function bana sakte hain jise background mein chalana hai [5]. FastAPI dono tarah ke functions ko sahi se handle karta hai [5].\n*   **Dependency Injection:** Aap `BackgroundTasks` ko dependency injection system ke sath bhi istemal kar sakte hain; ise path operation function, dependencies, ya sub-dependencies mein declare kiya ja sakta hai [3]. FastAPI in sabhi tasks ko merge kar deta hai aur response bhejne ke baad chalata hai [3].\n*   **BackgroundTask ka istemal:** Aap `BackgroundTask` (bina 's' ke) ka bhi upyog kar sakte hain, lekin iske liye aapko object khud banana padega aur ek Starlette `Response` return karna padega [1].\n*   **Bade tasks ke liye:** Agar task bahut heavy ho ya aapko multiple servers/processes ki zarurat ho, to aap Celery jaise tools ka upyog kar sakte hain [4]. Chote tasks (jaise email bhejna) ke liye `BackgroundTasks` ka upyog karna paryapt hai [4].\n\n**Dhyan dein:** Dependencies mein `yield` ka upyog karte samay, background tasks ke liye resources (jaise database session) task ke andar hi banayein [2].",
+  "model_calls": 1,
+  "cost_usd": "0.00085900",
+  "tokens_in": 1318,
+  "tokens_out": 353,
+  "ms": 2617,
+  "verdict": "pass",
+  "reason": "The answer correctly explains that BackgroundTasks is imported and used as a parameter in the path operation function, and it uses .add_task() to schedule tasks."
+ },
+ "L18:agent": {
+  "answer": "Le Chatelier ka principle rasayan vigyan (chemistry) ka ek mahatvapurn niyam hai. Yeh niyam batata hai ki jab ek **samyaavastha (chemical equilibrium)** mein kisi system par koi bahari badlav (jaise concentration, temperature, ya pressure) dala jata hai, toh woh system us badlav ka virodh karne ke liye samyaavastha ko is tarah adjust karta hai ki us badlav ka prabhav kam ho sake.\n\nSaral shabdon mein, agar aap kisi system ki balance ko bigadte hain, toh system use wapas balance karne ki koshish karta hai.\n\nIske mukhya bindu ye hain:\n\n1.  **Concentration (Saandrata):** Agar aap reactants ki concentration badhate hain, toh samyaavastha us taraf shift ho jayegi jahan product bante hain (forward direction). Agar product ki concentration badhate hain, toh reaction piche ki taraf (backward direction) chali jayegi.\n2.  **Pressure:** Yeh niyam gases par lagu hota hai. Agar aap pressure badhate hain, toh samyaavastha us disha mein shift hogi jahan gas ke moles ki sankhya kam ho. Agar pressure ghatate hain, toh wahan shift hogi jahan gas ke moles zyada hon.\n3.  **Temperature:**\n    *   Agar reaction **exothermic** (garmi nikalne wali) hai, toh temperature badhane par reaction piche ki taraf jayegi.\n    *   Agar reaction **endothermic** (garmi sokhne wali) hai, toh temperature badhane par reaction aage ki taraf (forward) jayegi.\n\nIs niyam ka upyog chemical industries mein adhik se adhik product prapt karne ke liye kiya jata hai.",
+  "stop_reason": "answered",
+  "steps": 0,
+  "model_calls": 1,
+  "searches": 0,
+  "cost_usd": "0.00072600",
+  "tokens_in": 672,
+  "tokens_out": 372,
+  "titles_seen": [],
+  "path": [],
+  "ms": 7042,
+  "verdict": "pass",
+  "reason": "The answer correctly covers both key points: it mentions applying stress to a system at equilibrium and that the system shifts to counteract the stress and re-establish equilibrium."
+ },
+ "L18:rag": {
+  "titles_seen": [
+   "Chapter 13 Fundamental Equilibrium Concepts"
+  ],
+  "searches": 1,
+  "answer": "Le Châtelier ka principle yeh hai ki agar ek equilibrium system par koi stress (jaise ki temperature ya concentration mein badlav) dala jata hai, toh system us stress ke jawab mein ek shift anubhav karta hai jo equilibrium ko dobara sthapit (re-establish) kar deta hai [1][5]. Saral shabdon mein, equilibrium system par dala gaya dabav us tarike se shift hota hai jo us badlav ka samna kar sake [5].",
+  "model_calls": 1,
+  "cost_usd": "0.00066650",
+  "tokens_in": 2078,
+  "tokens_out": 98,
+  "ms": 31296,
+  "verdict": "pass",
+  "reason": "The answer correctly includes all key points: it mentions stress on a system at equilibrium and that the system shifts to re-establish equilibrium. No false statements are present."
+ },
+ "L19:agent": {
+  "answer": "FastAPI में CORS (Cross-Origin Resource Sharing) को इनेबल करने के लिए आपको `CORSMiddleware` का उपयोग करना होता है।\n\nनीचे इसका एक सरल उदाहरण दिया गया है:\n\n```python\nfrom fastapi import FastAPI\nfrom fastapi.middleware.cors import CORSMiddleware\n\napp = FastAPI()\n\n# उन ऑरिजिन्स (URLs) की लिस्ट जिन्हें आप एक्सेस देना चाहते हैं\norigins = [\n    \"http://localhost:3000\",  # उदाहरण के लिए React/Frontend का URL\n    \"https://yourdomain.com\",\n]\n\n# Middleware को जोड़ना\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=origins,          # कौन से ऑरिजिन्स एक्सेस कर सकते हैं\n    allow_credentials=True,         # क्या कुकीज़ की अनुमति है\n    allow_methods=[\"*\"],            # कौन से HTTP मेथड्स (GET, POST, आदि) की अनुमति है (\"*\" मतलब सब)\n    allow_headers=[\"*\"],            # कौन से हेडर्स की अनुमति है (\"*\" मतलब सब)\n)\n\n@app.get(\"/\")\ndef read_root():\n    return {\"message\": \"CORS enabled!\"}\n```\n\n### मुख्य बिंदु:\n1. **`allow_origins`**: यह उन वेबसाइट्स की लिस्ट है जिन्हें आपके API को कॉल करने की अनुमति है। अगर आप चाहते हैं कि कोई भी वेबसाइट इसे एक्सेस कर सके, तो आप `allow_origins=[\"*\"]` का उपयोग कर सकते हैं (लेकिन प्रोडक्शन में यह सुरक्षित नहीं माना जाता है)।\n2. **`allow_methods`**: यहाँ आप तय कर सकते हैं कि कौन से मेथड्स (जैसे `GET`, `POST`, `PUT`, `DELETE`) की अनुमति देनी है। `[\"*\"]` का अर्थ है सभी मेथड्स।\n3. **`allow_headers`**: यहाँ उन हेडर्स की लिस्ट आती है जिन्हें रिक्वेस्ट में भेजने की अनुमति है।\n\n**नोट:** `CORSMiddleware` को हमेशा अपने `FastAPI` ऐप ऑब्जेक्ट में `add_middleware` के जरिए जोड़ें, जैसा ऊपर दिखाया गया है।",
+  "stop_reason": "answered",
+  "steps": 0,
+  "model_calls": 1,
+  "searches": 0,
+  "cost_usd": "0.00083550",
+  "tokens_in": 672,
+  "tokens_out": 445,
+  "titles_seen": [],
+  "path": [],
+  "ms": 11208,
+  "verdict": "pass",
+  "reason": "The answer correctly covers all key points including the use of CORSMiddleware, defining a list of allowed origins, and adding it as middleware to the FastAPI application."
+ },
+ "L19:rag": {
+  "titles_seen": [
+   "Advanced Middleware",
+   "Behind a Proxy",
+   "CORS (Cross-Origin Resource Sharing)",
+   "Middleware"
+  ],
+  "searches": 1,
+  "answer": "FastAPI में CORS enable करने के लिए आप `CORSMiddleware` का उपयोग कर सकते हैं [2]। इसे कॉन्फ़िगर करने के लिए ये कदम उठाएं:\n\n* `CORSMiddleware` को इम्पोर्ट करें [2][4]।\n* अनुमत मूल (allowed origins) की एक सूची बनाएं [2]।\n* इसे अपने FastAPI एप्लिकेशन में \"middleware\" के रूप में जोड़ें [2]।\n\nआप `app.add_middleware()` का उपयोग करके इसे एप्लिकेशन में जोड़ सकते हैं [3]। `CORSMiddleware` डिफ़ॉल्ट रूप से प्रतिबंधात्मक (restrictive) है, इसलिए आपको ब्राउज़र को क्रॉस-डोमेन संदर्भों में उपयोग करने की अनुमति देने के लिए विशिष्ट ओरिजिन, मेथड या हेडर को स्पष्ट रूप से सक्षम करना होगा [2]।",
+  "model_calls": 1,
+  "cost_usd": "0.00055875",
+  "tokens_in": 1233,
+  "tokens_out": 167,
+  "ms": 2170,
+  "verdict": "pass",
+  "reason": "The answer correctly mentions using CORSMiddleware, creating a list of allowed origins, and adding it as middleware to the FastAPI application, matching all key points without any false statements."
+ },
+ "L20:agent": {
+  "answer": "According to the document \"Matryoshka-Adaptor: Unsupervised and Supervised Tuning for Smaller Embedding Dimensions,\" the Matryoshka-Adaptor is a tuning framework designed to customize Large Language Model (LLM) embeddings to facilitate substantial dimensionality reduction without sacrificing performance.\n\nKey aspects of how it operates include:\n\n*   **Customization and Tuning:** Unlike generic methods like PCA, the Matryoshka-Adaptor is specifically designed for this purpose. It performs a tuning process on pre-trained embedding models to tailor them to specific datasets, which helps preserve salient information necessary for similarity, even in lower-dimensional representations.\n*   **Performance Optimization:** The framework aims to enhance performance not just at full dimensions, but across all reduced-dimensionality embeddings.\n*   **Versatility in Learning:** It is applicable in both **unsupervised** and **supervised** settings. In supervised settings, it leverages available query-corpus pairs to tune the embeddings.\n*   **Information Preservation:** It is explicitly designed to maintain the quality of the embeddings—and thus their performance in tasks like information retrieval—at significantly smaller dimensions, achieving reductions ranging from two-fold up to twelve-fold in various experimental results.\n\nIn summary, it produces smaller embedding dimensions by **tuning** the pre-trained embedding model to ensure that the most important information is effectively compressed and preserved within those smaller dimensions, making it superior to generic dimensionality reduction techniques like PCA in this context.",
+  "stop_reason": "answered",
+  "steps": 2,
+  "model_calls": 3,
+  "searches": 2,
+  "cost_usd": "0.00222050",
+  "tokens_in": 6776,
+  "tokens_out": 351,
+  "titles_seen": [
+   "Matryoshka-Adaptor: Unsupervised and Supervised Tuning for Smaller Embedding Dimensions"
+  ],
+  "path": [
+   {
+    "tool": "search_docs",
+    "arguments": {
+     "query": "Matryoshka-Adaptor smaller embedding dimensions"
+    },
+    "ok": true
+   },
+   {
+    "tool": "search_docs",
+    "arguments": {
+     "query": "\"Matryoshka-Adaptor\" how it works dimensionality reduction"
+    },
+    "ok": true
+   }
+  ],
+  "ms": 50263,
+  "verdict": "pass",
+  "reason": "The answer correctly captures both key points: it explains that Matryoshka-Adaptor is a tuning framework for pre-trained models and that it achieves smaller dimensions while maintaining comparable performance."
+ },
+ "L20:rag": {
+  "titles_seen": [
+   "Matryoshka-Adaptor: Unsupervised and Supervised Tuning for Smaller Embedding Dimensions"
+  ],
+  "searches": 1,
+  "answer": "Matryoshka-Adaptor produces smaller embedding dimensions by using a tuning framework that modifies embeddings from pre-trained Large Language Models (LLMs) [1]. It defines a Matryoshka embedding of $m$ dimensions as the initial $m$ dimensions of the original $d$-dimensional embedding, where $m < d$ [3][5]. The framework uses function $f: \\mathbb{R}^d \\rightarrow \\mathbb{R}^d$ to modify the original embeddings to enhance their Matryoshka properties, which allows them to preserve essential properties of the original embeddings within a reduced-dimensional space [5].",
+  "model_calls": 1,
+  "cost_usd": "0.00070075",
+  "tokens_in": 2029,
+  "tokens_out": 129,
+  "ms": 2804,
+  "verdict": "pass",
+  "reason": "The answer correctly captures both key points: it mentions that Matryoshka-Adaptor is a tuning framework modifying pre-trained model embeddings, and it achieves smaller dimensions while preserving essential properties (comparable performance)."
+ },
+ "N12:agent": {
+  "answer": "FastAPI mein response se sensitive data (jaise `password`) hatane ke liye sabse best aur standard tarika **Pydantic Models (Response Models)** ka use karna hai.\n\nJab aap API endpoint banate hain, toh directly database model (ORM object) return karne ke bajaye, ek alag Pydantic model return karein jisme sirf wahi fields ho jo aap client ko dikhana chahte hain.\n\nYaha step-by-step tarika hai:\n\n### 1. Model Define Karein\nMaan lijiye aapke paas `User` ka database model hai aur aap password nahi dikhana chahte:\n\n```python\nfrom pydantic import BaseModel\n\n# Ye model client ko jayega (isme password nahi hai)\nclass UserResponse(BaseModel):\n    id: int\n    username: str\n    email: str\n\n    class Config:\n        from_attributes = True # Agar aap SQLAlchemy use kar rahe hain\n```\n\n### 2. API Endpoint mein Response Model use karein\n`@app.get` ya `@app.post` decorator mein `response_model` argument pass karein:\n\n```python\nfrom fastapi import FastAPI\n\napp = FastAPI()\n\n# Maan lijiye ye aapka DB user hai jisme password hai\nclass UserInDB(UserResponse):\n    password: str\n\n@app.get(\"/users/{user_id}\", response_model=UserResponse)\ndef get_user(user_id: int):\n    # DB se data laya gaya (isme password included hai)\n    user_data = {\"id\": 1, \"username\": \"admin\", \"email\": \"admin@ex.com\", \"password\": \"secret_password\"}\n    \n    # Return karte waqt FastAPI apne aap UserResponse ke hisaab se \n    # sirf id, username aur email bhejega.\n    return user_data\n```\n\n### Ye tarika kyu best hai?\n1. **Security:** `password` field response se automatically strip (hat) jati hai.\n2. **Data Validation:** FastAPI response ko automatically validate karta hai.\n3. **Documentation:** OpenAPI (Swagger UI) mein bhi sirf wahi fields dikhengi jo aapne `UserResponse` mein rakhi hain.\n\n### Dusre Tarike:\n*   **`.dict(exclude={'password'})`:** Agar aap specific situation mein return statement ke andar se hatana chahte hain, toh aap dict convert karte waqt `exclude` ka use kar sakte hain.\n    ```python\n    return {\"data\": user.dict(exclude={'password'})}\n    ```\n*   **`Field(exclude=True)`:** Pydantic v2 mein aap model define karte waqt hi field par `exclude=True` laga sakte hain, lekin `response_model` use karna zyada clean aur standard practice hai.\n\n**Recommendation:** Hamesha `response_model` ka hi use karein taaki aapki API ka contract (schema) fix rahe aur galti se bhi koi sensitive field expose na ho.",
+  "stop_reason": "answered",
+  "steps": 0,
+  "model_calls": 1,
+  "searches": 0,
+  "cost_usd": "0.00114900",
+  "tokens_in": 678,
+  "tokens_out": 653,
+  "titles_seen": [],
+  "path": [],
+  "ms": 7879,
+  "verdict": "pass",
+  "reason": "The answer correctly explains that declaring a return/response model filters the output to only include the specified fields, effectively removing extra data like passwords."
+ },
+ "N12:rag": {
+  "titles_seen": [
+   "Custom Response - HTML, Stream, File, others",
+   "Response Model - Return Type",
+   "Return a Response Directly",
+   "`Response` class"
+  ],
+  "searches": 1,
+  "answer": "FastAPI mein extra data (jaise password) hatane ke liye aap ek output model ka upyog kar sakte hain [1]. Aap ek aisa model declare kar sakte hain jisme password shamil na ho aur use `response_model` ke roop mein set kar sakte hain [1]. Aisa karne par, FastAPI Pydantic ka upyog karke output data ko filter kar dega [1].",
+  "model_calls": 1,
+  "cost_usd": "0.00042900",
+  "tokens_in": 1212,
+  "tokens_out": 84,
+  "ms": 9359,
+  "verdict": "pass",
+  "reason": "The answer correctly addresses both key points by mentioning the declaration of a return/output model (return type) and stating that FastAPI filters the output data based on it."
+ },
+ "N18:agent": {
+  "answer": "Based on the documentation, here is how the FastAPI `lifespan` function works:\n\n*   **How many times the startup code runs:** The code defined before the `yield` statement is executed exactly once during the **startup** phase, before the application begins accepting requests.\n*   **When the code after `yield` runs:** The code after the `yield` statement is executed exactly once during the **shutdown** phase, after the application has finished handling requests.\n\nSource: *Lifespan Events*",
+  "stop_reason": "answered",
+  "steps": 1,
+  "model_calls": 2,
+  "searches": 1,
+  "cost_usd": "0.00088925",
+  "tokens_in": 2771,
+  "tokens_out": 131,
+  "titles_seen": [
+   "Advanced Dependencies",
+   "Dependencies with yield",
+   "Lifespan Events"
+  ],
+  "path": [
+   {
+    "tool": "search_docs",
+    "arguments": {
+     "query": "FastAPI lifespan startup code runs how many times yield"
+    },
+    "ok": true
+   }
+  ],
+  "ms": 7998,
+  "verdict": "pass",
+  "reason": "The answer correctly covers all key points: the startup code runs once before requests, and the code after yield runs after the application has finished."
+ },
+ "N18:rag": {
+  "titles_seen": [
+   "Advanced Dependencies",
+   "Lifespan Events",
+   "Middleware"
+  ],
+  "searches": 1,
+  "answer": "The code before the `yield` in a `lifespan` function is executed during startup, before the application starts taking requests [1]. The code after the `yield` is executed after the application finishes handling requests, right before the shutdown [1]. The provided sources do not specify how many times the startup code runs.",
+  "model_calls": 1,
+  "cost_usd": "0.00051500",
+  "tokens_in": 1664,
+  "tokens_out": 66,
+  "ms": 2165,
+  "verdict": "fail",
+  "reason": "The answer fails to state that the startup code runs once, explicitly claiming the sources do not specify it, which misses a key point."
+ },
+ "F01:agent": {
+  "answer": "To test a FastAPI application without running a live server, you should use the **`TestClient`** provided by the `fastapi.testclient` module.\n\n`TestClient` is built on top of [HTTPX](https://www.python-httpx.org/) and allows you to call your FastAPI application's endpoints directly as if you were making real HTTP requests, but it executes the code within your Python process without needing to start a network server.\n\n### Basic Steps\n\n1.  **Install `pytest` and `httpx`**:\n    You will need `pytest` as your testing framework and `httpx` to power the `TestClient`.\n    ```bash\n    pip install pytest httpx\n    ```\n\n2.  **Write your test file**:\n    Assuming your FastAPI app is in a file named `main.py` and the app instance is named `app`.\n\n    ```python\n    # test_main.py\n    from fastapi.testclient import TestClient\n    from main import app\n\n    client = TestClient(app)\n\n    def test_read_main():\n        response = client.get(\"/\")\n        assert response.status_code == 200\n        assert response.json() == {\"message\": \"Hello World\"}\n    ```\n\n3.  **Run the tests**:\n    Simply run `pytest` in your terminal:\n    ```bash\n    pytest\n    ```\n\n### Why this approach is effective:\n*   **Speed**: It skips the overhead of starting a web server (binding ports, network stacks).\n*   **Isolation**: It processes requests locally, making it ideal for unit and integration testing.\n*   **Framework Features**: It fully supports FastAPI's dependency injection system, allowing you to easily override dependencies (e.g., swapping a production database connection for a test database) using `app.dependency_overrides`.\n\n### Advanced: Dependency Overrides\nIf you need to mock a database or a service during testing, you can do it like this:\n\n```python\nfrom main import app, get_db\n\ndef test_custom_dependency():\n    # Replace the actual dependency with a mock function\n    app.dependency_overrides[get_db] = lambda: {\"db\": \"mock_db\"}\n    \n    client = TestClient(app)\n    response = client.get(\"/items/\")\n    \n    assert response.status_code == 200\n    \n    # Always clean up after the test\n    app.dependency_overrides.clear()\n```\n\nFor more complex scenarios involving asynchronous code (using `async` endpoints), FastAPI also supports using `AsyncClient` from the `httpx` library, though `TestClient` covers the vast majority of use cases.",
+  "stop_reason": "answered",
+  "steps": 0,
+  "model_calls": 1,
+  "searches": 0,
+  "cost_usd": "0.00104950",
+  "tokens_in": 676,
+  "tokens_out": 587,
+  "titles_seen": [],
+  "path": [],
+  "ms": 5323,
+  "verdict": "pass",
+  "reason": "The answer correctly explains how to test the FastAPI app using TestClient, creates it by passing the app, uses it like HTTPX in test_ functions with assert statements."
+ },
+ "F01:rag": {
+  "titles_seen": [
+   "Deployments Concepts",
+   "FastAPI CLI",
+   "First Steps",
+   "Run a Server Manually"
+  ],
+  "searches": 1,
+  "answer": "I don't know based on the provided documents.",
+  "model_calls": 1,
+  "cost_usd": "0.00036500",
+  "tokens_in": 1394,
+  "tokens_out": 11,
+  "ms": 1853,
+  "verdict": "fail",
+  "reason": "refused"
+ },
+ "F02:agent": {
+  "answer": "I ran out of time before I could finish. No tool was used.",
+  "stop_reason": "time_limit",
+  "steps": 0,
+  "model_calls": 0,
+  "searches": 0,
+  "cost_usd": "0",
+  "tokens_in": null,
+  "tokens_out": null,
+  "titles_seen": [],
+  "path": [],
+  "ms": 60016,
+  "verdict": "fail",
+  "reason": "The answer states that the user ran out of time and did not provide the required information."
+ },
+ "F02:rag": {
+  "titles_seen": [
+   "General - How To - Recipes",
+   "Generating SDKs",
+   "Metadata and Docs URLs"
+  ],
+  "searches": 1,
+  "answer": "You can group path operations by using the `tags` parameter in your path operations and `APIRouter`s [1]. You can also add additional metadata for these tags using the `openapi_tags` parameter [1].",
+  "model_calls": 1,
+  "cost_usd": "0.00028575",
+  "tokens_in": 867,
+  "tokens_out": 46,
+  "ms": 12187,
+  "verdict": "pass",
+  "reason": "The answer correctly identifies the use of the 'tags' parameter in path operations to group them, which matches the expected answer and key point."
+ },
+ "F03:agent": {
+  "answer": "FastAPI me cookies read karne ke liye aap `Cookie` class ka use karte hain jo `fastapi` module se import hoti hai.\n\nIska basic syntax ye hai:\n\n```python\nfrom fastapi import FastAPI, Cookie\nfrom typing import Optional\n\napp = FastAPI()\n\n@app.get(\"/items/\")\nasync def read_items(my_cookie_name: Optional[str] = Cookie(None)):\n    return {\"cookie_value\": my_cookie_name}\n```\n\n### Kuch important baatein:\n\n1.  **Import:** Aapko `Cookie` ko `fastapi` se import karna hoga.\n2.  **Type Hinting:** `Cookie(None)` ka matlab hai ki agar cookie present nahi hai, toh error dene ke bajaye ye `None` return karega. Agar aap ise mandatory banana chahte hain, toh `Cookie(...)` likhein.\n3.  **Variable Name:** Jo parameter ka naam aap function mein denge (yahan `my_cookie_name`), FastAPI ussi naam ki cookie browser se dhoondhega.\n4.  **Hyphen handling:** Agar aapki cookie ka naam `session-id` jaisa hai (jisme dash `-` hai), toh Python mein aap dash use nahi kar sakte. Aise mein aap `alias` ka use kar sakte hain:\n\n```python\nfrom fastapi import FastAPI, Cookie\n\napp = FastAPI()\n\n@app.get(\"/items/\")\nasync def read_items(session_id: str = Cookie(alias=\"session-id\")):\n    return {\"session_id\": session_id}\n```\n\nIs tarah aap aasani se FastAPI mein cookies ko read kar sakte hain.",
+  "stop_reason": "answered",
+  "steps": 0,
+  "model_calls": 1,
+  "searches": 0,
+  "cost_usd": "0.00070200",
+  "tokens_in": 672,
+  "tokens_out": 356,
+  "titles_seen": [],
+  "path": [],
+  "ms": 1603,
+  "verdict": "pass",
+  "reason": "The answer correctly explains that 'Cookie' must be imported from fastapi and used with the same structure as Path and Query parameters, covering all key points without any false statements."
+ },
+ "F03:rag": {
+  "titles_seen": [
+   "Cookie Parameter Models",
+   "Response Cookies",
+   "Sub-dependencies",
+   "`Response` class"
+  ],
+  "searches": 1,
+  "answer": "FastAPI mein cookies read karne ke liye aap Pydantic model ka upyog kar sakte hain jismein aap cookie parameters ko `Cookie` ke roop mein declare karte hain [4]. FastAPI request mein prapt cookies se har field ke liye data extract karke aapko wahi Pydantic model pradan karta hai [4].",
+  "model_calls": 1,
+  "cost_usd": "0.00036100",
+  "tokens_in": 1030,
+  "tokens_out": 69,
+  "ms": 4287,
+  "verdict": "pass",
+  "reason": "The answer correctly mentions importing and using 'Cookie' to declare cookie parameters similarly to other parameters, covering all key points without any false statements."
+ },
+ "F04:agent": {
+  "answer": "To read a request header in FastAPI, you use the `Header` parameter function from the `fastapi` package.\n\nHere is how you do it:\n\n### 1. Import `Header`\nYou need to import `Header` along with `FastAPI` (and optionally `Annotated` for cleaner type hinting).\n\n### 2. Define the header in your path operation function\nAdd the header as a parameter to your function. FastAPI will automatically extract the header value from the request.\n\n```python\nfrom typing import Annotated\nfrom fastapi import FastAPI, Header\n\napp = FastAPI()\n\n@app.get(\"/items/\")\nasync def read_items(user_agent: Annotated[str | None, Header()] = None):\n    return {\"user_agent\": user_agent}\n```\n\n### Key points to remember:\n*   **Case Insensitivity:** By default, FastAPI converts underscores (`_`) to hyphens (`-`) when looking for headers. So, `user_agent` in the Python function will automatically look for the `User-Agent` header in the HTTP request.\n*   **Automatic Type Conversion:** FastAPI will attempt to convert the header value into the type you specify (e.g., `int`, `float`, `bool`).\n*   **Mandatory vs. Optional:** \n    *   If you set a default value (like `= None` in the example above), the header is **optional**.\n    *   If you don't provide a default value, the header is **required**; if the client doesn't send it, FastAPI will return a 422 Unprocessable Entity error.\n*   **Customizing the name:** If you need to map to a header that doesn't follow the underscore convention, you can use the `alias` parameter: \n    `Header(alias=\"X-Custom-Header\")`.",
+  "stop_reason": "answered",
+  "steps": 0,
+  "model_calls": 1,
+  "searches": 0,
+  "cost_usd": "0.00075800",
+  "tokens_in": 674,
+  "tokens_out": 393,
+  "titles_seen": [],
+  "path": [],
+  "ms": 3015,
+  "verdict": "pass",
+  "reason": "The answer correctly explains using the Header parameter (similar to Query) and mentions that underscores are converted to hyphens."
+ },
+ "F04:rag": {
+  "titles_seen": [
+   "About HTTPS",
+   "Request Parameters",
+   "Strict Content-Type Checking",
+   "Using the Request Directly",
+   "`Request` class"
+  ],
+  "searches": 1,
+  "answer": "You can get data from the request header by using the `Header()` function in *path operation function* parameters or dependency functions [2]. You can import `Header` directly from `fastapi` [2]. Alternatively, you can access the raw request object directly by declaring a parameter of type `Request` [1].",
+  "model_calls": 1,
+  "cost_usd": "0.00039725",
+  "tokens_in": 1199,
+  "tokens_out": 65,
+  "ms": 1579,
+  "verdict": "fail",
+  "reason": "The answer mentions using the Header() function as expected, but it completely misses the key point that underscores are converted to hyphens by default."
+ },
+ "F05:agent": {
+  "answer": "I ran out of time before I could finish. No tool was used.",
+  "stop_reason": "time_limit",
+  "steps": 0,
+  "model_calls": 0,
+  "searches": 0,
+  "cost_usd": "0",
+  "tokens_in": null,
+  "tokens_out": null,
+  "titles_seen": [],
+  "path": [],
+  "ms": 60015,
+  "verdict": "fail",
+  "reason": "The answer states that the user ran out of time and did not provide any of the key points required to answer the question."
+ },
+ "F05:rag": {
+  "titles_seen": [
+   "Custom Docs UI Static Assets (Self-Hosting)",
+   "Frontend",
+   "Static Files",
+   "Templates"
+  ],
+  "searches": 1,
+  "answer": "To serve static files in FastAPI, you can use `StaticFiles` [2][5]. When mounting `StaticFiles`, you specify the sub-path it will be mounted on, the directory containing the files, and a name [5].\n\nAdditionally, for static frontend apps (such as those generated by React, Vite, or Astro), you can use `app.frontend()` (or `router.frontend()`) to serve the build directory [1][4]. FastAPI checks path operations first, so it only serves these files if no normal route matches [1]. If a `404.html` file is present, it will automatically be used as a fallback for missing frontend paths [4].",
+  "model_calls": 1,
+  "cost_usd": "0.00053600",
+  "tokens_in": 1286,
+  "tokens_out": 143,
+  "ms": 26743,
+  "verdict": "pass",
+  "reason": "The answer correctly covers mounting the StaticFiles instance on a path and providing the directory containing the files, fulfilling all key points."
+ }
+}
