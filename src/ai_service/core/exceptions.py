@@ -205,3 +205,23 @@ class ToolServerUnavailableError(AppError):
     status_code = 503
     code = "TOOL_SERVER_UNAVAILABLE"
     message = "The tool server could not be reached. Please try again."
+
+
+class AgentRunNotFoundError(AppError):
+    """Also used for the run of another user: it is not said that it exists."""
+
+    status_code = 404
+    code = "AGENT_RUN_NOT_FOUND"
+    message = "Agent run not found."
+
+
+class AgentRunNotWaitingError(AppError):
+    status_code = 409
+    code = "AGENT_RUN_NOT_WAITING"
+    message = "This run is not waiting for an answer."
+
+
+class TooManyAgentRunsError(AppError):
+    status_code = 429
+    code = "TOO_MANY_AGENT_RUNS"
+    message = "Too many agent runs are waiting for your answer. Answer one of them first."
