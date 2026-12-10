@@ -8,9 +8,12 @@ A run that asks for a risky tool stops and answers `waiting_for_approval`, with 
 that waits. Nothing is done until the person who started the run says yes.
 """
 
+import logging
 import uuid
+from collections.abc import AsyncGenerator, Callable
 
 from fastapi import APIRouter, Depends, Request
+from fastapi.responses import StreamingResponse
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from ai_service.api.deps import (
@@ -22,6 +25,7 @@ from ai_service.api.deps import (
     SessionFactory,
     trace_user,
 )
+from ai_service.api.v1.stream import DisconnectCheck, sse_event
 from ai_service.core.config import Settings
 from ai_service.core.exceptions import TooManyAgentRunsError
 from ai_service.db.models import User
@@ -36,6 +40,7 @@ from ai_service.services import agent_runs
 from ai_service.services.agent import AgentLimits
 from ai_service.services.agent_graph import RunOutcome, resume_agent_run, start_agent_run
 from ai_service.services.agent_runs import RUNS
+from ai_service.services.agent_stream import AgentEvent, stream_resume, stream_start
 from ai_service.services.llm import CallContext
 from ai_service.services.prompt_registry import get_prompt
 from ai_service.services.qdrant_store import QdrantStore
@@ -44,6 +49,7 @@ from ai_service.services.tools.builtin import ToolContext
 from ai_service.services.vector_store import PgVectorStore, VectorStore
 
 router = APIRouter(prefix="/agent", tags=["agent"], dependencies=[Depends(trace_user)])
+logger = logging.getLogger("ai_service.agent")
 
 
 def _tool_context(
@@ -178,3 +184,129 @@ async def approve(
         raise
     RUNS.settle(record, outcome)
     return _response(run_id, outcome)
+
+
+# ---------- the same two actions, streamed as Server-Sent Events (task 6)
+
+SSE_HEADERS = {"Cache-Control": "no-cache", "X-Accel-Buffering": "no"}
+STREAM_FAILED: dict[str, object] = {
+    "code": "INTERNAL_ERROR",
+    "message": "The run could not be finished.",
+}
+
+
+async def agent_sse(
+    request: DisconnectCheck,
+    events: AsyncGenerator[AgentEvent],
+    run_id: uuid.UUID,
+    keep: Callable[[RunOutcome], None],
+) -> AsyncGenerator[str]:
+    """Send the events of a run, and keep the run in the store once it ends.
+
+    It ends in one of three ways:
+      the run finished, or waits for a person   it is kept
+      the client went away                      the run is stopped and dropped
+      something broke                           an `error` event is sent, and the run is dropped
+    """
+    kept = False
+    try:
+        async for event in events:
+            if event.outcome is not None:
+                keep(event.outcome)  # before it is sent: the client may approve at once
+                kept = True
+            if await request.is_disconnected():
+                logger.info("agent stream: the client left", extra={"run_id": str(run_id)})
+                return
+            data = event.data
+            if event.name == "waiting_for_approval":
+                data = {**data, "expires_in_seconds": agent_runs.WAITING_TTL_SECONDS}
+            yield sse_event(event.name, data)
+    except Exception:
+        # the real error goes to our log only
+        logger.exception("agent stream failed")
+        yield sse_event("error", STREAM_FAILED)
+    finally:
+        await events.aclose()  # no more model calls for a run nobody is reading
+        if not kept:
+            RUNS.discard(run_id)
+
+
+@router.post("/stream", response_class=StreamingResponse)
+async def start_stream(
+    body: AgentRunRequest,
+    request: Request,
+    user: CurrentUser,
+    settings: AppSettings,
+    llm: Llm,
+    session_factory: SessionFactory,
+    http_client: HttpClient,
+    reranker: RerankerDep,
+) -> StreamingResponse:
+    """Start a run and watch it.
+
+    Events: `start` (the run id), `model` (the tools it asks for), `tool_result`, and at the end
+    either `done` (the answer) or `waiting_for_approval` (what will run if you say yes).
+    """
+    RUNS.purge()
+    if RUNS.waiting_count(user.id) >= agent_runs.MAX_WAITING_PER_USER:
+        raise TooManyAgentRunsError()
+
+    run_id = uuid.uuid4()
+    tenant_id, user_id = user.tenant_id, user.id
+    events = stream_start(
+        str(run_id),
+        llm.get("hosted"),
+        body.question,
+        AGENT_TOOLS,
+        _tool_context(request, user, settings, session_factory, http_client, reranker),
+        system=get_prompt("agent_system", "v1").render(),
+        prices=settings.LLM_PRICES,
+        limits=AgentLimits(),
+        context=_call_context(request, user),
+    )
+
+    def keep(outcome: RunOutcome) -> None:
+        RUNS.add(run_id, tenant_id, user_id, outcome)
+
+    return StreamingResponse(
+        agent_sse(request, events, run_id, keep),
+        media_type="text/event-stream",
+        headers=SSE_HEADERS,
+    )
+
+
+@router.post("/{run_id}/approve/stream", response_class=StreamingResponse)
+async def approve_stream(
+    run_id: uuid.UUID,
+    body: DecisionRequest,
+    request: Request,
+    user: CurrentUser,
+    settings: AppSettings,
+    llm: Llm,
+    session_factory: SessionFactory,
+    http_client: HttpClient,
+    reranker: RerankerDep,
+) -> StreamingResponse:
+    """Like `approve`, and watch the rest of the run: `decision`, `tool_result`, `done`."""
+    RUNS.purge()
+    record = RUNS.claim(run_id, user.id)  # a 404 or a 409 comes before the stream begins
+    events = stream_resume(
+        str(run_id),
+        body.approve,
+        llm.get("hosted"),
+        AGENT_TOOLS,
+        _tool_context(request, user, settings, session_factory, http_client, reranker),
+        prices=settings.LLM_PRICES,
+        seconds_left=record.outcome.seconds_left,
+        limits=AgentLimits(),
+        context=_call_context(request, user),
+    )
+
+    def keep(outcome: RunOutcome) -> None:
+        RUNS.settle(record, outcome)
+
+    return StreamingResponse(
+        agent_sse(request, events, run_id, keep),
+        media_type="text/event-stream",
+        headers=SSE_HEADERS,
+    )
