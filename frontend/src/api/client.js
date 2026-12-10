@@ -163,3 +163,57 @@ export async function streamChat({ message, conversationId, backend, signal, on 
   }
   if (buffer.trim()) dispatch(buffer)
 }
+
+// ---------- agent: the same Server-Sent Events, for a new run and for the answer to an approval
+// Events: start, model, decision, tool_result, and at the end waiting_for_approval, done or error.
+async function postStream(path, json, { signal, on }) {
+  let res
+  try {
+    res = await fetch(`${BASE}${path}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${getToken()}` },
+      body: JSON.stringify(json),
+      signal,
+    })
+  } catch (err) {
+    throw networkError(err)
+  }
+  if (!res.ok) {
+    if (res.status === 401) onUnauthorized()
+    throw await toApiError(res)
+  }
+
+  const reader = res.body.getReader()
+  const decoder = new TextDecoder()
+  let buffer = ''
+  const dispatch = (block) => {
+    let event = 'message'
+    const data = []
+    for (const line of block.split('\n')) {
+      if (line.startsWith('event:')) event = line.slice(6).trim()
+      else if (line.startsWith('data:')) data.push(line.slice(5).trimStart())
+    }
+    if (data.length) on[event]?.(JSON.parse(data.join('\n')))
+  }
+  for (;;) {
+    let chunk
+    try {
+      chunk = await reader.read()
+    } catch (err) {
+      throw networkError(err)
+    }
+    if (chunk.done) break
+    buffer += decoder.decode(chunk.value, { stream: true }).replace(/\r\n/g, '\n')
+    let split
+    while ((split = buffer.indexOf('\n\n')) !== -1) {
+      dispatch(buffer.slice(0, split))
+      buffer = buffer.slice(split + 2)
+    }
+  }
+  if (buffer.trim()) dispatch(buffer)
+}
+
+export const streamAgent = (question, options) =>
+  postStream('/agent/stream', { question }, options)
+export const streamDecision = (runId, approve, options) =>
+  postStream(`/agent/${runId}/approve/stream`, { approve }, options)

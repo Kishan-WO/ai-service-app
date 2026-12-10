@@ -1,5 +1,6 @@
 // A few inline SVG icons (24x24, stroke). No icon library needed.
 const PATHS = {
+  agent: 'M12 8V4M9 4h6M6 8h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2ZM9 13v1M15 13v1M9 17h6',
   chat: 'M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z',
   docs: 'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5ZM14 3v5h5M9 13h6M9 17h6',
   summarise: 'M4 6h16M4 12h10M4 18h6',

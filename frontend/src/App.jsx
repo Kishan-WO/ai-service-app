@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout.jsx'
 import ProtectedRoute from './components/ProtectedRoute.jsx'
+import Agent from './pages/Agent.jsx'
 import Chat from './pages/Chat.jsx'
 import Documents from './pages/Documents.jsx'
 import Extract from './pages/Extract.jsx'
@@ -19,6 +20,7 @@ export default function App() {
           </ProtectedRoute>
         }
       >
+        <Route path="/agent" element={<Agent />} />
         <Route path="/chat" element={<Chat />} />
         <Route path="/chat/:conversationId" element={<Chat />} />
         <Route path="/documents" element={<Documents />} />
