@@ -78,6 +78,9 @@ class Settings(BaseSettings):
     CHAT_TOOL_MAX_ROUNDS: int = Field(default=4, ge=1, le=10)
     # Day 17: where /chat gets its document tools. "mcp" needs the HTTP MCP server running.
     CHAT_TOOLS_SOURCE: Literal["local", "mcp"] = "local"
+    # Day 19: after each /chat message, remember facts about the user. It costs at least
+    # one more model call per message.
+    MEMORY_ENABLED: bool = True
 
     # Embeddings (Day 10)
     JINA_API_KEY: SecretStr | None = None
