@@ -5,6 +5,7 @@ import Icon from './Icon.jsx'
 
 const LINKS = [
   { to: '/chat', label: 'Chat', icon: 'chat' },
+  { to: '/agent', label: 'Agent', icon: 'agent' },
   { to: '/documents', label: 'Documents', icon: 'docs' },
   { to: '/summarise', label: 'Summarise', icon: 'summarise' },
   { to: '/extract', label: 'Extract', icon: 'extract' },
