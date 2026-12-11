@@ -37,6 +37,8 @@ from ai_service.services.llm import (
     LLMRequest,
     StreamStart,
 )
+from ai_service.services.memory_recall import with_memories
+from ai_service.services.memory_turn import memory_task
 from ai_service.services.qdrant_store import QdrantStore
 from ai_service.services.tools.builtin import ToolContext
 from ai_service.services.tools.builtin import registry as tool_registry
@@ -98,8 +100,18 @@ async def chat(
     # Stable part first (system prompt, then the old messages), the new message last: that order
     # is what lets the provider reuse its cache of the prefix.
     prompt = chat_service.chat_prompt(settings)
+    # what is remembered about this user goes after the prompt, which never changes
+    system_prompt = await with_memories(
+        prompt.render(),
+        settings=settings,
+        session_factory=session_factory,
+        get_http=lambda: get_http_client(request),
+        tenant_id=user.tenant_id,
+        user_id=user.id,
+        message=body.message,
+    )
     messages = [
-        ChatMessage("system", prompt.render()),
+        ChatMessage("system", system_prompt),
         *history,
         ChatMessage("user", body.message),
     ]
@@ -207,6 +219,18 @@ async def chat(
             "X-Accel-Buffering": "no",
             "X-Conversation-ID": str(conversation.id),
         },
+        # runs after the answer has been sent
+        background=memory_task(
+            settings=settings,
+            client=client,
+            session_factory=session_factory,
+            http=get_http_client(request),
+            tenant_id=user.tenant_id,
+            user_id=user.id,
+            message=body.message,
+            message_id=user_message.id,
+            context=call_context,
+        ),
     )
 
 

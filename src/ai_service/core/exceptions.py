@@ -225,3 +225,11 @@ class TooManyAgentRunsError(AppError):
     status_code = 429
     code = "TOO_MANY_AGENT_RUNS"
     message = "Too many agent runs are waiting for your answer. Answer one of them first."
+
+
+class MemoryNotFoundError(AppError):
+    """Also used for another user's memory: it is not said that it exists."""
+
+    status_code = 404
+    code = "MEMORY_NOT_FOUND"
+    message = "Memory not found."

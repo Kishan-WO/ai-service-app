@@ -20,6 +20,7 @@ from ai_service.core.middlewares import (
 )
 from ai_service.core.tracing import get_tracer
 from ai_service.db.session import async_session_factory, engine
+from ai_service.services.agent_persistence import keep_runs_in_database
 from ai_service.services.job_queue import JobQueue
 from ai_service.services.llm import SettingsLLMRegistry
 from ai_service.services.llm_accounting import DbCallRecorder
@@ -40,9 +41,13 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None]:
         else None
     )
     logging.getLogger("ai_service").info("vector store: %s", settings.VECTOR_STORE)
+    # agent runs that wait for a person must still be there after a restart
+    checkpoints = await keep_runs_in_database(settings.DATABASE_URL, async_session_factory)
     try:
         yield
     finally:
+        if checkpoints is not None:
+            await asyncio.to_thread(checkpoints.close)
         await app.state.job_queue.aclose()
         if app.state.qdrant is not None:
             await app.state.qdrant.close()

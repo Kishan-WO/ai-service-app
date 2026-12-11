@@ -1,9 +1,9 @@
 """The runs of the agent that wait for a person (Day 18, task 5, step 3).
 
 A run that is waiting for a yes or a no must be found again by its id, and only by the user who
-started it. This store keeps them in memory (so it is lost when the process stops, like the saved
-state of the graph), refuses a second answer to the same question, and lets a wait that nobody
-answers run out.
+started it. This store keeps them in memory, refuses a second answer to the same question, and
+lets a wait that nobody answers run out. `agent_persistence.py` copies the waiting runs to the
+database and puts them back after a restart (Day 19, task 7).
 
 "One answer only" does not need a lock: `claim` checks the status and changes it with no `await`
 in between, and the event loop runs one piece of code at a time.
@@ -56,6 +56,22 @@ class RunStore:
         record.touched = self._clock()
         if record.status == "done":
             forget_run(str(record.run_id))  # the saved state is not needed any more
+
+    def restore(
+        self,
+        run_id: uuid.UUID,
+        tenant_id: uuid.UUID,
+        user_id: uuid.UUID,
+        outcome: RunOutcome,
+        age: float,
+    ) -> None:
+        """Put back a run that was waiting before a restart. It keeps its age, so a restart
+        does not give it more time."""
+        self.add(run_id, tenant_id, user_id, outcome).touched = self._clock() - age
+
+    def find(self, run_id: uuid.UUID) -> RunRecord | None:
+        """For the code that saves runs. A request must use `get`, which checks the owner."""
+        return self._runs.get(run_id)
 
     def get(self, run_id: uuid.UUID, user_id: uuid.UUID) -> RunRecord:
         """Another user's run is reported exactly like a missing one."""

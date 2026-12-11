@@ -17,6 +17,7 @@ os.environ["RERANKER"] = "none"
 os.environ["LANGFUSE_ENABLED"] = "false"  # no test sends a trace to the Langfuse of .env
 os.environ["QUERY_REWRITE"] = "false"  # the same for the calls to the chat model
 os.environ["MULTI_QUERY"] = "false"
+os.environ["MEMORY_ENABLED"] = "false"  # the tests of memory switch it on
 
 import httpx  # noqa: E402
 import pytest  # noqa: E402

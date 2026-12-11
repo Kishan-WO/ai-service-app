@@ -62,10 +62,14 @@ def run_migrations_offline() -> None:
 # Indexes that exist only in the migrations. An index on an expression is not declared in
 # the models (the SQLite tests have no to_tsvector), so autogenerate must leave it alone.
 INDEXES_ONLY_IN_MIGRATIONS = {"ix_chunks_text_fts"}
+# LangGraph makes and upgrades these itself (agent_persistence.py)
+LANGGRAPH_PREFIX = "checkpoint"
 
 
 def include_object(item: object, name: str | None, type_: str, *_: object) -> bool:
     """Tell autogenerate which database objects to compare with the models."""
+    if type_ in ("table", "index") and (name or "").startswith(LANGGRAPH_PREFIX):
+        return False
     return not (type_ == "index" and name in INDEXES_ONLY_IN_MIGRATIONS)
 
 
