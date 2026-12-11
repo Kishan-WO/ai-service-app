@@ -1,5 +1,6 @@
 """Database models package."""
 
+from ai_service.db.models.agent_run import AgentRun
 from ai_service.db.models.chunk import Chunk
 from ai_service.db.models.conversation import Conversation, Message
 from ai_service.db.models.document import Document
@@ -11,6 +12,7 @@ from ai_service.db.models.tenant import Tenant
 from ai_service.db.models.user import User
 
 __all__ = [
+    "AgentRun",
     "Tenant",
     "User",
     "Document",

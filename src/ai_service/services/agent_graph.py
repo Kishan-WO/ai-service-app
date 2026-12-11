@@ -28,6 +28,7 @@ from dataclasses import dataclass, replace
 from decimal import Decimal
 from typing import Any, Literal, TypedDict
 
+from langgraph.checkpoint.base import BaseCheckpointSaver
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
 from langgraph.graph import END, START, StateGraph
@@ -267,8 +268,18 @@ STATE_TYPES = [
 ] + [("ai_service.services.agent", "AgentAction")]
 
 AGENT_GRAPH = build_agent_graph()  # cannot pause: a risky tool is refused
-SAVER = InMemorySaver(serde=JsonPlusSerializer(allowed_msgpack_modules=STATE_TYPES))
-APPROVAL_GRAPH = build_agent_graph(SAVER)  # can pause: the state is saved in memory
+# In memory until the API starts and calls `use_checkpointer` with a database one.
+SAVER: BaseCheckpointSaver[str] = InMemorySaver(
+    serde=JsonPlusSerializer(allowed_msgpack_modules=STATE_TYPES)
+)
+APPROVAL_GRAPH = build_agent_graph(SAVER)  # can pause: the state is saved
+
+
+def use_checkpointer(saver: BaseCheckpointSaver[str]) -> None:
+    """Save the state of runs that can pause with `saver` from now on."""
+    global SAVER
+    SAVER = saver
+    APPROVAL_GRAPH.checkpointer = saver
 
 
 def result_from_state(state: AgentState, context: CallContext) -> AgentResult:

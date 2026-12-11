@@ -10,7 +10,7 @@ that waits. Nothing is done until the person who started the run says yes.
 
 import logging
 import uuid
-from collections.abc import AsyncGenerator, Callable
+from collections.abc import AsyncGenerator, Awaitable, Callable
 
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import StreamingResponse
@@ -39,6 +39,7 @@ from ai_service.schemas.agent import (
 from ai_service.services import agent_runs
 from ai_service.services.agent import AgentLimits
 from ai_service.services.agent_graph import RunOutcome, resume_agent_run, start_agent_run
+from ai_service.services.agent_persistence import sync_run
 from ai_service.services.agent_runs import RUNS
 from ai_service.services.agent_stream import AgentEvent, stream_resume, stream_start
 from ai_service.services.llm import CallContext
@@ -140,6 +141,7 @@ async def start(
         context=_call_context(request, user),
     )
     RUNS.add(run_id, user.tenant_id, user.id, outcome)
+    await sync_run(session_factory, run_id)
     return _response(run_id, outcome)
 
 
@@ -167,6 +169,7 @@ async def approve(
     """
     RUNS.purge()
     record = RUNS.claim(run_id, user.id)
+    await sync_run(session_factory, run_id)  # forgotten before the action runs
     try:
         outcome = await resume_agent_run(
             str(run_id),
@@ -183,6 +186,7 @@ async def approve(
         RUNS.discard(run_id)  # an unexpected failure ends the run: it cannot be told what happened
         raise
     RUNS.settle(record, outcome)
+    await sync_run(session_factory, run_id)  # it may be waiting again
     return _response(run_id, outcome)
 
 
@@ -200,6 +204,7 @@ async def agent_sse(
     events: AsyncGenerator[AgentEvent],
     run_id: uuid.UUID,
     keep: Callable[[RunOutcome], None],
+    save: Callable[[], Awaitable[None]] | None = None,  # to the database, after `keep`
 ) -> AsyncGenerator[str]:
     """Send the events of a run, and keep the run in the store once it ends.
 
@@ -214,6 +219,8 @@ async def agent_sse(
             if event.outcome is not None:
                 keep(event.outcome)  # before it is sent: the client may approve at once
                 kept = True
+                if save is not None:
+                    await save()
             if await request.is_disconnected():
                 logger.info("agent stream: the client left", extra={"run_id": str(run_id)})
                 return
@@ -268,8 +275,11 @@ async def start_stream(
     def keep(outcome: RunOutcome) -> None:
         RUNS.add(run_id, tenant_id, user_id, outcome)
 
+    async def save() -> None:
+        await sync_run(session_factory, run_id)
+
     return StreamingResponse(
-        agent_sse(request, events, run_id, keep),
+        agent_sse(request, events, run_id, keep, save),
         media_type="text/event-stream",
         headers=SSE_HEADERS,
     )
@@ -290,6 +300,7 @@ async def approve_stream(
     """Like `approve`, and watch the rest of the run: `decision`, `tool_result`, `done`."""
     RUNS.purge()
     record = RUNS.claim(run_id, user.id)  # a 404 or a 409 comes before the stream begins
+    await sync_run(session_factory, run_id)  # forgotten before the action runs
     events = stream_resume(
         str(run_id),
         body.approve,
@@ -305,8 +316,11 @@ async def approve_stream(
     def keep(outcome: RunOutcome) -> None:
         RUNS.settle(record, outcome)
 
+    async def save() -> None:
+        await sync_run(session_factory, run_id)
+
     return StreamingResponse(
-        agent_sse(request, events, run_id, keep),
+        agent_sse(request, events, run_id, keep, save),
         media_type="text/event-stream",
         headers=SSE_HEADERS,
     )
