@@ -36,7 +36,7 @@ from ai_service.services.llm_cost import compute_cost
 from ai_service.services.llm_types import ChatMessage
 from ai_service.services.prompt_registry import get_prompt
 from ai_service.services.retrieval import find_chunks
-from ai_service.services.search_service import embed_query
+from ai_service.services.search_service import EmbeddingServiceError, embed_query
 from ai_service.services.tools.builtin import registry
 from ai_service.services.vector_store import PgVectorStore
 
@@ -294,8 +294,9 @@ async def run_experiment(
                         count=count,
                     )
                     failures = 0
-                except LLMError as exc:
-                    row = {"status": "error", "error": exc.kind}
+                except (LLMError, EmbeddingServiceError) as exc:
+                    # the model or the search service: the row is sent again on the next run
+                    row = {"status": "error", "error": type(exc).__name__}
                     failures += 1
                 rows[key] = row
                 out.parent.mkdir(exist_ok=True)
