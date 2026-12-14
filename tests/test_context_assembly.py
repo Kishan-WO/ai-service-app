@@ -5,10 +5,11 @@ import uuid
 import httpx
 import pytest
 
-from ai_service.core.config import get_settings
+from ai_service.core.config import Settings, get_settings
 from ai_service.schemas.search import SearchResultItem
 from ai_service.services import context_assembly
 from ai_service.services.context_assembly import ContextTooLargeError, fit_ask, fit_chat
+from ai_service.services.context_budget import Count
 from ai_service.services.llm_types import ChatMessage
 
 from .fakes import FakeRegistry
@@ -20,7 +21,11 @@ NEW = [ChatMessage("user", "c" * 20), ChatMessage("assistant", "d" * 20)]
 
 @pytest.fixture(autouse=True)
 def count_characters(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(context_assembly, "token_count", lambda settings: len)
+
+    def characters(settings: Settings) -> Count:
+        return len
+
+    monkeypatch.setattr(context_assembly, "token_count", characters)
 
 
 def ceiling(tokens: int, monkeypatch: pytest.MonkeyPatch) -> None:
