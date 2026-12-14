@@ -1,0 +1,55 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "rows": [
+  {
+   "name": "tiny",
+   "mine": 10,
+   "model": 12
+  },
+  {
+   "name": "one question",
+   "mine": 32,
+   "model": 32
+  },
+  {
+   "name": "hindi",
+   "mine": 38,
+   "model": 35
+  },
+  {
+   "name": "hinglish",
+   "mine": 90,
+   "model": 83
+  },
+  {
+   "name": "a paragraph",
+   "mine": 242,
+   "model": 202
+  },
+  {
+   "name": "tool result (JSON)",
+   "mine": 577,
+   "model": 454
+  },
+  {
+   "name": "code",
+   "mine": 1654,
+   "model": 1590
+  },
+  {
+   "name": "all answers",
+   "mine": 1593,
+   "model": 1397
+  },
+  {
+   "name": "code twice",
+   "mine": 3301,
+   "model": 3172
+  },
+  {
+   "name": "large",
+   "mine": 6351,
+   "model": 5561
+  }
+ ]
+}
