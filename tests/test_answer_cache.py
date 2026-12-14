@@ -1,4 +1,4 @@
-"""The semantic cache of /ask. SQLite, a fake model and a fake embedding service."""
+"""The answer cache of /ask. SQLite, a fake model and a fake embedding service."""
 
 import uuid
 
@@ -10,7 +10,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from ai_service.core.config import get_settings
 from ai_service.db.models import AnswerCache, Tenant
-from ai_service.services.answer_cache import Key, lookup, markers
+from ai_service.services.answer_cache import Key, lookup, normalise
 
 from .conftest import Registrar
 from .fakes import FakeProvider, FakeRegistry
@@ -137,17 +137,23 @@ async def test_with_the_cache_off_nothing_is_saved_or_used(
 @pytest.mark.parametrize(
     "other",
     [
-        "How do I not enable CORS?",
-        "How don't I enable CORS?",
-        "How do I enable CORS in version 2?",
-        "How do I disable CORS?",
+        "How do I declare it last?",
+        "How do I turn it on for one call?",
+        "How do I not declare it first?",
+        "How can I declare it first?",
     ],
 )
-def test_a_not_or_a_number_makes_it_another_question(other: str) -> None:
-    assert markers(other) != markers("How do I enable CORS?")
+def test_other_words_are_another_question(other: str) -> None:
+    assert normalise(other) != normalise("How do I declare it first?")
 
 
-async def test_only_a_close_enough_question_is_a_hit(session_factory: Sessions) -> None:
+def test_capitals_and_spaces_do_not_matter() -> None:
+    assert normalise("  How do I   enable CORS? ") == normalise("how do i enable cors?")
+
+
+async def test_only_the_same_question_of_the_same_tenant_is_a_hit(
+    session_factory: Sessions,
+) -> None:
     async with session_factory() as session:
         tenant = Tenant(name="t")
         session.add(tenant)
@@ -157,17 +163,16 @@ async def test_only_a_close_enough_question_is_a_hit(session_factory: Sessions) 
                 tenant_id=tenant.id,
                 documents_version="v",
                 made_with="m",
-                question="How do I enable CORS?",
-                embedding=[1.0, 0.0],
+                question=normalise("How do I enable CORS?"),
                 answer="Like this. [1]",
                 citations=[],
             )
         )
         await session.flush()
 
-        def key(vector: list[float], tenant_id: uuid.UUID = tenant.id) -> Key:
-            return Key(tenant_id, "v", "m", "How can I enable CORS?", vector)
+        def key(question: str, tenant_id: uuid.UUID = tenant.id) -> Key:
+            return Key(tenant_id, "v", "m", normalise(question))
 
-        assert await lookup(session, key([0.99, 0.05]), threshold=0.97) is not None
-        assert await lookup(session, key([0.8, 0.6]), threshold=0.97) is None
-        assert await lookup(session, key([1.0, 0.0], uuid.uuid4()), threshold=0.97) is None
+        assert await lookup(session, key("how do I enable  CORS?")) is not None
+        assert await lookup(session, key("How can I enable CORS?")) is None
+        assert await lookup(session, key("How do I enable CORS?", uuid.uuid4())) is None

@@ -10,7 +10,6 @@ from typing import Sequence, Union
 
 from alembic import op
 import sqlalchemy as sa
-from pgvector.sqlalchemy import Vector
 from sqlalchemy.dialects import postgresql
 
 
@@ -30,7 +29,6 @@ def upgrade() -> None:
         sa.Column("documents_version", sa.String(length=64), nullable=False),
         sa.Column("made_with", sa.String(length=200), nullable=False),
         sa.Column("question", sa.Text(), nullable=False),
-        sa.Column("embedding", Vector(1024), nullable=False),
         sa.Column("answer", sa.Text(), nullable=False),
         sa.Column("citations", postgresql.JSONB(astext_type=sa.Text()), nullable=False),
         sa.Column("created_at", sa.DateTime(timezone=True), nullable=False),

@@ -115,11 +115,8 @@ async def ask(
             f"{body.mode or settings.SEARCH_MODE}|{settings.RERANKER}|"
             f"{settings.CONTEXT_MAX_TOKENS}",
             question=body.question,
-            vector=plan.vector,
         )
-        cached = await answer_cache.lookup(
-            session, cache_key, threshold=settings.ASK_CACHE_THRESHOLD
-        )
+        cached = await answer_cache.lookup(session, cache_key)
     results = (
         []
         if cached

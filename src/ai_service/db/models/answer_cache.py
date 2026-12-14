@@ -3,14 +3,12 @@
 import uuid
 from typing import Any
 
-from pgvector.sqlalchemy import Vector
 from sqlalchemy import ForeignKey, Index, String, Text
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 from sqlalchemy.types import JSON
 
 from ai_service.db.base import Base, TimestampMixin
-from ai_service.db.models.chunk import EMBEDDING_DIMENSIONS
 
 
 class AnswerCache(Base, TimestampMixin):
@@ -28,9 +26,6 @@ class AnswerCache(Base, TimestampMixin):
     # model, prompt version, search settings: another of these gives another answer
     made_with: Mapped[str] = mapped_column(String(200), nullable=False)
     question: Mapped[str] = mapped_column(Text, nullable=False)
-    embedding: Mapped[list[float]] = mapped_column(
-        Vector(EMBEDDING_DIMENSIONS).with_variant(JSON(), "sqlite"), nullable=False
-    )
     answer: Mapped[str] = mapped_column(Text, nullable=False)
     citations: Mapped[list[dict[str, Any]]] = mapped_column(
         JSON().with_variant(JSONB, "postgresql"), nullable=False

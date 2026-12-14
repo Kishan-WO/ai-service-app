@@ -1,17 +1,17 @@
-"""The semantic cache of /ask (Day 21, task 1).
+"""The answer cache of /ask (Day 21, task 1).
 
 A saved answer is used again only when ALL of these hold:
     the same tenant
     the tenant's documents have not changed since
     the same model, prompt and search settings
-    the two questions have the same numbers and the same "not"
-    their embeddings are very close
+    the same question: only capital letters and spaces may differ
 
-A wrong answer from a cache looks as sure as a right one, so every rule leans to "miss".
+It was first a semantic cache (close embeddings were enough). Measured on 45 questions, it
+gave the answer about "first" to a question about "last", and "on" for "off". The wrong pairs
+scored as high as the right ones, so no threshold could separate them.
 """
 
 import logging
-import re
 import uuid
 from collections.abc import AsyncGenerator
 from dataclasses import dataclass
@@ -25,15 +25,8 @@ from ai_service.schemas.ask import Citation
 from ai_service.services.ask_citations import check_citations
 from ai_service.services.ask_context import AskContext
 from ai_service.services.llm_types import STOP, Finish, StreamEvent, TextDelta
-from ai_service.services.memory_store import _similarity as similarity
 
 logger = logging.getLogger("ai_service.cache")
-
-MAX_COMPARED = 500  # the newest saved answers of a tenant that are looked at
-# words that turn a question into its opposite, which embeddings barely see
-NEGATIONS = frozenset(
-    {"not", "no", "without", "never", "cannot", "disable", "disabled", "nahi", "nahin", "mat"}
-)
 
 
 @dataclass(frozen=True)
@@ -41,15 +34,13 @@ class Key:
     tenant_id: uuid.UUID
     documents_version: str
     made_with: str
-    question: str
-    vector: list[float]
+    question: str  # as `normalise` writes it
 
 
 @dataclass(frozen=True)
 class Hit:
     answer: str
     citations: list[Citation]
-    similarity: float
 
     @property
     def context(self) -> AskContext:
@@ -57,12 +48,9 @@ class Hit:
         return AskContext("", self.citations)
 
 
-def markers(question: str) -> tuple[list[str], list[str]]:
-    """The numbers and the negations of a question."""
-    words = re.findall(r"[\w']+", question.casefold())
-    numbers = sorted(w for w in words if any(c.isdigit() for c in w))
-    negations = sorted(w for w in words if w in NEGATIONS or w.endswith("n't"))
-    return numbers, negations
+def normalise(question: str) -> str:
+    """The same question typed with other capitals or spaces is still the same question."""
+    return " ".join(question.casefold().split())
 
 
 async def documents_version(session: AsyncSession, tenant_id: uuid.UUID) -> str:
@@ -78,41 +66,29 @@ async def documents_version(session: AsyncSession, tenant_id: uuid.UUID) -> str:
 
 
 async def make_key(
-    session: AsyncSession,
-    *,
-    tenant_id: uuid.UUID,
-    made_with: str,
-    question: str,
-    vector: list[float],
+    session: AsyncSession, *, tenant_id: uuid.UUID, made_with: str, question: str
 ) -> Key:
     version = await documents_version(session, tenant_id)
-    return Key(tenant_id, version, made_with, question, vector)
+    return Key(tenant_id, version, made_with, normalise(question))
 
 
-async def lookup(session: AsyncSession, key: Key, *, threshold: float) -> Hit | None:
-    rows = await session.scalars(
+async def lookup(session: AsyncSession, key: Key) -> Hit | None:
+    row = await session.scalar(
         select(AnswerCache)
         .where(
             AnswerCache.tenant_id == key.tenant_id,
             AnswerCache.documents_version == key.documents_version,
             AnswerCache.made_with == key.made_with,
+            AnswerCache.question == key.question,
         )
         .order_by(AnswerCache.created_at.desc())
-        .limit(MAX_COMPARED)
+        .limit(1)
     )
-    wanted = markers(key.question)
-    best: tuple[float, AnswerCache] | None = None
-    for row in rows:
-        if markers(row.question) != wanted:
-            continue
-        score = similarity(key.vector, list(row.embedding))
-        if score >= threshold and (best is None or score > best[0]):
-            best = score, row
-    if best is None:
+    if row is None:
         return None
-    logger.info("cache hit, similarity %.3f", best[0])
-    citations = [Citation.model_validate(c) for c in best[1].citations]
-    return Hit(best[1].answer, citations, best[0])
+    logger.info("cache hit")
+    citations = [Citation.model_validate(c) for c in row.citations]
+    return Hit(row.answer, citations)
 
 
 async def replay(answer: str) -> AsyncGenerator[StreamEvent]:
@@ -146,7 +122,6 @@ async def save(
                     documents_version=key.documents_version,
                     made_with=key.made_with,
                     question=key.question,
-                    embedding=key.vector,
                     answer=answer,
                     citations=[c.model_dump(mode="json") for c in context.citations],
                 )
