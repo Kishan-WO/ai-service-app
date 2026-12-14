@@ -9,6 +9,7 @@ import uuid
 
 from arq import create_pool
 from arq.connections import ArqRedis, RedisSettings
+from redis.asyncio import Redis
 
 from ai_service.core.config import Settings
 
@@ -46,6 +47,14 @@ class JobQueue:
                 self._pool = await create_pool(connect, default_queue_name=QUEUE_NAME)
         async with asyncio.timeout(5):
             return await enqueue_ingestion(self._pool, job_id)
+
+    async def ping(self) -> None:
+        """Raises when Redis does not answer. A connection of its own, so it fails fast."""
+        client = Redis.from_url(self._url, socket_connect_timeout=2, socket_timeout=2)
+        try:
+            await client.ping()
+        finally:
+            await client.aclose()
 
     async def aclose(self) -> None:
         if self._pool is not None:
