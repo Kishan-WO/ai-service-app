@@ -18,6 +18,7 @@ os.environ["LANGFUSE_ENABLED"] = "false"  # no test sends a trace to the Langfus
 os.environ["QUERY_REWRITE"] = "false"  # the same for the calls to the chat model
 os.environ["MULTI_QUERY"] = "false"
 os.environ["MEMORY_ENABLED"] = "false"  # the tests of memory switch it on
+os.environ["CONTEXT_MAX_TOKENS"] = "0"  # the tests of the budget set a ceiling
 
 import httpx  # noqa: E402
 import pytest  # noqa: E402
