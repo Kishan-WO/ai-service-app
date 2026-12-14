@@ -30,7 +30,7 @@ from ai_service.schemas.chat import (
     MessageResponse,
 )
 from ai_service.services import chat_service
-from ai_service.services.context_assembly import fit_chat
+from ai_service.services.context_assembly import fit_chat, fit_tool_results
 from ai_service.services.llm import (
     CallContext,
     ChatMessage,
@@ -169,6 +169,8 @@ async def chat(
                 tools,
                 tool_context,
                 max_rounds=settings.CHAT_TOOL_MAX_ROUNDS,
+                # tool results count against the context ceiling too
+                fit=fit_tool_results(settings, tools.schemas()),
             )
         except LLMError as exc:
             raise LLMUnavailableError() from exc

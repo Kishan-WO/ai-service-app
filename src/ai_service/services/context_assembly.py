@@ -6,7 +6,8 @@ system prompt, the question and the tool schemas always go, and the rest has to 
 
 import json
 import logging
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
+from dataclasses import asdict, replace
 from typing import Any
 
 from ai_service.core.config import Settings
@@ -27,6 +28,9 @@ from ai_service.services.tokenizer import find_tokenizer_file, load_token_counte
 logger = logging.getLogger("ai_service.context")
 
 STRATEGY = "balanced"
+# the part of the ceiling that history must leave free when tools are offered
+TOOL_RESULT_ROOM = 0.25
+LEFT_OUT = "[result left out: no room in the context]"
 
 
 class ContextTooLargeError(AppError):
@@ -47,11 +51,11 @@ def token_count(settings: Settings) -> Count:
     return counter.count
 
 
-def _pack(items: list[Item], settings: Settings) -> Packed:
+def _pack(items: list[Item], settings: Settings, *, reserve: int = 0) -> Packed:
     try:
         return pack(
             items,
-            ceiling=settings.CONTEXT_MAX_TOKENS,
+            ceiling=settings.CONTEXT_MAX_TOKENS - reserve,
             shares=STRATEGIES[STRATEGY],
             count=token_count(settings),
         )
@@ -93,7 +97,9 @@ def fit_chat(
         items.append(Item("tools", "tools", json.dumps(list(tools))))
     if memory:
         items.append(Item("memory", "memory", memory))
-    packed = _pack(items + _history_items(history), settings)
+    # results of tools arrive later: history must not fill the room they need
+    reserve = int(settings.CONTEXT_MAX_TOKENS * TOOL_RESULT_ROOM) if tools else 0
+    packed = _pack(items + _history_items(history), settings, reserve=reserve)
     kept_memory = any(item.kind == "memory" for item in packed.items)
     return (system if kept_memory else base), _kept_history(history, packed)
 
@@ -121,3 +127,47 @@ def fit_ask(
         # answering "no sources" after finding some would be wrong
         raise ContextTooLargeError()
     return kept, _kept_history(history, packed)
+
+
+def fit_tool_results(
+    settings: Settings, schemas: Sequence[dict[str, Any]]
+) -> Callable[[list[ChatMessage]], list[ChatMessage]] | None:
+    """For the tool loop: shorten tool results so that each request stays under the ceiling.
+
+    None when there is no ceiling. The newest result is kept first. A result cannot be removed,
+    because every tool call must be answered, so one with no room is replaced by a short note.
+    """
+    if not settings.CONTEXT_MAX_TOKENS:
+        return None
+    count = token_count(settings)
+    offered = count(json.dumps(list(schemas)))
+
+    def fit(messages: list[ChatMessage]) -> list[ChatMessage]:
+        results = [i for i, m in enumerate(messages) if m.role == "tool"]
+        if not results:
+            return messages
+        # everything that is not a tool result, and a note for each result, is already spoken for
+        taken = offered + len(results) * count(LEFT_OUT)
+        for message in messages:
+            if message.role != "tool":
+                taken += count(message.content)
+                if message.tool_calls:
+                    taken += count(json.dumps([asdict(c) for c in message.tool_calls]))
+        newest = results[-1]
+        items = [
+            Item(f"tool_output:{i}", "tool_output", messages[i].content, rank=newest - i)
+            for i in results
+        ]
+        packed = pack(
+            items,
+            ceiling=max(0, settings.CONTEXT_MAX_TOKENS - taken),
+            shares={"tool_output": 1.0},
+            count=count,
+        )
+        kept = {item.key: item.text for item in packed.items}
+        fitted = list(messages)
+        for i in results:
+            fitted[i] = replace(messages[i], content=kept.get(f"tool_output:{i}", LEFT_OUT))
+        return fitted
+
+    return fit

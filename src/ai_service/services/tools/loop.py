@@ -12,7 +12,7 @@ import asyncio
 import json
 import logging
 import time
-from collections.abc import AsyncGenerator
+from collections.abc import AsyncGenerator, Callable
 from dataclasses import dataclass, replace
 
 from ai_service.core.tracing import get_tracer
@@ -56,6 +56,7 @@ async def run_tool_loop(
     ctx: object,
     *,
     max_rounds: int,
+    fit: Callable[[list[ChatMessage]], list[ChatMessage]] | None = None,
 ) -> ToolLoopResult:
     """Raises LLMError if a model call fails. A failing tool does not raise: the model is told."""
     messages = list(request.messages)
@@ -67,7 +68,13 @@ async def run_tool_loop(
     while True:
         may_call = rounds < max_rounds
         response = await client.generate(
-            replace(request, messages=list(messages), tools=schemas, allow_tool_calls=may_call)
+            replace(
+                request,
+                # what is sent may be shortened (Day 20); the full results stay in `messages`
+                messages=fit(list(messages)) if fit else list(messages),
+                tools=schemas,
+                allow_tool_calls=may_call,
+            )
         )
         if response.usage:
             usage = response.usage if usage is None else usage + response.usage

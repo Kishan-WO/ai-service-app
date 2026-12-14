@@ -8,11 +8,25 @@ import pytest
 from ai_service.core.config import Settings, get_settings
 from ai_service.schemas.search import SearchResultItem
 from ai_service.services import context_assembly
-from ai_service.services.context_assembly import ContextTooLargeError, fit_ask, fit_chat
+from ai_service.services.context_assembly import (
+    LEFT_OUT,
+    ContextTooLargeError,
+    fit_ask,
+    fit_chat,
+    fit_tool_results,
+)
 from ai_service.services.context_budget import Count
-from ai_service.services.llm_types import ChatMessage
+from ai_service.services.llm_types import (
+    ChatMessage,
+    LLMRequest,
+    LLMResponse,
+    ToolCall,
+    Usage,
+)
+from ai_service.services.tools.builtin import registry
+from ai_service.services.tools.loop import run_tool_loop
 
-from .fakes import FakeRegistry
+from .fakes import FakeProvider, FakeRegistry
 from .test_chat import send
 
 OLD = [ChatMessage("user", "a" * 100), ChatMessage("assistant", "b" * 100)]
@@ -144,3 +158,86 @@ async def test_the_chat_route_says_when_a_message_is_too_long(
     assert response.status_code == 413
     assert response.json()["error"]["code"] == "CONTEXT_TOO_LARGE"
     assert llm.hosted.requests == []  # no model call
+
+
+def with_results(*sizes: int) -> list[ChatMessage]:
+    """A question, then one tool call and its result for each size."""
+    messages = [ChatMessage("user", "q")]
+    for n, size in enumerate(sizes):
+        messages.append(ChatMessage("assistant", "", tool_calls=(ToolCall(f"c{n}", "t", {}),)))
+        messages.append(ChatMessage("tool", str(n) * size, tool_call_id=f"c{n}"))
+    return messages
+
+
+def test_without_a_ceiling_tool_results_are_not_touched(monkeypatch: pytest.MonkeyPatch) -> None:
+    ceiling(0, monkeypatch)
+
+    assert fit_tool_results(get_settings(), []) is None
+
+
+def test_the_newest_tool_result_is_kept_first(monkeypatch: pytest.MonkeyPatch) -> None:
+    ceiling(900, monkeypatch)
+    fit = fit_tool_results(get_settings(), [])
+    assert fit
+
+    fitted = fit(with_results(400, 400))
+
+    old, new = (m for m in fitted if m.role == "tool")
+    assert new.content == "1" * 400
+    assert old.content != "0" * 400  # shortened, or replaced by the note
+    assert [m.tool_call_id for m in fitted if m.role == "tool"] == ["c0", "c1"]
+
+
+def test_a_long_tool_result_is_shortened(monkeypatch: pytest.MonkeyPatch) -> None:
+    ceiling(600, monkeypatch)
+    fit = fit_tool_results(get_settings(), [])
+    assert fit
+
+    fitted = fit(with_results(5000))
+
+    assert "[cut: " in fitted[-1].content
+    assert sum(len(m.content) for m in fitted) < 600
+
+
+def test_with_no_room_the_result_becomes_a_note(monkeypatch: pytest.MonkeyPatch) -> None:
+    ceiling(20, monkeypatch)
+    fit = fit_tool_results(get_settings(), [])
+    assert fit
+
+    assert fit(with_results(5000))[-1].content == LEFT_OUT
+
+
+async def test_the_tool_loop_sends_the_shortened_result(monkeypatch: pytest.MonkeyPatch) -> None:
+    ceiling(900, monkeypatch)
+    call = ToolCall("c1", "get_current_time", {})
+    model = FakeProvider(
+        tool_replies=[
+            LLMResponse("", "tool_calls", Usage(1, 1), "m", "hosted", tool_calls=(call,)),
+            LLMResponse("done", "stop", Usage(1, 1), "m", "hosted"),
+        ]
+    )
+    seen: list[list[ChatMessage]] = []
+
+    def fit(messages: list[ChatMessage]) -> list[ChatMessage]:
+        seen.append(messages)
+        return [ChatMessage("user", "fitted")]
+
+    await run_tool_loop(
+        model, LLMRequest([ChatMessage("user", "q")]), registry, None, max_rounds=2, fit=fit
+    )
+
+    assert [r.messages for r in model.generated] == [[ChatMessage("user", "fitted")]] * 2
+    assert seen[1][-1].role == "tool"  # the full result is kept for the next round
+
+
+def test_history_leaves_room_for_tool_results(monkeypatch: pytest.MonkeyPatch) -> None:
+    # all the history fits under 300 by itself, but not beside the room kept for results
+    ceiling(300, monkeypatch)
+
+    _, without = fit_chat(get_settings(), base="B", system="B", history=OLD + NEW, question="q")
+    _, with_tools = fit_chat(
+        get_settings(), base="B", system="B", history=OLD + NEW, question="q", tools=[{"a": 1}]
+    )
+
+    assert without == OLD + NEW
+    assert with_tools == NEW
