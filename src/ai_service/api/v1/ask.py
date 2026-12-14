@@ -16,9 +16,10 @@ from ai_service.api.deps import (
     VectorStoreDep,
     trace_user,
 )
+from ai_service.api.quota import enforce_quota
 from ai_service.core.exceptions import LLMUnavailableError
 from ai_service.schemas.ask import AskRequest
-from ai_service.services import chat_service
+from ai_service.services import answer_cache, chat_service
 from ai_service.services.ask_context import build_context
 from ai_service.services.ask_rewrite import standalone_question
 from ai_service.services.ask_service import (
@@ -35,7 +36,9 @@ from ai_service.services.search_service import embed_query
 
 logger = logging.getLogger("ai_service.ask")
 
-router = APIRouter(prefix="/ask", tags=["ask"], dependencies=[Depends(trace_user)])
+router = APIRouter(
+    prefix="/ask", tags=["ask"], dependencies=[Depends(trace_user), Depends(enforce_quota)]
+)
 
 
 @router.post(
@@ -100,24 +103,45 @@ async def ask(
         settings=settings,
         may_rewrite=not history,  # a follow-up was just rewritten
     )
-    results = await find_chunks(
-        session,
-        store,
-        reranker,
-        settings,
-        tenant_id=user.tenant_id,
-        question=plan.question,
-        query_vector=plan.vector,
-        limit=body.limit,
-        hybrid=(body.mode or settings.SEARCH_MODE) == "hybrid",
-        other_wordings=plan.other_wordings,
-        rerank_question=search_query,
-        log_context={
-            "request_id": call_context.request_id,
-            "tenant_id": call_context.tenant_id,
-            "user_id": call_context.user_id,
-            "feature": "ask",
-        },
+    # a question this tenant asked before, about the same documents, is not answered
+    # again. A follow-up is never cached: its meaning depends on the conversation.
+    cache_key = None
+    cached = None
+    if settings.ASK_CACHE_ENABLED and not history:
+        cache_key = await answer_cache.make_key(
+            session,
+            tenant_id=user.tenant_id,
+            made_with=f"{body.backend}:{client.model}|{prompt.version}|{body.limit}|"
+            f"{body.mode or settings.SEARCH_MODE}|{settings.RERANKER}|"
+            f"{settings.CONTEXT_MAX_TOKENS}",
+            question=body.question,
+            vector=plan.vector,
+        )
+        cached = await answer_cache.lookup(
+            session, cache_key, threshold=settings.ASK_CACHE_THRESHOLD
+        )
+    results = (
+        []
+        if cached
+        else await find_chunks(
+            session,
+            store,
+            reranker,
+            settings,
+            tenant_id=user.tenant_id,
+            question=plan.question,
+            query_vector=plan.vector,
+            limit=body.limit,
+            hybrid=(body.mode or settings.SEARCH_MODE) == "hybrid",
+            other_wordings=plan.other_wordings,
+            rerank_question=search_query,
+            log_context={
+                "request_id": call_context.request_id,
+                "tenant_id": call_context.tenant_id,
+                "user_id": call_context.user_id,
+                "feature": "ask",
+            },
+        )
     )
     # what fits under the context ceiling; the citations number the chunks that stay
     results, sent_history = fit_ask(
@@ -127,10 +151,13 @@ async def ask(
         results=results,
         question=body.question,
     )
-    ask_context = build_context(results)
+    ask_context = cached.context if cached else build_context(results)
 
     # 4. the answer. With nothing found there is nothing to answer from: no model call.
-    if results:
+    if cached:
+        events = answer_cache.replay(cached.answer)
+        served_model = "cache"
+    elif results:
         messages = ask_messages(body.question, sent_history, ask_context)
         events = client.stream(LLMRequest(messages, cache_system=True, context=call_context))
         served_model = client.model
@@ -169,6 +196,12 @@ async def ask(
         conversation=conversation,
         user_text=body.question,
     )
+    answered: dict[str, str] = {}  # filled when the answer arrived completely
+
+    def done_data(answer: str) -> dict[str, object]:
+        answered["text"] = answer
+        return citation_data(answer, ask_context)
+
     return StreamingResponse(
         chat_service.chat_stream(
             request=request,
@@ -180,8 +213,11 @@ async def ask(
             model=served_model,
             session_factory=session_factory,
             log_context=log_context,
-            start_data={"search_query": plan.question},
-            done_data=lambda answer: citation_data(answer, ask_context),
+            start_data={
+                "search_query": plan.question,
+                **({"cached": True} if cached else {}),
+            },
+            done_data=done_data,
         ),
         media_type="text/event-stream",
         headers={
@@ -189,4 +225,11 @@ async def ask(
             "X-Accel-Buffering": "no",
             "X-Conversation-ID": str(conversation.id),
         },
+        # only a new answer is saved, after it has been sent
+        background=answer_cache.save_task(
+            session_factory,
+            cache_key if results else None,
+            answered,
+            ask_context,
+        ),
     )

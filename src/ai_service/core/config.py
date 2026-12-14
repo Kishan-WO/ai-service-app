@@ -203,6 +203,13 @@ class Settings(BaseSettings):
     # where a trace must not hold what a user or a document said.
     LANGFUSE_RECORD_PROMPTS: bool = True
     LANGFUSE_MAX_TEXT_CHARS: int = Field(default=6000, ge=100)
+    # Day 21: /ask may answer a question again from its saved answer (same tenant, same
+    # documents). Off by default: a wrong hit looks as sure as a right answer.
+    ASK_CACHE_ENABLED: bool = False
+    ASK_CACHE_THRESHOLD: float = Field(default=0.97, ge=0, le=1)
+    # Day 21: what one tenant may use in a day (UTC), from llm_calls. 0 = no limit.
+    TENANT_DAILY_TOKEN_LIMIT: int = Field(default=0, ge=0)
+    TENANT_DAILY_COST_LIMIT_USD: float = Field(default=0.0, ge=0)
 
     @field_validator(
         "LLM_API_KEY",

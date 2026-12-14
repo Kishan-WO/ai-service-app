@@ -25,6 +25,7 @@ from ai_service.api.deps import (
     SessionFactory,
     trace_user,
 )
+from ai_service.api.quota import enforce_quota
 from ai_service.api.v1.stream import DisconnectCheck, sse_event
 from ai_service.core.config import Settings
 from ai_service.core.exceptions import TooManyAgentRunsError
@@ -49,7 +50,9 @@ from ai_service.services.tools.agent_tools import AGENT_TOOLS
 from ai_service.services.tools.builtin import ToolContext
 from ai_service.services.vector_store import PgVectorStore, VectorStore
 
-router = APIRouter(prefix="/agent", tags=["agent"], dependencies=[Depends(trace_user)])
+router = APIRouter(
+    prefix="/agent", tags=["agent"], dependencies=[Depends(trace_user), Depends(enforce_quota)]
+)
 logger = logging.getLogger("ai_service.agent")
 
 

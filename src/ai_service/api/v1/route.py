@@ -6,9 +6,10 @@ returns the answer.  Unclear messages fall through to the large model using the 
 
 import logging
 
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, Depends, Request
 
 from ai_service.api.deps import AppSettings, CurrentUser, DbSession, Llm
+from ai_service.api.quota import enforce_quota
 from ai_service.core.middlewares import request_id_of
 from ai_service.schemas.route import RouteMeta, RouteRequest, RouteResponse
 from ai_service.services import router_service
@@ -16,7 +17,7 @@ from ai_service.services.llm_types import CallContext
 
 logger = logging.getLogger("ai_service.route")
 
-router = APIRouter(prefix="/route", tags=["route"])
+router = APIRouter(prefix="/route", tags=["route"], dependencies=[Depends(enforce_quota)])
 
 
 @router.post("", response_model=RouteResponse)
