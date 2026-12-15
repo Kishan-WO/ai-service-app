@@ -1,0 +1,13 @@
+# HTTPS in front of the app. Caddy gets and renews the certificate for $DOMAIN by itself,
+# so the domain must point at the server and ports 80 and 443 must be open.
+{$DOMAIN} {
+	# health is for monitoring; the frontend's nginx only forwards /api
+	handle /health {
+		reverse_proxy api:8000
+	}
+	handle {
+		reverse_proxy frontend:80 {
+			flush_interval -1 # streamed answers go out at once
+		}
+	}
+}

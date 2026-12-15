@@ -13,6 +13,8 @@ from typing import Any
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from sqlalchemy.exc import InterfaceError, OperationalError
+from sqlalchemy.exc import TimeoutError as PoolTimeoutError
 from starlette.datastructures import MutableHeaders
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
@@ -176,10 +178,24 @@ async def handle_unexpected_error(request: Request, exc: Exception) -> JSONRespo
     return error_response(request, 500, "INTERNAL_ERROR", "Internal server error.")
 
 
+async def handle_unreachable_service(request: Request, exc: Exception) -> JSONResponse:
+    logger.error(
+        "a service does not answer: %s",
+        type(exc).__name__,
+        extra={"request_id": request_id_of(request), "path": request.url.path},
+    )
+    return error_response(
+        request, 503, "SERVICE_UNAVAILABLE", "A service is not available. Please try again."
+    )
+
+
 def register_error_handlers(app: FastAPI) -> None:
     app.add_exception_handler(AppError, handle_app_error)
     app.add_exception_handler(StarletteHTTPException, handle_http_exception)
     app.add_exception_handler(RequestValidationError, handle_validation_error)
+    # a database (or another service) that cannot be reached is an outage, not a bug
+    for unreachable in (ConnectionError, InterfaceError, OperationalError, PoolTimeoutError):
+        app.add_exception_handler(unreachable, handle_unreachable_service)
     app.add_exception_handler(Exception, handle_unexpected_error)
 
 

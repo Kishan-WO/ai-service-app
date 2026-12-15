@@ -10,6 +10,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from qdrant_client import AsyncQdrantClient
 
+from ai_service.api import health
 from ai_service.api.v1.router import api_router
 from ai_service.core.config import get_settings
 from ai_service.core.logging import setup_logging
@@ -41,6 +42,11 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None]:
         else None
     )
     logging.getLogger("ai_service").info("vector store: %s", settings.VECTOR_STORE)
+    if settings.LLM_FALLBACK_BACKEND is None:
+        logging.getLogger("ai_service").warning(
+            "no fallback model is set (LLM_FALLBACK_BACKEND): if the model provider is down, "
+            "every answer fails"
+        )
     # agent runs that wait for a person must still be there after a restart
     checkpoints = await keep_runs_in_database(settings.DATABASE_URL, async_session_factory)
     try:
@@ -78,9 +84,7 @@ def create_app() -> FastAPI:
 
     app.include_router(api_router, prefix=settings.API_V1_PREFIX)
 
-    @app.get("/health", tags=["health"])
-    async def health() -> dict[str, str]:
-        return {"status": "ok"}
+    app.include_router(health.router)
 
     return app
 

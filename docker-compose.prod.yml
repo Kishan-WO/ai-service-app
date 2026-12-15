@@ -1,0 +1,100 @@
+# The server's stack (Day 21, task 5). It stands alone: it is NOT an override of
+# docker-compose.yml, which is for development (mounted code, reload, open ports).
+#
+#   docker compose -f docker-compose.prod.yml up -d --build
+#
+# Only Caddy is reachable from outside (80 and 443). Secrets come from .env on the server.
+name: ai-service-prod
+
+x-app: &app
+  build: .
+  image: ai-service:prod
+  restart: unless-stopped
+  env_file: .env
+  environment:
+    ENVIRONMENT: production
+    DEBUG: "false"
+    DATABASE_URL: postgresql+asyncpg://postgres:${POSTGRES_PASSWORD:?set it in .env}@postgres:5432/ai_service
+    REDIS_URL: redis://redis:6379/0
+    TOKENIZER_PATH: /opt/bge-m3/tokenizer.json
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set it in .env}
+      POSTGRES_DB: ai_service
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d ai_service"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    <<: *app
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: ["sh", "-c", "alembic upgrade head && uvicorn ai_service.main:app --host 0.0.0.0 --port 8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=8)"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 20s
+
+  worker:
+    <<: *app
+    depends_on:
+      api:
+        condition: service_healthy  # the api applies the migrations first
+    command: ["arq", "ai_service.worker.WorkerSettings"]
+    healthcheck:
+      test: ["CMD", "arq", "ai_service.worker.WorkerSettings", "--check"]
+      interval: 10s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - frontend
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN:?set it in .env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data  # the certificates: keep them
+
+volumes:
+  postgres_data:
+  redis_data:
+  caddy_data:

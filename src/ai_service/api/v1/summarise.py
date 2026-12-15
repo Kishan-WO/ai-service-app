@@ -7,9 +7,10 @@ covers. This route loads the caller's documents, runs the chain and shapes the a
 
 import logging
 
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, Depends, Request
 
 from ai_service.api.deps import AppSettings, CurrentUser, DbSession, Llm
+from ai_service.api.quota import enforce_quota
 from ai_service.core.exceptions import DocumentTooLongError, SummariseFailedError
 from ai_service.core.middlewares import request_id_of
 from ai_service.schemas.summarise import (
@@ -29,7 +30,7 @@ from ai_service.services.summarise_service import (
 
 logger = logging.getLogger("ai_service.summarise")
 
-router = APIRouter(prefix="/summarise", tags=["summarise"])
+router = APIRouter(prefix="/summarise", tags=["summarise"], dependencies=[Depends(enforce_quota)])
 
 
 @router.post("", response_model=SummariseResponse)

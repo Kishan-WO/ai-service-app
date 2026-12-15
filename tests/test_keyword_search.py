@@ -4,7 +4,6 @@ What the SQL finds was checked separately, read only, on PostgreSQL (notes/day-1
 what is sent to the database, what comes back, and that the SQL still fits the index.
 """
 
-import re
 import uuid
 from pathlib import Path
 from types import SimpleNamespace
@@ -18,7 +17,7 @@ MIGRATION = (
     Path(__file__).resolve().parents[1]
     / "alembic"
     / "versions"
-    / "dc9c9cd03744_full_text_index_on_chunks.py"
+    / "e6f9b2c4d013_stored_search_column_on_chunks.py"
 )
 
 
@@ -88,11 +87,13 @@ async def test_rows_become_results_in_the_order_the_database_gave() -> None:
     assert second.metadata == {}  # a row without metadata
 
 
-def test_the_search_uses_the_same_expression_as_the_index() -> None:
-    """PostgreSQL uses an expression index only for the same expression. If the migration
-    and the search drift apart, nothing fails: the search just stops using the index."""
-    found = re.findall(r'sa\.text\("(to_tsvector\(.*\))"\)', MIGRATION.read_text("utf-8"))
+def test_the_search_reads_the_stored_column_and_not_the_text_again() -> None:
+    """If the query went back to to_tsvector on the text, nothing would fail: every search
+    would only be slow again."""
+    migration = MIGRATION.read_text("utf-8")
 
-    assert found == [module._CHUNK_VECTOR.replace("c.text", "text")]
+    assert "ADD COLUMN text_search tsvector" in migration
+    assert module._CHUNK_VECTOR == "c.text_search"
     # both places in the query: the filter and the ranking
     assert module._SQL.text.count(module._CHUNK_VECTOR) == 2
+    assert "to_tsvector" not in module._SQL.text

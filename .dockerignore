@@ -13,3 +13,10 @@ notes/
 # the React app has its own image (frontend/Dockerfile)
 frontend/
 .env.*
+
+# large or private files that must not reach the image (Day 21)
+*.zip
+*.dump
+*.sql
+.eval-cache/
+scripts/results/

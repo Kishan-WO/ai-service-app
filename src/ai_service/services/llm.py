@@ -11,6 +11,7 @@ import everything from one place.
 """
 
 import logging
+from dataclasses import replace
 
 import httpx2
 from anthropic import AsyncAnthropic
@@ -134,7 +135,11 @@ class SettingsLLMRegistry:
                     "hosted_large": s.LLM_LARGE_REQUESTS_PER_MINUTE,
                 }.get(backend, 0),
             )
-            self._stacks[backend] = RetryingClient(client, RetryPolicy.from_settings(s))
+            policy = RetryPolicy.from_settings(s)
+            if s.LLM_FALLBACK_BACKEND:
+                # another provider is waiting: do not keep the user on a dead one
+                policy = replace(policy, attempts=min(policy.attempts, 2))
+            self._stacks[backend] = RetryingClient(client, policy)
         return self._stacks[backend]
 
     def _adapter(self, backend: Backend) -> LLMClient:

@@ -20,6 +20,7 @@ from ai_service.api.deps import (
     get_reranker,
     trace_user,
 )
+from ai_service.api.quota import enforce_quota
 from ai_service.core.exceptions import LLMUnavailableError
 from ai_service.mcp_server.auth import MCP_URL, create_mcp_token
 from ai_service.schemas.chat import (
@@ -53,7 +54,9 @@ logger = logging.getLogger("ai_service.chat")
 # one answer takes seconds, so the token /chat makes for the MCP server lives only minutes
 MCP_CHAT_TOKEN_LIFETIME = timedelta(minutes=5)
 
-router = APIRouter(prefix="/chat", tags=["chat"], dependencies=[Depends(trace_user)])
+router = APIRouter(
+    prefix="/chat", tags=["chat"], dependencies=[Depends(trace_user), Depends(enforce_quota)]
+)
 
 
 @router.post(
