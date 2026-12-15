@@ -30,6 +30,7 @@ from ai_service.schemas.chat import (
     MessageResponse,
 )
 from ai_service.services import chat_service
+from ai_service.services.context_assembly import fit_chat, fit_tool_results
 from ai_service.services.llm import (
     CallContext,
     ChatMessage,
@@ -110,6 +111,15 @@ async def chat(
         user_id=user.id,
         message=body.message,
     )
+    # what fits under the context ceiling (off when CONTEXT_MAX_TOKENS is 0)
+    system_prompt, history = fit_chat(
+        settings,
+        base=prompt.render(),
+        system=system_prompt,
+        history=history,
+        question=body.message,
+        tools=tool_registry.schemas() if body.use_tools else (),
+    )
     messages = [
         ChatMessage("system", system_prompt),
         *history,
@@ -159,6 +169,8 @@ async def chat(
                 tools,
                 tool_context,
                 max_rounds=settings.CHAT_TOOL_MAX_ROUNDS,
+                # tool results count against the context ceiling too
+                fit=fit_tool_results(settings, tools.schemas()),
             )
         except LLMError as exc:
             raise LLMUnavailableError() from exc

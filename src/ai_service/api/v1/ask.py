@@ -27,6 +27,7 @@ from ai_service.services.ask_service import (
     citation_data,
     no_answer_events,
 )
+from ai_service.services.context_assembly import fit_ask
 from ai_service.services.llm import CallContext, ChatMessage, LLMError, LLMRequest, StreamStart
 from ai_service.services.retrieval import find_chunks
 from ai_service.services.search_plan import plan_search
@@ -118,11 +119,19 @@ async def ask(
             "feature": "ask",
         },
     )
+    # what fits under the context ceiling; the citations number the chunks that stay
+    results, sent_history = fit_ask(
+        settings,
+        system=prompt.render(),
+        history=history,
+        results=results,
+        question=body.question,
+    )
     ask_context = build_context(results)
 
     # 4. the answer. With nothing found there is nothing to answer from: no model call.
     if results:
-        messages = ask_messages(body.question, history, ask_context)
+        messages = ask_messages(body.question, sent_history, ask_context)
         events = client.stream(LLMRequest(messages, cache_system=True, context=call_context))
         served_model = client.model
     else:

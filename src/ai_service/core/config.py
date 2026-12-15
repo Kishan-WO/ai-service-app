@@ -81,6 +81,9 @@ class Settings(BaseSettings):
     # Day 19: after each /chat message, remember facts about the user. It costs at least
     # one more model call per message.
     MEMORY_ENABLED: bool = True
+    # Day 20: the most tokens /chat and /ask may put into one request (my own count,
+    # see scripts/day20_token_check.py). 0 = no limit, as before.
+    CONTEXT_MAX_TOKENS: int = Field(default=0, ge=0)
 
     # Embeddings (Day 10)
     JINA_API_KEY: SecretStr | None = None
