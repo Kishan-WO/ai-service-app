@@ -9,6 +9,7 @@ import uuid
 import httpx
 from sqlalchemy import select, text
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import defer
 
 from ai_service.core.config import Settings
 from ai_service.core.exceptions import AppError
@@ -31,6 +32,7 @@ class EmbeddingServiceError(AppError):
     status_code = 502
     code = "EMBEDDING_SERVICE_ERROR"
     message = "The embedding service failed. Please try again."
+
 
 @traced(
     "embedding",
@@ -144,6 +146,9 @@ async def search_chunks(
 
     stmt = (
         select(Chunk, score_expr)
+        # the stored vectors are compared inside PostgreSQL and are not needed here; loading
+        # and parsing about 70 of them took much of the CPU time of a request
+        .options(defer(Chunk.embedding, raiseload=True))
         .where(Chunk.tenant_id == tenant_id)
         .order_by(distance_expr)
         .limit(limit)

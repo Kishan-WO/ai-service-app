@@ -61,7 +61,9 @@ def run_migrations_offline() -> None:
 
 # Indexes that exist only in the migrations. An index on an expression is not declared in
 # the models (the SQLite tests have no to_tsvector), so autogenerate must leave it alone.
-INDEXES_ONLY_IN_MIGRATIONS = {"ix_chunks_text_fts"}
+INDEXES_ONLY_IN_MIGRATIONS = {"ix_chunks_text_search"}
+# filled by PostgreSQL itself from the text; not in the model, SQLite has no tsvector
+COLUMNS_ONLY_IN_MIGRATIONS = {"text_search"}
 # LangGraph makes and upgrades these itself (agent_persistence.py)
 LANGGRAPH_PREFIX = "checkpoint"
 
@@ -69,6 +71,8 @@ LANGGRAPH_PREFIX = "checkpoint"
 def include_object(item: object, name: str | None, type_: str, *_: object) -> bool:
     """Tell autogenerate which database objects to compare with the models."""
     if type_ in ("table", "index") and (name or "").startswith(LANGGRAPH_PREFIX):
+        return False
+    if type_ == "column" and name in COLUMNS_ONLY_IN_MIGRATIONS:
         return False
     return not (type_ == "index" and name in INDEXES_ONLY_IN_MIGRATIONS)
 

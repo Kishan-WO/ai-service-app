@@ -10,9 +10,9 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from ai_service.schemas.search import SearchResultItem
 
-# The chunk side must be written like the index of migration dc9c9cd03744, with the values in
-# the SQL itself and not as parameters, or PostgreSQL does not use the index.
-_CHUNK_VECTOR = "to_tsvector('english', replace(c.text, '.', ' '))"
+# The chunk side is a column that PostgreSQL fills itself (migration e6f9b2c4d013), with a GIN
+# index. Ranking must not build it from the text again: that was most of the time of a search.
+_CHUNK_VECTOR = "c.text_search"
 
 # The question side: one phrase for each word between spaces, joined with | (any of them).
 # Inside a word a dot is read as a space, so the parts of response_model or
