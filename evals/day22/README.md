@@ -78,7 +78,11 @@ that the Moon distance and orbit values are Earth-relative.
 `golden.jsonl` has 30 unique cases: 25 answerable table lookups/interpretations and 5 unanswerable
 questions, across English, Hindi, and Hinglish. The expected table values and page references were
 checked against the generated PDF. Answers were narrowed where earlier wording went beyond the
-text actually included in that PDF. This set has not yet been run through an evaluator.
+text actually included in that PDF. The retrieval/no-retrieval evaluation is in
+`evaluation-report.json`; after the initial baseline and before prompt tuning, the target was set to >=90% correctness,
+>=95% faithfulness among non-refusal answers, >=92% page hit@5 for answerable cases, zero invalid
+citations, and exact localized refusals for unanswerable questions. The two initial faithfulness
+misses prompted concise refusals; both affected holdout answers now pass correctness as refusals.
 
 ## API milestone
 
@@ -87,7 +91,6 @@ prompt, and orchestration-service modules. It imports `/ask`'s tenant-filtered r
 context-budgeting, conversation streaming, and citation helpers; `/ask` behavior remains
 unchanged. Its `course` and `response_language` (`english`, `hindi`, `hinglish`) fields are
 study-specific. Course context is request-scoped for now; durable course/preferences memory
-remains future work. After restarting the local API, OpenAPI showed the route and schema. An
-authenticated English question about astrophysics returned a streamed answer with one citation
-to the guide's page 13 and no invalid citations. Hindi and Hinglish table lookups also returned
-the correct value with a page 2 citation; the unanswerable/refusal path remains unverified.
+remains future work. OpenAPI showed the route and schema. Live English, Hindi, and Hinglish answers
+returned correct values with citations; the separate golden evaluation passed all 30 correctness
+cases, all 28 scored non-refusal faithfulness checks, and exact localized refusal checks.

@@ -5,7 +5,6 @@ tenant-scoped retrieval, context budgeting, conversations, streaming, and citati
 """
 
 import re
-import uuid
 from collections.abc import AsyncGenerator
 
 import httpx
@@ -35,9 +34,11 @@ from ai_service.services.llm import (
     TextDelta,
 )
 from ai_service.services.llm_types import STOP
+from ai_service.services.memory_recall import with_memories
+from ai_service.services.memory_turn import memory_task
 from ai_service.services.prompt_registry import get_prompt
-from ai_service.services.retrieval import find_chunks
 from ai_service.services.rerank import Reranker
+from ai_service.services.retrieval import find_chunks
 from ai_service.services.search_plan import plan_search
 from ai_service.services.search_service import embed_query
 from ai_service.services.vector_store import VectorStore
@@ -157,7 +158,15 @@ async def answer_study_question(
         },
     )
 
-    system = _system_message(body.response_language)
+    system = await with_memories(
+        _system_message(body.response_language),
+        settings=settings,
+        session_factory=session_factory,
+        get_http=lambda: http_client,
+        tenant_id=user.tenant_id,
+        user_id=user.id,
+        message=f"{body.course or ''}\n{body.question}",
+    )
     results, sent_history = fit_ask(
         settings,
         system=system,
@@ -232,4 +241,15 @@ async def answer_study_question(
             "X-Accel-Buffering": "no",
             "X-Conversation-ID": str(conversation.id),
         },
+        background=memory_task(
+            settings=settings,
+            client=client,
+            session_factory=session_factory,
+            http=http_client,
+            tenant_id=user.tenant_id,
+            user_id=user.id,
+            message=f"Course: {body.course or ''}\n{body.question}",
+            message_id=user_message.id,
+            context=call_context,
+        ),
     )

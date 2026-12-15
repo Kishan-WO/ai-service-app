@@ -60,6 +60,8 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
+      study-mcp:
+        condition: service_healthy
     ports:
       - "8000:8000"
     env_file:
@@ -70,6 +72,7 @@ services:
       - REDIS_URL=redis://redis:6379/0
       # the file built into the image; set here so that an empty value in .env cannot hide it
       - TOKENIZER_PATH=/opt/bge-m3/tokenizer.json
+      - STUDY_MCP_URL=http://study-mcp:8766/mcp
       # pgvector (default) or qdrant, from the shell or .env
       - VECTOR_STORE=${VECTOR_STORE:-pgvector}
     volumes:
@@ -83,6 +86,34 @@ services:
       timeout: 5s
       retries: 5
       start_period: 20s
+
+  study-mcp:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ai-service-study-mcp
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://postgres:postgres@postgres:5432/ai_service
+      - QDRANT_URL=http://qdrant:6333
+      - TOKENIZER_PATH=/opt/bge-m3/tokenizer.json
+      - VECTOR_STORE=${VECTOR_STORE:-pgvector}
+      - STUDY_MCP_HOST=0.0.0.0
+      - STUDY_MCP_URL=http://study-mcp:8766/mcp
+    volumes:
+      - ./src:/app/src
+    command: ["python", "-m", "ai_service.mcp_server.study_server"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; s=socket.create_connection(('127.0.0.1',8766),3); s.close()"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
 
   worker:
     # Day 11: runs the jobs that the API puts in Redis (ARQ). Same image and code as the API.

@@ -15,6 +15,7 @@ from ai_service.api.v1 import (
     search,
     stream,
     study,
+    study_agent,
     summarise,
 )
 
@@ -30,5 +31,6 @@ api_router.include_router(summarise.router)
 api_router.include_router(search.router)
 api_router.include_router(ask.router)
 api_router.include_router(study.router)
+api_router.include_router(study_agent.router)
 api_router.include_router(agent.router)
 api_router.include_router(memories.router)

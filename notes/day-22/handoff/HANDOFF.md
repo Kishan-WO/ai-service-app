@@ -2,74 +2,69 @@
 
 Updated: 2026-12-15
 Workspace: `C:\Projects\ai-eng\ai-service`
-Branch: `day-22` (created from `day-21`; Day 22 changes are currently uncommitted)
+Branch: `day-22`; changes are uncommitted. Do not commit unless asked.
 
-## Goal
+## Goal and boundaries
 
-Build the Day 22 Study Material Assistant: multilingual, grounded answers with citations,
-student-specific course/preferences memory, and teacher doubt-ticket creation behind approval.
-Keep institute data isolated. See `../README.md` for the original acceptance checklist.
+Build a multilingual Study Material Assistant with grounded answers, citations, user memory,
+approval-gated doubt tickets, and tenant isolation. Keep the existing `/ask` behavior unchanged.
+The feature has its own `/api/v1/study/ask`, `/api/v1/study/agent`, prompt, orchestration, and
+MCP server. Shared retrieval, memory, streaming, citations, auth, agent graph, and quota hooks are
+reused.
 
-## Completed
+## Implemented and verified
 
-- Reviewed the Day 22 plan and mapped requirements to the existing service.
-- Chose NASA's *Space-Based Astronomy: An Educator Guide with Activities* as a fresh corpus.
-- Copied the PDF to `evals/day22/corpus/space-based-astronomy.pdf` (5,496,393 bytes).
-- Recorded its source, rights notice, and AI attribution caveat in `evals/day22/README.md`.
-- Inspected extraction: 106 pages, about 190,677 cleaned characters; three pages empty and
-  eight pages under 100 characters. OCR trial restored spacing but interleaved columns.
-- Ingested in a dedicated Day 22 tenant: 145 chunks. A targeted search found the astrophysics
-  definition on page 13; a broad telescope query had an unrelated top result.
-- Updated the corpus notes and Day 22 plan with these findings and the remaining table-data gap.
-- Added `POST /api/v1/study/ask` with a dedicated API handler, request schema, prompt, and
-  orchestration service. It reuses tenant-filtered retrieval, context budgeting, conversation
-  streaming, and citation helpers while leaving old `/ask` behavior unchanged. Optional `course`
-  and `response_language` fields support the study flow; no-retrieval replies are localized for
-  Hindi/Hinglish. Course context is request-scoped and not saved to memory.
-- Verified the live OpenAPI includes `/api/v1/study/ask` and `StudyQuestionRequest`. One
-  authenticated English question returned SSE successfully with a page 13 citation and no
-  invalid citations. Hindi/Hinglish refusal and multi-turn behavior are not verified yet.
-- Added a generated two-page planetary metric table PDF based on a cited NSSDCA fact table and
-  ingested it into the Day 22 tenant in four chunks. English, Hindi, and Hinglish diameter
-  questions returned 142,984 km with a page 2 citation and no invalid citations.
-- Checked the Moon distance footnote through `/study/ask`; it returned the Earth-relative
-  caveat with citations to both table pages.
-- Drafted `evals/day22/golden.jsonl` with 30 unique questions (25 answerable and 5 unanswerable)
-  across English, Hindi, and Hinglish. Reviewed its table values and page references against the
-  generated PDF; tightened answers that previously claimed more than the indexed text supports.
-  The set has not been run through an evaluator.
-- Updated Day 22 and corpus notes to describe the endpoint and current limits.
+- Fresh NASA astronomy educator guide and a project-generated populated planetary table are in
+  `evals/day22/corpus/`; sources, rights, parse limitations, and attribution notes are in
+  `evals/day22/README.md`. The PDFs were ingested into a dedicated Day 22 tenant.
+- Study ask supports English, Hindi, Hinglish, citations, optional course context, and existing
+  user-scoped memory extraction/recall. Existing `/ask` implementation was left unchanged.
+- The 30-item golden evaluation is recorded in `evals/day22/evaluation-report.json`: retrieval
+  correctness 30/30, baseline 7/30, faithfulness 28/28 scored non-refusal answers, hit@5 25/25,
+  zero invalid citations, and refusal judgments on all five unanswerables (only two exactly
+  match the requested localized refusal; three add explanation). Mean answer costs
+  are $0.000695 retrieval and $0.000103 baseline; p95 latency 28.6s and 7.0s. Judge costs are
+  excluded.
+- Separate study MCP tools support tenant-scoped material search and a ticket action requiring
+  explicit approval. Live search, rejected and approved ticket paths passed. Docker Compose
+  config validated; API and study MCP were healthy during live checks.
+- Cross-session memory checks confirmed a saved preference affected a later answer, the supplied
+  course was saved, and a corrected biology course superseded the older astronomy fact. A separate
+  empty-tenant retrieval check returned no study-tenant
+  value or citation. Provider-down returned a clean 502 `LLM_UNAVAILABLE` response.
+- Ruff, compile/import, OpenAPI, and Compose configuration checks passed earlier. No automated
+  test suite was run.
 
-## Current limitations and decisions
+## Remaining work and limitations
 
-- The guide's visible color worksheet table is blank; it cannot answer table value questions.
-- NASA's Planetary Fact Sheet is a candidate populated table source:
-  https://nssdc.gsfc.nasa.gov/planetary/factsheet/index.html
-- Preserve citations to source/page, disclose the source, and do not imply NASA endorsement.
-- Existing service features can be reused: `/ask`, ingestion, hybrid retrieval/citations,
-  memory, agent approval, retries/quotas, and Langfuse. A Day 22-specific MCP ticket integration,
-  30+ item evaluation set, no-retrieval baseline, and end-to-end measurements are still needed.
-- Course context is request-scoped; it is not yet saved as durable student memory. No automated
-  Day 22 tests have been run.
+1. Broaden tenant isolation checks to ingestion, memory, and ticket operations. The demo ticket
+   board is shared in-memory storage, so it is not a durable or tenant-isolated production
+   backend.
+2. The user model has no teacher role; the initiating authenticated user approved the test
+   ticket. Add real teacher authorization before deployment.
+3. Fallback backend is unset and daily tenant quota defaults were not exercised. A clean provider
+   failure was checked; retries/fallback/quota rejection still need explicit operational checks.
+4. Langfuse was not configured for this run. Capture stage traces and cost breakdown when
+   credentials are available. Current evaluation cost omits judge calls and does not establish a
+   production cost per 1,000 requests.
+5. Make all unanswerable answers use the exact localized refusal, add guide-specific questions
+   to the table-heavy golden set, analyze five worst answers, and document a clean-checkout
+   deployment procedure. Parser has low-text pages and column spacing artifacts; OCR fallback is
+   absent.
 
-## Next steps
+## Files and state
 
-1. Add guide-specific examples to diversify the 30-item table-focused golden set, then run the
-   evaluator and compare retrieval-enabled answers with the no-retrieval baseline.
-2. Implement the MCP search/ticket tools and human approval path by
-   reusing existing service components.
-3. Verify Hindi/Hinglish refusals, multi-turn memory behavior, and citations on more cases.
-4. Evaluate retrieval and no-retrieval baselines, tenant isolation, memory, provider fallback,
-   traces, latency, and cost; document the actual results.
+- Evaluation runner: `scripts/day22_eval.py`; resumable cache is ignored under `.eval-cache/day22/`.
+- Day 22 plan and checklist: `notes/day-22/README.md`.
+- Corpus notes and evaluation details: `evals/day22/README.md`.
+- Handoff PDF: regenerate from this Markdown using `python notes/day-22/handoff/generate_handoff.py`.
+- The temporary memory/tenant test users were deleted; the disposable approved ticket was cleared
+  by restarting the study MCP container.
+- Existing `/ask` behavior was not intentionally modified. Current working tree includes
+  uncommitted Day 22 files and edits; inspect `git status` before any branch action.
 
 ## Resume procedure
 
-After conversation compaction, read this handoff PDF first, then this Markdown file and
-`notes/day-22/README.md`. Inspect current Git status before editing.
-
-## Git state at handoff
-
-`day-22` contains the Day 22 feature commit. The `day-21` branch remains at its existing
-`origin/day-21` commit. The two empty Day 21 placeholders were removed. Existing `/ask` endpoint,
-schema, and message helpers are restored unchanged; `router.py` only registers the new Day 22
-router. The study assistant now has its own request schema, prompt, and orchestration service.
+Read this handoff, `../README.md`, and `evals/day22/README.md`; inspect `git status` and the active
+branch, then resume from the remaining-work list above. Do not repeat completed live checks unless
+the service state or code has changed.
