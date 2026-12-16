@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { route } from '../api/client.js'
 import Markdown from '../components/Markdown.jsx'
 import Button from '../components/ui/Button.jsx'
+import TextArea from '../components/ui/TextArea.jsx'
 import { BackendSelect, ErrorBox, KeyValues, PageHeader } from '../components/common.jsx'
 
 const SAMPLES = [
@@ -44,7 +45,7 @@ export default function RouterPlayground() {
       <form className="card" onSubmit={run}>
         <label>
           Message
-          <textarea rows={3} value={message} onChange={(e) => setMessage(e.target.value)} maxLength={4000} />
+          <TextArea rows={3} value={message} onChange={(e) => setMessage(e.target.value)} maxLength={4000} />
         </label>
         <div className="row">
           <span className="muted">Samples:</span>

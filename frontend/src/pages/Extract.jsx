@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { extract } from '../api/client.js'
 import Button from '../components/ui/Button.jsx'
 import { BackendSelect, ErrorBox, KeyValues, PageHeader } from '../components/common.jsx'
+import TextArea from '../components/ui/TextArea.jsx'
 
 const SAMPLES = [
   'hi, mera naam Rohan Mehta hai, Surat se. Data science course ke baare me janna tha, budget 50k tak hai. jaldi batao, kal tak. 98765 43210',
@@ -40,7 +41,7 @@ export default function Extract() {
       <form className="card" onSubmit={run}>
         <label>
           Enquiry text
-          <textarea rows={5} value={text} onChange={(e) => setText(e.target.value)} maxLength={8000} />
+          <TextArea rows={5} value={text} onChange={(e) => setText(e.target.value)} maxLength={8000} />
         </label>
         <div className="row">
           <span className="muted">Samples:</span>

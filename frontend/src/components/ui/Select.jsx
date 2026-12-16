@@ -10,6 +10,8 @@ export default function Select({
   options, // [{ value, label, description? }]
   direction = 'down',
   size = 'md',
+  className = '',
+  fullWidth = false,
   id,
   'aria-label': ariaLabel,
   disabled = false,
@@ -68,7 +70,7 @@ export default function Select({
   }
 
   return (
-    <div className={`select ${size} ${direction}`} ref={root}>
+    <div className={`select ${size} ${direction}${fullWidth ? ' full-width' : ''} ${className}`.trim()} ref={root}>
       <button
         type="button"
         id={id}

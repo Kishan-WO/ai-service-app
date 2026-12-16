@@ -10,6 +10,7 @@ Notes are grouped by **day**. Inside a day they follow **the order of the plan's
 | **6** | [day-6/](day-6/README.md) | Reliability, cost and providers: retry, fallback, limits, cost logging, prompt caching, 50 messy inputs | [day-6/README.md](day-6/README.md) |
 | **7** | [day-7/](day-7/README.md) | Prompt engineering: the prompt registry and a measured prompt comparison (in progress) | [day-7/README.md](day-7/README.md) |
 | **8** | [day-8/](day-8/questions/README.md) | LLM orchestration: the router, the parallel summarise chain, the LangGraph router explained line by line | [day-8/questions/05-router-graph-line-by-line.md](day-8/questions/05-router-graph-line-by-line.md) |
+| **22** | [day-22/](day-22/README.md) | Study Material Assistant: tenant-scoped study Q&A, citations, memory, MCP ticket approval, evaluation, and observability | [day-22/REVIEW-ORDER.md](day-22/REVIEW-ORDER.md) |
 
 ## What is in each day folder
 ```

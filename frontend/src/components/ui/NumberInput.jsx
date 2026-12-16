@@ -1,4 +1,5 @@
 import Icon from '../Icon.jsx'
+import Input from './Input.jsx'
 
 // A number field with minus and plus buttons (instead of the browser's tiny spinner arrows).
 export default function NumberInput({ value, onChange, min = 0, max = 100, step = 1, 'aria-label': ariaLabel }) {
@@ -8,7 +9,7 @@ export default function NumberInput({ value, onChange, min = 0, max = 100, step 
       <button type="button" className="icon" onClick={() => onChange(clamp(value - step))} disabled={value <= min} aria-label="Decrease">
         <Icon name="minus" size={14} />
       </button>
-      <input
+      <Input
         inputMode="numeric"
         aria-label={ariaLabel}
         value={value}

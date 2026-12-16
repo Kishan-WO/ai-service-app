@@ -37,6 +37,7 @@ export function BackendSelect({
   defaultLabel,
   direction = 'down',
   size = 'md',
+  fullWidth = false,
 }) {
   const options = [
     ...(allowDefault ? [{ value: '', label: defaultLabel ?? 'default' }] : []),
@@ -51,6 +52,7 @@ export function BackendSelect({
       options={options}
       direction={direction}
       size={size}
+      fullWidth={fullWidth}
     />
   )
 }

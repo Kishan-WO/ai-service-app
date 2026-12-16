@@ -75,14 +75,20 @@ that the Moon distance and orbit values are Earth-relative.
 
 ## Golden set draft
 
-`golden.jsonl` has 30 unique cases: 25 answerable table lookups/interpretations and 5 unanswerable
-questions, across English, Hindi, and Hinglish. The expected table values and page references were
-checked against the generated PDF. Answers were narrowed where earlier wording went beyond the
-text actually included in that PDF. The retrieval/no-retrieval evaluation is in
-`evaluation-report.json`; after the initial baseline and before prompt tuning, the target was set to >=90% correctness,
->=95% faithfulness among non-refusal answers, >=92% page hit@5 for answerable cases, zero invalid
-citations, and exact localized refusals for unanswerable questions. The two initial faithfulness
-misses prompted concise refusals; both affected holdout answers now pass correctness as refusals.
+`golden.jsonl` has 35 unique cases: 30 answerable questions across table lookups, table notes,
+astronomy concepts, and guide activities; plus 5 unanswerable questions. The cases cover English,
+Hindi, and Hinglish. Expected values and page references were checked against the PDFs. The original
+30-case target was set after the first baseline and before prompt tuning. Five guide questions were
+added later, with a final target of >=32/35 correctness, >=95% answerable faithfulness, >=28/30
+relevant pages at hit@5, zero invalid citations, and exact localized refusals for all five
+unanswerables.
+
+The final retrieval/no-retrieval comparison is in `evaluation-report.json`: 35/35 retrieval
+correctness, 7/35 baseline correctness, 30/30 answerable faithfulness, 30/30 relevant-page hit@5,
+36 citations with zero invalid, and 5/5 exact refusals. The five slowest answers were reviewed and
+all passed correctness and faithfulness judging. Mean answer-model cost was about $0.685 per 1,000
+retrieval questions and p95 latency was 28.6 s. Judge costs are excluded; see the report for
+per-setup results and slowest-answer details.
 
 ## API milestone
 
@@ -90,7 +96,8 @@ The Day 22 entry point is `POST /api/v1/study/ask`, implemented in separate stud
 prompt, and orchestration-service modules. It imports `/ask`'s tenant-filtered retrieval,
 context-budgeting, conversation streaming, and citation helpers; `/ask` behavior remains
 unchanged. Its `course` and `response_language` (`english`, `hindi`, `hinglish`) fields are
-study-specific. Course context is request-scoped for now; durable course/preferences memory
-remains future work. OpenAPI showed the route and schema. Live English, Hindi, and Hinglish answers
-returned correct values with citations; the separate golden evaluation passed all 30 correctness
-cases, all 28 scored non-refusal faithfulness checks, and exact localized refusal checks.
+study-specific. A course can be supplied per request, and explicit course and preference facts
+were verified in cross-session memory checks. OpenAPI showed the route and schema. Live English,
+Hindi, and Hinglish answers returned correct values with citations; the expanded golden evaluation
+passed all 35 correctness cases, all 30 answerable faithfulness checks, and exact localized
+refusal checks.

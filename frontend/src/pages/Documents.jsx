@@ -4,6 +4,7 @@ import { ErrorBox, PageHeader, Spinner, formatDate } from '../components/common.
 import Button from '../components/ui/Button.jsx'
 import { useConfirm } from '../components/ui/Confirm.jsx'
 import FileInput from '../components/ui/FileInput.jsx'
+import Input from '../components/ui/Input.jsx'
 
 const PAGE_SIZE = 20
 
@@ -83,7 +84,7 @@ export default function Documents() {
       <form className="card upload" onSubmit={upload}>
         <FileInput file={file} onChange={setFile} accept=".txt,.md,.pdf" hint=".txt, .md or .pdf, up to 20 MB" />
         <div className="row">
-          <input
+          <Input
             className="grow"
             placeholder="Title (optional)"
             value={title}
@@ -104,6 +105,7 @@ export default function Documents() {
         ) : data.items.length === 0 ? (
           <p className="muted">No documents yet. Upload one above.</p>
         ) : (
+          <div className="table-scroll document-table-scroll">
           <table className="table">
             <thead>
               <tr>
@@ -133,6 +135,7 @@ export default function Documents() {
               ))}
             </tbody>
           </table>
+          </div>
         )}
         {data.total > PAGE_SIZE && (
           <div className="pager">

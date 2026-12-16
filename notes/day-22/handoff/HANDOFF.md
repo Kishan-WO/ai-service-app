@@ -1,8 +1,9 @@
 # Day 22 handoff
 
-Updated: 2026-12-15
+Updated: 2026-12-16
 Workspace: `C:\Projects\ai-eng\ai-service`
-Branch: `day-22`; changes are uncommitted. Do not commit unless asked.
+Branch: `day-22`; this session's changes are uncommitted. Latest commit before this work is
+`48b2ad3` (`Add Day 22 study assistant work in progress`).
 
 ## Goal and boundaries
 
@@ -19,38 +20,46 @@ reused.
   `evals/day22/README.md`. The PDFs were ingested into a dedicated Day 22 tenant.
 - Study ask supports English, Hindi, Hinglish, citations, optional course context, and existing
   user-scoped memory extraction/recall. Existing `/ask` implementation was left unchanged.
-- The 30-item golden evaluation is recorded in `evals/day22/evaluation-report.json`: retrieval
-  correctness 30/30, baseline 7/30, faithfulness 28/28 scored non-refusal answers, hit@5 25/25,
-  zero invalid citations, and refusal judgments on all five unanswerables (only two exactly
-  match the requested localized refusal; three add explanation). Mean answer costs
-  are $0.000695 retrieval and $0.000103 baseline; p95 latency 28.6s and 7.0s. Judge costs are
-  excluded.
-- Separate study MCP tools support tenant-scoped material search and a ticket action requiring
-  explicit approval. Live search, rejected and approved ticket paths passed. Docker Compose
-  config validated; API and study MCP were healthy during live checks.
+- The expanded 35-item golden evaluation is in `evals/day22/evaluation-report.json`: retrieval
+  correctness 35/35, baseline 7/35, faithfulness 30/30 answerable cases, hit@5 30/30, zero invalid
+  citations across 36 citations, and exact localized refusals 5/5. Mean answer-model costs are
+  $0.000685 retrieval and $0.000109 baseline; p95 latency is 28.6s and 6.5s. Judge costs are
+  excluded. The five slowest responses were reviewed and passed both correctness and faithfulness.
+- The study stream now canonicalizes explicit refusal openings into the required localized short
+  refusal. The evaluator uses the same canonicalization. A local stream check passed for English,
+  Hindi, Hinglish and a normal cited answer.
+- Added five source-checked guide questions (astrophysics, cosmology, astrophysics objects, color
+  mixing, and overlapping shadows); all passed retrieval correctness and faithfulness.
+- Separate study MCP tools support tenant-scoped material search and a tenant-keyed in-memory
+  ticket action requiring explicit approval. Live search, rejected and approved ticket paths passed.
+  Docker Compose config validated; API and study MCP were healthy during live checks.
 - Cross-session memory checks confirmed a saved preference affected a later answer, the supplied
   course was saved, and a corrected biology course superseded the older astronomy fact. A separate
   empty-tenant retrieval check returned no study-tenant
   value or citation. Provider-down returned a clean 502 `LLM_UNAVAILABLE` response.
+- A local tenant-scope check confirmed approval proofs reject a different tenant, user, or changed
+  ticket payload, and that the in-memory ticket board returns no tickets for another tenant.
+- A live two-tenant ingestion/memory check passed: tenant A ingested one temporary file; tenant B
+  saw no document or job and got 404 for both foreign IDs. Tenant A listed and recalled its
+  temporary memory; tenant B listed and recalled none. Both tenants and dependent test data were
+  deleted afterward.
 - Ruff, compile/import, OpenAPI, and Compose configuration checks passed earlier. No automated
   test suite was run.
 
 ## Remaining work and limitations
 
-1. Broaden tenant isolation checks to ingestion, memory, and ticket operations. The demo ticket
-   board is shared in-memory storage, so it is not a durable or tenant-isolated production
-   backend.
-2. The user model has no teacher role; the initiating authenticated user approved the test
+1. The user model has no teacher role; the initiating authenticated user approved the test
    ticket. Add real teacher authorization before deployment.
-3. Fallback backend is unset and daily tenant quota defaults were not exercised. A clean provider
+2. Fallback backend is unset and daily tenant quota defaults were not exercised. A clean provider
    failure was checked; retries/fallback/quota rejection still need explicit operational checks.
-4. Langfuse was not configured for this run. Capture stage traces and cost breakdown when
-   credentials are available. Current evaluation cost omits judge calls and does not establish a
-   production cost per 1,000 requests.
-5. Make all unanswerable answers use the exact localized refusal, add guide-specific questions
-   to the table-heavy golden set, analyze five worst answers, and document a clean-checkout
-   deployment procedure. Parser has low-text pages and column spacing artifacts; OCR fallback is
-   absent.
+3. Langfuse is now configured in the local `.env`; for Docker the API uses
+   `LANGFUSE_BASE_URL=http://host.docker.internal:3001`. The API was restarted and trace delivery
+   was confirmed in the Langfuse UI. Existing Study Assistant generation, retrieval, and embedding
+   observations are visible. Verify whether the request-level root trace is grouped and named as
+   expected. Current evaluation cost omits judge calls and is only an answer-model estimate per
+   1,000 questions.
+4. Replay the documented clean-checkout setup path in `notes/day-22/README.md`. The corpus parser
+   has low-text pages and column spacing artifacts; OCR fallback is absent.
 
 ## Files and state
 

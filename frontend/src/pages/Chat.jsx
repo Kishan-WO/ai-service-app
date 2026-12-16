@@ -9,6 +9,7 @@ import {
 import { BackendSelect, ErrorBox, Spinner, formatDate } from '../components/common.jsx'
 import Icon from '../components/Icon.jsx'
 import Button from '../components/ui/Button.jsx'
+import TextArea from '../components/ui/TextArea.jsx'
 import { useConfirm } from '../components/ui/Confirm.jsx'
 import Markdown from '../components/Markdown.jsx'
 
@@ -229,7 +230,7 @@ export default function Chat() {
 
         <div className="composer-wrap">
           <div className="composer">
-            <textarea
+            <TextArea
               ref={textareaRef}
               value={input}
               onChange={(e) => {

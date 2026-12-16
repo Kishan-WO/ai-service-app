@@ -91,6 +91,98 @@ export function uploadDocument(file, title) {
   return request('/documents/upload', { method: 'POST', form })
 }
 
+export function ingestDocument(file, title) {
+  const form = new FormData()
+  form.append('file', file)
+  if (title) form.append('title', title)
+  return request('/ingest', { method: 'POST', form })
+}
+
+export const getIngestionJob = (jobId) => request(`/ingest/${jobId}`)
+
+// ---------- retrieval and RAG
+export const search = ({ query, limit = 5, mode = 'hybrid' }) =>
+  request('/search', { method: 'POST', json: { query, limit, mode } })
+
+async function streamJson(path, body, { signal, on }) {
+  let res
+  try {
+    res = await fetch(`${BASE}${path}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${getToken()}` },
+      body: JSON.stringify(body),
+      signal,
+    })
+  } catch (err) {
+    throw networkError(err)
+  }
+  if (!res.ok) {
+    if (res.status === 401) onUnauthorized()
+    throw await toApiError(res)
+  }
+
+  const reader = res.body.getReader()
+  const decoder = new TextDecoder()
+  let buffer = ''
+  const dispatch = (block) => {
+    let event = 'message'
+    const data = []
+    for (const line of block.split('\n')) {
+      if (line.startsWith('event:')) event = line.slice(6).trim()
+      else if (line.startsWith('data:')) data.push(line.slice(5).trimStart())
+    }
+    if (data.length) on[event]?.(JSON.parse(data.join('\n')))
+  }
+  for (;;) {
+    let chunk
+    try {
+      chunk = await reader.read()
+    } catch (err) {
+      throw networkError(err)
+    }
+    if (chunk.done) break
+    buffer += decoder.decode(chunk.value, { stream: true }).replace(/\r\n/g, '\n')
+    let split
+    while ((split = buffer.indexOf('\n\n')) !== -1) {
+      dispatch(buffer.slice(0, split))
+      buffer = buffer.slice(split + 2)
+    }
+  }
+  if (buffer.trim()) dispatch(buffer)
+}
+
+export const streamAsk = (question, { backend = 'hosted', limit = 5, mode, signal, on }) =>
+  streamJson('/ask', { question, backend, limit, ...(mode ? { mode } : {}) }, { signal, on })
+
+export const streamStudyAsk = (
+  question,
+  { backend = 'hosted', limit = 5, mode, course, responseLanguage, signal, on },
+) =>
+  streamJson(
+    '/study/ask',
+    {
+      question,
+      backend,
+      limit,
+      ...(mode ? { mode } : {}),
+      ...(course ? { course } : {}),
+      ...(responseLanguage ? { response_language: responseLanguage } : {}),
+    },
+    { signal, on },
+  )
+
+// ---------- personal memory
+export const listMemories = (limit = 100, offset = 0) =>
+  request(`/memories?limit=${limit}&offset=${offset}`)
+export const deleteMemory = (id) => request(`/memories/${id}`, { method: 'DELETE' })
+
+// ---------- Day 22 study agent (MCP tools and explicit ticket approval)
+export const startStudyAgent = (question) =>
+  request('/study/agent', { method: 'POST', json: { question } })
+export const getStudyAgentRun = (runId) => request(`/study/agent/${runId}`)
+export const decideStudyAgentRun = (runId, approve) =>
+  request(`/study/agent/${runId}/approve`, { method: 'POST', json: { approve } })
+
 // ---------- conversations
 export const listConversations = (limit = 50, offset = 0) =>
   request(`/chat/conversations?limit=${limit}&offset=${offset}`)
@@ -118,51 +210,12 @@ export const summarise = (documentIds, backend, concurrency) =>
 // ---------- chat: Server-Sent Events over a POST
 // EventSource cannot send a POST body or an Authorization header, so the stream is read from
 // fetch() and split into events by hand. Events: start, token, done, error (see chat_service.py).
-export async function streamChat({ message, conversationId, backend, signal, on }) {
-  let res
-  try {
-    res = await fetch(`${BASE}/chat`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${getToken()}` },
-      body: JSON.stringify({
-        message,
-        backend,
-        ...(conversationId ? { conversation_id: conversationId } : {}),
-      }),
-      signal,
-    })
-  } catch (err) {
-    throw networkError(err)
-  }
-  if (!res.ok) {
-    if (res.status === 401) onUnauthorized()
-    throw await toApiError(res)
-  }
-
-  const reader = res.body.getReader()
-  const decoder = new TextDecoder()
-  let buffer = ''
-  const dispatch = (block) => {
-    let event = 'message'
-    const data = []
-    for (const line of block.split('\n')) {
-      if (line.startsWith('event:')) event = line.slice(6).trim()
-      else if (line.startsWith('data:')) data.push(line.slice(5).trimStart())
-    }
-    if (data.length) on[event]?.(JSON.parse(data.join('\n')))
-  }
-  for (;;) {
-    const { value, done } = await reader.read()
-    if (done) break
-    buffer += decoder.decode(value, { stream: true }).replace(/\r\n/g, '\n')
-    let split
-    while ((split = buffer.indexOf('\n\n')) !== -1) {
-      dispatch(buffer.slice(0, split))
-      buffer = buffer.slice(split + 2)
-    }
-  }
-  if (buffer.trim()) dispatch(buffer)
-}
+export const streamChat = ({ message, conversationId, backend, signal, on }) =>
+  streamJson(
+    '/chat',
+    { message, backend, ...(conversationId ? { conversation_id: conversationId } : {}) },
+    { signal, on },
+  )
 
 // ---------- agent: the same Server-Sent Events, for a new run and for the answer to an approval
 // Events: start, model, decision, tool_result, and at the end waiting_for_approval, done or error.

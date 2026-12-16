@@ -1,6 +1,15 @@
 {
   "dataset": "evals\\day22\\golden.jsonl",
-  "questions": 30,
+  "questions": 35,
+  "dataset_composition": {
+    "answerable": 30,
+    "unanswerable": 5,
+    "by_language": {
+      "english": 20,
+      "hindi": 8,
+      "hinglish": 7
+    }
+  },
   "judge_model": "gemini-3.5-flash-lite",
   "answer_model": "gemini-3.1-flash-lite",
   "limit": 5,
@@ -8,54 +17,104 @@
   "retrieval_mode": "hybrid",
   "summary": {
     "retrieval": {
-      "questions": 30,
-      "correctness_pass": 30,
-      "correctness_judged": 30,
-      "faithfulness_pass": 28,
-      "faithfulness_judged": 28,
+      "questions": 35,
+      "correctness_pass": 35,
+      "correctness_judged": 35,
+      "faithfulness_pass": 30,
+      "faithfulness_judged": 30,
       "retrieval_hit_at_5": 1.0,
-      "answer_model_usd_mean": 0.0006948666666666667,
+      "answer_model_usd_mean": 0.0006848642857142857,
       "answer_p95_ms": 28553.0,
       "by_language": {
         "english": {
-          "questions": 18,
-          "correct_pass": 18
+          "questions": 20,
+          "correct_pass": 20
         },
         "hindi": {
-          "questions": 6,
-          "correct_pass": 6
+          "questions": 8,
+          "correct_pass": 8
         },
         "hinglish": {
-          "questions": 6,
-          "correct_pass": 6
+          "questions": 7,
+          "correct_pass": 7
         }
+      },
+      "exact_refusals": {
+        "questions": 5,
+        "pass": 5
       }
     },
     "no_retrieval": {
-      "questions": 30,
+      "questions": 35,
       "correctness_pass": 7,
-      "correctness_judged": 30,
+      "correctness_judged": 35,
       "faithfulness_pass": 0,
       "faithfulness_judged": 0,
       "retrieval_hit_at_5": null,
-      "answer_model_usd_mean": 0.00010309166666666666,
-      "answer_p95_ms": 6997.8,
+      "answer_model_usd_mean": 0.00010892857142857142,
+      "answer_p95_ms": 6473.8,
       "by_language": {
         "english": {
-          "questions": 18,
+          "questions": 20,
           "correct_pass": 4
         },
         "hindi": {
-          "questions": 6,
+          "questions": 8,
           "correct_pass": 1
         },
         "hinglish": {
-          "questions": 6,
+          "questions": 7,
           "correct_pass": 2
         }
+      },
+      "exact_refusals": {
+        "questions": 5,
+        "pass": 5
       }
     }
   },
+  "citation_validation": {
+    "retrieval_answers": 35,
+    "citation_count": 36,
+    "invalid_citation_count": 0
+  },
+  "slowest_answers_review": [
+    {
+      "id": "D22-01",
+      "latency_ms": 43881.3,
+      "answer": "According to the Planetary Fact Sheet, the diameter of Jupiter is 142,984 kilometers [1].",
+      "correctness": "pass",
+      "faithfulness": "pass"
+    },
+    {
+      "id": "D22-21",
+      "latency_ms": 28553.0,
+      "answer": "Jupiter ka diameter 142,984 kilometers hai [1].",
+      "correctness": "pass",
+      "faithfulness": "pass"
+    },
+    {
+      "id": "D22-19",
+      "latency_ms": 10692.0,
+      "answer": "शनि की सूर्य से औसत दूरी 1432.0 (10^6 किमी) है [1]।",
+      "correctness": "pass",
+      "faithfulness": "pass"
+    },
+    {
+      "id": "D22-04",
+      "latency_ms": 10017.6,
+      "answer": "Saturn's average distance from the Sun is 1,432.0 million kilometers [1].",
+      "correctness": "pass",
+      "faithfulness": "pass"
+    },
+    {
+      "id": "D22-06",
+      "latency_ms": 9520.0,
+      "answer": "Yes, according to the table, Mercury has a global magnetic field [1].",
+      "correctness": "pass",
+      "faithfulness": "pass"
+    }
+  ],
   "answers": {
     "D22-01:retrieval": {
       "answer": "According to the Planetary Fact Sheet, the diameter of Jupiter is 142,984 kilometers [1].",
@@ -2482,16 +2541,16 @@
       }
     },
     "D22-26:retrieval": {
-      "answer": "I do not know the answer to your question based on the provided study material. The sources contain information regarding NASA programs, astrophysics, and educational resources, but do not mention tuition fees for any coaching institute.",
+      "answer": "I don't know based on the provided study material.",
       "model": "gemini-3.1-flash-lite",
       "usage": {
-        "input_tokens": 2128,
-        "output_tokens": 41,
+        "input_tokens": 2278,
+        "output_tokens": 12,
         "cache_read_tokens": 0,
         "cache_write_tokens": 0
       },
-      "cost_usd": "0.00059350",
-      "ms": 3513.6,
+      "cost_usd": "0.00058750",
+      "ms": 5456.4,
       "search_query": "What is the coaching institute's annual tuition fee for its physics course?",
       "retrieved": [
         {
@@ -2551,34 +2610,103 @@
       }
     },
     "D22-26:no_retrieval": {
-      "answer": "I do not know the answer to your question based on the provided study material, as no source documents were supplied.",
+      "answer": "I don't know based on the provided study material.",
       "model": "gemini-3.1-flash-lite",
       "usage": {
-        "input_tokens": 258,
-        "output_tokens": 23,
+        "input_tokens": 408,
+        "output_tokens": 12,
         "cache_read_tokens": 0,
         "cache_write_tokens": 0
       },
-      "cost_usd": "0.00009900",
-      "ms": 2022.5,
+      "cost_usd": "0.00012000",
+      "ms": 5691.4,
       "search_query": null,
       "retrieved": [],
+      "citations": {
+        "citations": [],
+        "invalid_citations": []
+      }
+    },
+    "D22-27:retrieval": {
+      "answer": "I don't know based on the provided study material.",
+      "model": "gemini-3.1-flash-lite",
+      "usage": {
+        "input_tokens": 3038,
+        "output_tokens": 12,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "cost_usd": "0.00077750",
+      "ms": 2209.0,
+      "search_query": "What is Jupiter's exact number of individual rings?",
+      "retrieved": [
+        {
+          "chunk_id": "127ab75e-391f-565c-81b8-bc95327c36c2",
+          "document_id": "1184ddbd-d80c-48c8-9ad7-b16d009d1c33",
+          "chunk_index": 2,
+          "page_start": 2,
+          "page_end": 2,
+          "title": "Planetary Fact Sheet - Metric Study Table",
+          "score": 0.03278688524590164,
+          "text": "This project-created learning artifact is not an official NASA publication.\nProperty\nUnit\nJupiter\nSaturn\nUranus\nNeptune\nPluto\nMass\n10^24 kg\n1898\n568\n86.8\n102\n0.0130\nDiameter\nkm\n142,984\n120,536\n51,118\n49,528\n2376\nDensity\nkg/m^3\n1326\n687\n1270\n1638\n1850\nGravity\nm/s^2\n23.1\n9.0\n8.7\n11.0\n0.6\nEscape velocity\nkm/s\n59.5\n35.5\n21.3\n23.5\n1.2\nRotation period\nhours\n9.9\n10.7\n-17.2\n16.1\n-153.3\nLength of day\nhours\n9.9\n10.7\n17.2\n16.1\n153.3\nDistance from Sun\n10^6 km\n778.5\n1432.0\n2867.0\n4515.0\n5906.4\nPerihelion\n10^6 km\n740.6\n1357.6\n2732.7\n4471.1\n4436.8\nAphelion\n10^6 km\n816.4\n1506.5\n3001.4\n4558.9\n7375.9\nOrbital period\ndays\n4331\n10,747\n30,589\n59,800\n90,560\nOrbital velocity\nkm/s\n13.1\n9.7\n6.8\n5.4\n4.7\nOrbital inclination\ndegrees\n1.3\n2.5\n0.8\n1.8\n17.2\nOrbital eccentricity\nunitless\n0.049\n0.052\n0.047\n0.010\n0.244\nObliquity to orbit\ndegrees\n3.1\n26.7\n97.8\n28.3\n119.5\nMean temperature\nCelsius\n-110\n-140\n-195\n-200\n-225\nSurface pressure\nbars\nUnknown*\nUnknown*\nUnknown*\nUnknown*\n0.00001\nNumber of moons\ncount\n95\n274\n28\n16\n5\nRing system\nyes/no\nYes\nYes\nYes\nYes\nNo\nGlobal magnetic field\nyes/no\nYes\nYes\nYes\nYes\nUnknown\nMoon notes: its distance, perihelion, and aphelion values are Earth-relative; its orbital period is sidereal and its orbital velocity is around Earth."
+        },
+        {
+          "chunk_id": "cda97694-68e6-5407-b667-af514761c7c0",
+          "document_id": "1184ddbd-d80c-48c8-9ad7-b16d009d1c33",
+          "chunk_index": 0,
+          "page_start": 1,
+          "page_end": 1,
+          "title": "Planetary Fact Sheet - Metric Study Table",
+          "score": 0.030117753623188408,
+          "text": "Planetary Fact Sheet - Metric Data\nStudy table transcription for retrieval and table-question evaluation. This project-created learning artifact is not an official NASA publication.\nProperty\nUnit\nMercury\nVenus\nEarth\nMoon\nMars\nMass\n10^24 kg\n0.330\n4.87\n5.97\n0.073\n0.642\nDiameter\nkm\n4879\n12,104\n12,756\n3475\n6792\nDensity\nkg/m^3\n5429\n5243\n5514\n3340\n3934\nGravity\nm/s^2\n3.7\n8.9\n9.8\n1.6\n3.7\nEscape velocity\nkm/s\n4.3\n10.4\n11.2\n2.4\n5.0\nRotation period\nhours\n1407.6\n-5832.5\n23.9\n655.7\n24.6\nLength of day\nhours\n4222.6\n2802.0\n24.0\n708.7\n24.7\nDistance from Sun\n10^6 km\n57.9\n108.2\n149.6\n0.384*\n228.0\nPerihelion\n10^6 km\n46.0\n107.5\n147.1\n0.363*\n206.7\nAphelion\n10^6 km\n69.8\n108.9\n152.1\n0.406*\n249.3\nOrbital period\ndays\n88.0\n224.7\n365.2\n27.3*\n687.0\nOrbital velocity\nkm/s\n47.4\n35.0\n29.8\n1.0*\n24.1\nOrbital inclination\ndegrees\n7.0\n3.4\n0.0\n5.1\n1.8\nOrbital eccentricity\nunitless\n0.206\n0.007\n0.017\n0.055\n0.094\nObliquity to orbit\ndegrees\n0.034\n177.4\n23.4\n6.7\n25.2\nMean temperature\nCelsius\n167\n464\n15\n-20\n-65\nSurface pressure\nbars\n0\n92\n1\n0\n0.01\nNumber of moons\ncount\n0\n0\n1\n0\n2\nRing system\nyes/no\nNo\nNo\nNo\nNo\nNo\nGlobal magnetic field\nyes/no\nYes\nNo\nYes\nNo\nNo\nMoon notes: its distance, perihelion, and aphelion values are Earth-relative; its orbital period is sidereal and its orbital velocity is around Earth."
+        },
+        {
+          "chunk_id": "88ca1b0b-37bb-55ef-a2b5-38fb524df508",
+          "document_id": "4b59eb30-22c2-4b74-af26-d43f01546358",
+          "chunk_index": 73,
+          "page_start": 55,
+          "page_end": 56,
+          "title": "Space-Based Astronomy Educator Guide",
+          "score": 0.030090497737556562,
+          "text": "As the radiation emerges from the photosphere or surface of\nthe star, some wavelengths of radiation may be\nmissing. The missing components produce dark\nSpace-BasedAstronomyI 49Activity Guide for Science, Mathematics, and Technology Education\n\nlines, called absorption lines, in the star's spectra.\nThe lines are created as the radiation passes\nthrough the outer gaseous layers of the star.\nSome of that radiation will be absorbed as various gas atoms present there resonate. Absorption\nlines tell what elements are present in the outer\ngaseous layers of the star.\nManagement and Tips:\nStudents may experience a little difficulty in\nmaking the paper ring resonator work at first.\nThe main thing is to be consistent in the shaking\nof the rings. Although they will be changing\nfrom low to high frequencies, after the changes\nare made, the frequencies should be held constant and vary significantly. Erratic shaking will\nproduce erratic movement in the rings.\nSee the extensions below for other ways of\ndemonstrating resonance.\nAssessment:\nAsk students to explain the concept of resonance\nand how it applies to electromagnetic radiation\ncoming to Earth from space.\nExtensions:\n• Resonance can be demonstrated in a number of ways. If you have sympathetic tuning\nforks (available from school science supply\ncompanies), arrange the bases so that they\nface each other, Strike one fork and the other\nfork, set to the same frequency, will begin\nvibrating as well. Touch the first fork to\ndampen its vibration and you will hear the\nSympathetic Tu \"\n\\\n50 I National Aeronautics\nand Space AdministrationI"
+        },
+        {
+          "chunk_id": "a9d27096-07f7-5676-8fef-04ea8b8e1d6d",
+          "document_id": "4b59eb30-22c2-4b74-af26-d43f01546358",
+          "chunk_index": 114,
+          "page_start": 86,
+          "page_end": 86,
+          "title": "Space-Based Astronomy Educator Guide",
+          "score": 0.029827662395050816,
+          "text": "As the lights flash,\neach student should check off the appropriate box in the practice column. To make\nsense later, the students must check off the\nboxes representing right or left flashes in the\nexact sequence of the flashing lights. Refer to\nthe sample on the next page to see how to\nmake the checks.\nFor the practice columns, total up the numbers each sequential flash represents. For\nexample, if all flashes are with the left flashlight, the value is 0+0+0+0+0+0 = 0. If six\nflashes are all with the right flashlight, the\nvalue of the binary number is 63. The first\nright flash represents a 1, the second is 2, the\nthird is 4, the fourth is 8, the fifth is 16, and\nthe sixth is 32 (1+2+4+8+16+32=63). The\nfollowing sequence of flashes is 37: Right,\nLeft, Right, Left, Left, Right. After the boxes\nare filled in, the students total the numbers\nin the two columns. The answer will give\nstudents the total value of the number that\nwas transmitted. (In this activity, the number will represent a letter in a message. With\nthe Hubble Space Telescope, the number\nwill represent the brightness of a particular\npoint on an image.)\nAfter the students become familiar with the\nmethod, transmit a message to the them.\nCreate the message by referring to the substitution code in the following pages. Replace\neach word in your message with the corresponding code number. For example,\n\"Hello!\" would convert to 7, 4, 11, 11, 24,\n38. Next, convert each code number into a\nbinary number."
+        },
+        {
+          "chunk_id": "b9bcd398-5d47-505b-8921-dae4582d4274",
+          "document_id": "4b59eb30-22c2-4b74-af26-d43f01546358",
+          "chunk_index": 116,
+          "page_start": 87,
+          "page_end": 87,
+          "title": "Space-Based Astronomy Educator Guide",
+          "score": 0.029273504273504274,
+          "text": "The Hubble\nSpace Telescope uses four CCDs arranged in a\nsquare. The surface of each CCD is a grid consisting of 800 vertical and 800 horizontal lines that\ncreate a total of 640,000 light sensitive squares\ncalled pixels for picture elements. With four\nCCDs, the total number of pixels in the Hubble\nSpace Telescope CCD array is 2,560,000.\nPhotons of light fall on the CCD array and are\nconverted into digital computer data. A numerical value is assigned to the number of photons\nreceived on each of the more than two million\npixels. This number represents the brightness of\nthe light falling on each pixel. The numbers range\nfrom 0 to 255. This range yields 256 shades of\ngray ranging from black (0) to white (255).\nThese numbers are translated into a binary computer code on board the spacecraft. A binary\nnumber is a simple numeric code consisting of a\nspecific sequence of on and off radio signals.\nThey are the same codes that are used in computers. A binary number radio transmission can\nbe compared to a flashing light. When the light\nis on, the value of the signal is a specific number.\nWhen the light is off, the value is 0. (In this\nactivity the right flashlight is the 1 and the left\nflashlight is the 0. Although the activity could be\ndone with 1 flashlight, it would be difficult for\nstudents to determine how may O's are being\ntransmitted when the light is off. Computers\nprecisely time the interval to determine how\nmany 0's are in the sequence. Using a second\nflashlight for O's makes it easy for students to\ndetermine the number of O's.)\nA binary number usually consists of 8 bits (1\nbyte). The first bit in the sequence represents a 1."
+        }
+      ],
       "citations": {
         "citations": [],
         "invalid_citations": []
       }
     },
     "D22-27:no_retrieval": {
-      "answer": "I do not know the answer to your question based on the provided study material, as no sources were provided.",
+      "answer": "I don't know based on the provided study material.",
       "model": "gemini-3.1-flash-lite",
       "usage": {
-        "input_tokens": 254,
-        "output_tokens": 22,
+        "input_tokens": 404,
+        "output_tokens": 12,
         "cache_read_tokens": 0,
         "cache_write_tokens": 0
       },
-      "cost_usd": "0.00009650",
-      "ms": 6117.7,
+      "cost_usd": "0.00011900",
+      "ms": 705.7,
       "search_query": null,
       "retrieved": [],
       "citations": {
@@ -2586,17 +2714,86 @@
         "invalid_citations": []
       }
     },
-    "D22-28:no_retrieval": {
-      "answer": "क्षमा करें, लेकिन मेरे पास उपलब्ध अध्ययन सामग्री में आपकी अगली भौतिकी परीक्षा की तारीख के बारे में कोई जानकारी नहीं है।",
+    "D22-28:retrieval": {
+      "answer": "दिए गए अध्ययन सामग्री के आधार पर मुझे इसका उत्तर नहीं पता।",
       "model": "gemini-3.1-flash-lite",
       "usage": {
-        "input_tokens": 253,
-        "output_tokens": 26,
+        "input_tokens": 2226,
+        "output_tokens": 14,
         "cache_read_tokens": 0,
         "cache_write_tokens": 0
       },
-      "cost_usd": "0.00010225",
-      "ms": 5908.7,
+      "cost_usd": "0.00057750",
+      "ms": 1380.7,
+      "search_query": "मेरी अगली भौतिकी परीक्षा किस तारीख को है?",
+      "retrieved": [
+        {
+          "chunk_id": "941f41eb-0f8a-5810-b5ec-bb3bb141f1bf",
+          "document_id": "4b59eb30-22c2-4b74-af26-d43f01546358",
+          "chunk_index": 8,
+          "page_start": 13,
+          "page_end": 13,
+          "title": "Space-Based Astronomy Educator Guide",
+          "score": 0.01639344262295082,
+          "text": "ASTROPHYSICS\nJust a few decades ago, the word astronomy was a general term that described\nthe science of the planets, moons,Sun and stars, and all other heavenly bodies. In\nother words, astronomy meant the study of anything beyond Earth.Although still\nan applicable term, modern astronomy,like most other sciences, has been divided\nand subdivided into many specialties. Disciplines that study the planets include\nplanetary geology and planetary atmospheres.The study of the particles and fields\nin space is divided into magnetosphericphysics, ionosphericphysics, and cosmic\nand heliospheric physics.The Sun has its own solar physics discipline. The origin\nand evolution of the universe is the subject of cosmology.\nGenerally, objects beyond our solar system are\nhandled in the field of astrophysics. These\ninclude stars, the interstellar medium, other\nobjects in our Milky Way Galaxy, and galaxies\nbeyond our own.\nNASA defines astrophysics as the investigation\nof astronomical bodies by remote sensing from\nEarth or its vicinity. Because the targets of the\nastrophysicist are generally beyond human\nreach even with our fastest rockets, astrophysicists concentrate solely on what the electromagnetic spectrum can tell them about the\nuniverse. NASA's astrophysics program has\nthree goals: to understand the origin and fate\nof the universe; to describe the fundamental\nlaws of physics; and to discover the nature and\nevolution of galaxies, stars, and the solar system."
+        },
+        {
+          "chunk_id": "9b837454-98ec-5986-88df-aca00473dd69",
+          "document_id": "4b59eb30-22c2-4b74-af26-d43f01546358",
+          "chunk_index": 95,
+          "page_start": 72,
+          "page_end": 72,
+          "title": "Space-Based Astronomy Educator Guide",
+          "score": 0.016129032258064516,
+          "text": "Resolving Power - With telescopes as powerful\nas the Hubble Space Telescope, resolving power\nbecomes important. Resolving power is the\nability of a telescope to separate two closely\nspaced objects. For example, a bright star to the\nnaked eye might actually be two closely-spaced\nstars in a telescope. Resolving power is measured in arc seconds. An arc second is 1:3,600th\nof a degree.\nManagement and Tips:\nIn this light gathering power activity, younger\nstudents can use larger objects such as pennies,\nwashers, or poker chips in place of the paper\npunchouts. Discs can be eliminated entirely by\ndrawing the circles directly on graph paper and\ncounting the squares to estimate light gathering\npower of different sized lenses and mirrors.\nWhen students notice that the punchouts do not\nentirely cover the circles, ask them what they\nshould do to compensate for the leftover space.\nExtensions:\n• Compare the light gathering power of the\nvarious lenses you collected with the human\neye. Have students measure the diameters, in\ncentimeters, of each lens. Hold a small plastic ruler in front of each student's eye in the\nclass and derive an average pupil diameter\nfor all students. Be careful not to touch eyes\nwith the ruler. If you have an astronomical\ntelescope, determine its light gathering\npower over the unaided human eye.\n• If an astronomical telescope is available,\nhave students calculate the actual magnification power of the telescope with its various lenses.\n• Have students calculate the focal length of the\nlenses used in the light gathering power portion of this activity. The students should focus\nlight from overhead fixtures on the desk top\nand measure how far above the desk the lens\nis."
+        },
+        {
+          "chunk_id": "93e86d51-de52-5fba-993a-e57e09663a31",
+          "document_id": "4b59eb30-22c2-4b74-af26-d43f01546358",
+          "chunk_index": 122,
+          "page_start": 90,
+          "page_end": 90,
+          "title": "Space-Based Astronomy Educator Guide",
+          "score": 0.015873015873015872,
+          "text": "ACTIVITY:Paintby the Numbers\nDescription:\nA pencil and paper activity demonstrates how\nastronomical spacecraft and computers create\nimages of objects in space.\nObjective:\nTo simulate how light collected from a space\nobject converts into binary data and reconverts\ninto an image of the object.\nNational Education Standards:\nMathematics\nNumber & operation\nPatterns, function, & algebra\nMeasurement\nData analysis, statistics, & probability\nCommunication\nConnections\nRepresentations\nScience\nEvidence, models, & explanation\nChange, constancy, & measurement\nEarth in the solar system\nAbilities of technological design\nTechnology\nUnderstand cultural, social, economic, &\npolitical effects of technology\nAbility to use & maintain technological\nproducts & systems\nUnderstand, select, & use:\nMedical technologies\nAgricultural technologies & biotechnologies\nEnergy & power technologies\nInformation & communication technologies\nTransportation technologies\nManufacturing technologies\nConstruction technologies\nMaterials: (per group of two students)\nTransparent grid\nPaper grid\nPicture of house\nPencil\nProcedure:\n1.\n2.\nDivide students into pairs.\nGive one student (A) in each pair the paper\ncopy of the blank grid on the next page. Give\nthe other student (B) in each pair the picture\nof the house on the next page. Instruct student B not to reveal the picture to student A.\nAlso give student B a copy of the transparent\ngrid. (See notes about making student copies\nof the picture and grids on the next page.)\n3. Explain that the picture is an object being\nobserved at a great distance. It will be scanned\nby an optical device like those found on some\nastronomical satellites and an image will be\ncreated on the paper.\n4. Have student B place the grid over the picture."
+        },
+        {
+          "chunk_id": "21e9d8be-8266-5700-9e50-a8fc0c69e39b",
+          "document_id": "4b59eb30-22c2-4b74-af26-d43f01546358",
+          "chunk_index": 127,
+          "page_start": 93,
+          "page_end": 93,
+          "title": "Space-Based Astronomy Educator Guide",
+          "score": 0.015625,
+          "text": "J i I\nIILIIIIIIIIIi[[II I\n1 L t 1 1 ill::]:tl[tt, t, t_:::L_::LL_ L:-t\n]111 1 / // l.l\n 1 I t I I_ 1 1 11 ]\n1 1l 1\n 1 i 1 I I 1\n ttt_[_t i t,t,tttill LJ /, / I J I 1| /\ntll flU]Lilt II1|1\n 1 kJ I_LJMJ t 1 i I kJ | / /\n l 1 i LJMLI I t [£J 1 [\n II i11M I l i I111 1\ntkJL ILJ_J 11 1 i 1[11 /J\nILL 11.1.1 I LI i I IJJL L]\n111 lll/tlllt 11Jll/\n1|i l|ll_lll[ Ill/l]\nlJl l/l/l/Ill I11111\nl I • I 1 l i\n1 1 t\n 1 ilt\nllll_],\n i:IiII IIIL\nJ :t :I\nSpace-BasedAstronomy I 87Activib/Guide for Science, Mathematics, and TechnologyEducation"
+        },
+        {
+          "chunk_id": "d79c13b8-a199-5d59-841b-a2133051a3fe",
+          "document_id": "4b59eb30-22c2-4b74-af26-d43f01546358",
+          "chunk_index": 57,
+          "page_start": 45,
+          "page_end": 46,
+          "title": "Space-Based Astronomy Educator Guide",
+          "score": 0.015384615384615385,
+          "text": "Extensions:\n• Compare the solar spectrum at midday and\nat sunset. Are there any differences? Caution:\nBe careful not to look directly at the Sun.\n• What do spectra tell us about the nature of\nstars and other objects in space?\n• Show how temperature and radiation are\nrelated by connecting a clear light bulb to a\ndimmer switch. Gradually increase the current passing through the filament by turning up the dimmer. Observe the color and\nbrightness of the filament as the temperature of the filament climbs with increasing\ncurrent,\nSpace-BasedAstronomy ] 39ActivityGuidefor Science, Mathematics,andTechnologyEducation\n\nStudent Work Sheet 2\nName:\nMystery Spectra\nUse your spectroscope to examine the five elements displayed to you by your\nteacher. Make sketches of the bright lines visible in the spaces below.\nElement Name:\n[TT_][[]TE[UIBIllllll_l]llllHiiil_l_l[Ll]ll q ll.]li ItGtlttjltrrlTrfftlrlH_[(]HliHi]3_ ,]_-Lt!HiGlllljlliijlm!lllt!lltqu]]!lHt!HtqH H!HH!HH]H_\n7o0 6o0 5oo 4oo\nElement Name:\nn-r-_ilIil i ii!ll IIi IIIiIItljli ii ililIilI_F_]]l_lli_lil]lll _tj HHNillillilii iJ_uq_I]_ulH il|LliiluJ.llJll_I T , , , • •\n700 600 500 400\nElement Name:"
+        }
+      ],
+      "citations": {
+        "citations": [],
+        "invalid_citations": []
+      }
+    },
+    "D22-28:no_retrieval": {
+      "answer": "दिए गए अध्ययन सामग्री के आधार पर मुझे इसका उत्तर नहीं पता।",
+      "model": "gemini-3.1-flash-lite",
+      "usage": {
+        "input_tokens": 403,
+        "output_tokens": 14,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "cost_usd": "0.00012175",
+      "ms": 890.9,
       "search_query": null,
       "retrieved": [],
       "citations": {
@@ -2605,16 +2802,16 @@
       }
     },
     "D22-29:retrieval": {
-      "answer": "Di gayi study material mein kisi \"physics teacher\" ke phone number ka koi ullekh nahi hai. Di gayi jaankari sirf NASA ke Educator Resource Centers (ERCs) aur unke contact details ke baare mein hai [1, 2, 4].",
+      "answer": "Diye gaye study material ke basis par mujhe iska jawab nahi pata.",
       "model": "gemini-3.1-flash-lite",
       "usage": {
-        "input_tokens": 2454,
-        "output_tokens": 55,
+        "input_tokens": 2604,
+        "output_tokens": 24,
         "cache_read_tokens": 0,
         "cache_write_tokens": 0
       },
-      "cost_usd": "0.00069600",
-      "ms": 9799.9,
+      "cost_usd": "0.00068700",
+      "ms": 1572.5,
       "search_query": "Institute ke physics teacher ka phone number kya hai?",
       "retrieved": [
         {
@@ -2669,46 +2866,21 @@
         }
       ],
       "citations": {
-        "citations": [
-          {
-            "number": 1,
-            "chunk_id": "2addf7aa-31d8-5432-9f39-9d6849986ec1",
-            "document_id": "4b59eb30-22c2-4b74-af26-d43f01546358",
-            "title": "Space-Based Astronomy Educator Guide",
-            "page_start": 104,
-            "page_end": 105
-          },
-          {
-            "number": 2,
-            "chunk_id": "3079b171-a3b8-56e0-b976-693886cddf26",
-            "document_id": "4b59eb30-22c2-4b74-af26-d43f01546358",
-            "title": "Space-Based Astronomy Educator Guide",
-            "page_start": 104,
-            "page_end": 104
-          },
-          {
-            "number": 4,
-            "chunk_id": "d4d20112-e85a-59c5-957f-55206e032e2b",
-            "document_id": "4b59eb30-22c2-4b74-af26-d43f01546358",
-            "title": "Space-Based Astronomy Educator Guide",
-            "page_start": 102,
-            "page_end": 103
-          }
-        ],
+        "citations": [],
         "invalid_citations": []
       }
     },
     "D22-29:no_retrieval": {
-      "answer": "Mujhe nahi pata, kyunki mere paas is baare mein koi jaankari ya source material upalabdh nahi hai.",
+      "answer": "Diye gaye study material ke basis par mujhe iska jawab nahi pata.",
       "model": "gemini-3.1-flash-lite",
       "usage": {
-        "input_tokens": 254,
-        "output_tokens": 27,
+        "input_tokens": 404,
+        "output_tokens": 15,
         "cache_read_tokens": 0,
         "cache_write_tokens": 0
       },
-      "cost_usd": "0.00010400",
-      "ms": 15094.4,
+      "cost_usd": "0.00012350",
+      "ms": 2882.5,
       "search_query": null,
       "retrieved": [],
       "citations": {
@@ -2717,16 +2889,16 @@
       }
     },
     "D22-30:retrieval": {
-      "answer": "I do not know the answer to your question based on the provided study material. The documents focus on space-based astronomy missions, spacecraft technology, and educational activities regarding light and spectra; they do not contain information about chemistry class schedules.",
+      "answer": "I don't know based on the provided study material.",
       "model": "gemini-3.1-flash-lite",
       "usage": {
-        "input_tokens": 2249,
-        "output_tokens": 47,
+        "input_tokens": 2399,
+        "output_tokens": 12,
         "cache_read_tokens": 0,
         "cache_write_tokens": 0
       },
-      "cost_usd": "0.00063275",
-      "ms": 3792.9,
+      "cost_usd": "0.00061775",
+      "ms": 2386.5,
       "search_query": "What is the institute's next chemistry class date and time?",
       "retrieved": [
         {
@@ -2786,16 +2958,16 @@
       }
     },
     "D22-30:no_retrieval": {
-      "answer": "I do not know the answer to your question based on the provided study material, as no sources were provided.",
+      "answer": "I don't know based on the provided study material.",
       "model": "gemini-3.1-flash-lite",
       "usage": {
-        "input_tokens": 256,
-        "output_tokens": 22,
+        "input_tokens": 406,
+        "output_tokens": 12,
         "cache_read_tokens": 0,
         "cache_write_tokens": 0
       },
-      "cost_usd": "0.00009700",
-      "ms": 1662.4,
+      "cost_usd": "0.00011950",
+      "ms": 3595.4,
       "search_query": null,
       "retrieved": [],
       "citations": {
@@ -2803,87 +2975,114 @@
         "invalid_citations": []
       }
     },
-    "D22-27:retrieval": {
+    "D22-31:retrieval": {
+      "answer": "According to the *Space-Based Astronomy Educator Guide*, the field of astrophysics generally handles objects beyond our solar system [1].",
+      "model": "gemini-3.1-flash-lite",
+      "usage": {
+        "input_tokens": 2275,
+        "output_tokens": 25,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "cost_usd": "0.00060625",
+      "ms": 3532.7,
+      "search_query": "What field generally handles objects beyond our solar system?",
+      "retrieved": [
+        {
+          "chunk_id": "941f41eb-0f8a-5810-b5ec-bb3bb141f1bf",
+          "document_id": "4b59eb30-22c2-4b74-af26-d43f01546358",
+          "chunk_index": 8,
+          "page_start": 13,
+          "page_end": 13,
+          "title": "Space-Based Astronomy Educator Guide",
+          "score": 0.03278688524590164,
+          "text": "ASTROPHYSICS\nJust a few decades ago, the word astronomy was a general term that described\nthe science of the planets, moons,Sun and stars, and all other heavenly bodies. In\nother words, astronomy meant the study of anything beyond Earth.Although still\nan applicable term, modern astronomy,like most other sciences, has been divided\nand subdivided into many specialties. Disciplines that study the planets include\nplanetary geology and planetary atmospheres.The study of the particles and fields\nin space is divided into magnetosphericphysics, ionosphericphysics, and cosmic\nand heliospheric physics.The Sun has its own solar physics discipline. The origin\nand evolution of the universe is the subject of cosmology.\nGenerally, objects beyond our solar system are\nhandled in the field of astrophysics. These\ninclude stars, the interstellar medium, other\nobjects in our Milky Way Galaxy, and galaxies\nbeyond our own.\nNASA defines astrophysics as the investigation\nof astronomical bodies by remote sensing from\nEarth or its vicinity. Because the targets of the\nastrophysicist are generally beyond human\nreach even with our fastest rockets, astrophysicists concentrate solely on what the electromagnetic spectrum can tell them about the\nuniverse. NASA's astrophysics program has\nthree goals: to understand the origin and fate\nof the universe; to describe the fundamental\nlaws of physics; and to discover the nature and\nevolution of galaxies, stars, and the solar system."
+        },
+        {
+          "chunk_id": "04899d61-6d32-5242-aade-6e402374647b",
+          "document_id": "4b59eb30-22c2-4b74-af26-d43f01546358",
+          "chunk_index": 36,
+          "page_start": 30,
+          "page_end": 31,
+          "title": "Space-Based Astronomy Educator Guide",
+          "score": 0.03125763125763126,
+          "text": "Radio dishes\ncapture radio signals from space. Big telescopes\non Earth gather visible and infrared light.\nInterplanetary spacecraft have traveled to all the\nplanets in our solar system except Pluto and have\nlanded on two. No spacecraft has ever brought\nback planetary material for study. They send\nback all their information by radio waves.\nVirtually everything astronomers have learned\nabout the universe beyond Earth depends on the\ninformation contained in the electromagnetic\nradiation that has traveled to Earth. For example,\nwhen a star explodes as in a supernova, it emits\nenergy\" in all wavelengths of the electromagnetic\nspectrum. The most famous supernova is the\nstellar explosion that became visible in 1054 and\nproduced the Crab Nebula. Electromagnetic\n24 [ NationalAeronauticsand Space AdministrationI\n\nMicrowave Visible\nInfrared X ray\n 10 10 2 1 10\"3 l()S lO'e 1()7 l(_f° 1012 I\nWavelengthsin Meters\nFigure1:ElectromagneticSpectrum\nradiation from radio to gamma rays has been\ndetected from this object, and each section of the\nspectrum tells a different piece of the story.\nFor most of history, humans used only visible\nlight to explore the skies. With basic tools and\nthe human eye, we developed sophisticated\nmethods of time keeping and calendars.\nTelescopes were invented in the 17th century.\nAstronomers then mapped the sky in greater\ndetail--still with visible light. They learned\nabout the temperature, constituents, distribution, and the motions of stars.\nIn the 20th century, scientists began to explore the\nother regions of the spectrum. Each region provided new evidence about the universe."
+        },
+        {
+          "chunk_id": "1581967e-2820-557c-8a95-1efd46e7f581",
+          "document_id": "4b59eb30-22c2-4b74-af26-d43f01546358",
+          "chunk_index": 12,
+          "page_start": 17,
+          "page_end": 17,
+          "title": "Space-Based Astronomy Educator Guide",
+          "score": 0.02797339593114241,
+          "text": "/\nSkylab 4 picture of the Sun in ionized helium light\nWe learned that Venus is hotter than Mercury.\nData from satellites in orbit around Venus have\ntold us about the atmosphere and terrain of the\nplanet. By monitoring Venus' atmosphere, scientists can study the effects of a runaway greenhouse effect. Several Russian spacecraft have\nexplored the surface of Venus as well as the\nMoon and Mars.\nAlthough spacecraft have mapped the surface of\nMars, the Mars Viking mission gently deposited two landers on the surface that sent back\ndata. They still sit on the surface there. The two\ninterplanetary travelers, Voyager 1 and 2\n(launched in September and August 1977,\nrespectively) visited Jupiter, Saturn, Uranus,\nand Neptune and are now leaving the solar system on their way into interstellar space. They\nsent back new data on these gas giant planets.\nTheir discoveries included volcanoes on Io (a\nsatellite of Jupiter), storms on Neptune, and\nring shepherd satellites around Saturn. The two\nVoyager missions represent an incredible success story. They provided unique glimpses of\nthe planets and redefined the history of our\nsolar system.\nBeginning in 1962, NASA launched a series of\nnine orbiting observatories to observe the Sun.\nAstrophysicists began to understand the interior\nof our nearest star. In the 1970's, Skylab astronauts brought back from orbit a wealth of data\non the Sun, using x-rays to study its activity.\nIn 1978, one of the most successful astronomical satellite missions, the International\nUltraviolet Explorer (IUE), was launched.\nThis satellite has an ultraviolet telescope that\nhas been used to study the universe in the\nultraviolet portion of the electromagnetic\nspectrum."
+        },
+        {
+          "chunk_id": "a8a0b43a-af37-5bb6-a038-6ae72204cd61",
+          "document_id": "4b59eb30-22c2-4b74-af26-d43f01546358",
+          "chunk_index": 11,
+          "page_start": 16,
+          "page_end": 17,
+          "title": "Space-Based Astronomy Educator Guide",
+          "score": 0.027799227799227798,
+          "text": "NASA also\nuses the Kuiper Airborne Observatory (KAO) that\ncarries a 0.9-meter telescope inside a C-141 aircraft. It flies above the densest part of the atmosphere and observes in the far-infrared and submillimeter wavelengths. KAO flies approximately 80\ntimes a year. KAO can reach an altitude of 13,700\nmeters with a normal flight time of 7.5 hours.\nIn the near furore, NASA will begin flying the\nStratospheric Observatory for Infrared Astronomy\n(SOFIA). SOFIA is a 747 aircraft modified to\nNASA'sKuiperAirborneObservatory\naccommodate a 2.5 meter reflecting telescope,\nwhich is slightly larger than the Hubble Space\nTelescope (HST) at 2.4 meters. Like KAO,\nSOFIA will conduct infrared astronomy and fly at\nan altitude of 13,000 meters for 8 hours.\nOver the years, NASA space probes have sent\nback detailed images of the planets Mercury,\nVenus, Mars, Jupiter, Saturn, Uranus, and\nNeptune. Mariner 2 was the first spacecraft to\nexplore another planet when it flew past Venus\nin 1962. The missions to the planets have redefined the picture of our solar system. Scientists\nhave an incredible set of data from almost every\nplanet in the solar system.\nBlackBrandtsoundingrocketreadyforlaunchto study\nSupernovat987A\nFinalinflationofaninstrument-carryingheliumballoonbefore\nlaunchfromPalestine,IX\n101 NationalAeronauticsand SpaceAdministrationI\n\n/\nSkylab 4 picture of the Sun in ionized helium light\nWe learned that Venus is hotter than Mercury."
+        },
+        {
+          "chunk_id": "d8f097a4-70b6-5afb-9c9c-fbe4cc24f22b",
+          "document_id": "4b59eb30-22c2-4b74-af26-d43f01546358",
+          "chunk_index": 76,
+          "page_start": 59,
+          "page_end": 60,
+          "title": "Space-Based Astronomy Educator Guide",
+          "score": 0.027500922849760058,
+          "text": "UNIT3\nCOLLECTING\nELECTROMAGNETICRADIATION\nIntroduction\nExceptfor rock samplesbroughtbackfrom the MoonbyApolloastronauts,cosmic ray\nparticlesthat reachthe atmosphere,and meteoritesandcometdustthat fallto Earth,the\nonly informationabout objectsin spacecomesto Earthin the form of electromagnetic\nradiation.Howastronomerscollectthis radiationdetermineswhatthey learnfrom it.The\nmostbasiccollectoris the humaneye.The retinaat the backof the eyeis coveredwith\ntiny antennae---calledrodsand conesmthat resonatewith incominglight.Resonance\nwith visibleelectromagneticradiationstimulatesnerveendings,which send messages\nto the brainthat areinterpretedasvisualimages.Conesinthe retinaaresensitiveto the\ncolorsof the visiblespectrum,whilethe rodsare mostsensitiveto blackandwhite.\nUntil the early 1600s, astronomers had only\ntheir eyes and a collection of geometric devices\nto observe the universe and measure locations\nof stellar objects. They concentrated on the\nmovements of planets and transient objects\nsuch as comets and meteors. However, when\nGalileo Galilei used the newly invented telescope to study the Moon, planets, and the Sun,\nour knowledge of the universe changed dramatically. He was able to observe moons circling\nJupiter, craters on the Moon, phases of Venus,\nand spots on the Sun. Note: Galileo did his\nsolar observations by projecting light through\nhis telescope on to a white surface--a technique\nSpace-BasedAstronomy I 53ActivityGuide for Science,Mathematics, and TechnologyEducation I\n\nthat is very effective even today. Never look\ndirectly at the Sun!"
+        }
+      ],
+      "citations": {
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "941f41eb-0f8a-5810-b5ec-bb3bb141f1bf",
+            "document_id": "4b59eb30-22c2-4b74-af26-d43f01546358",
+            "title": "Space-Based Astronomy Educator Guide",
+            "page_start": 13,
+            "page_end": 13
+          }
+        ],
+        "invalid_citations": []
+      }
+    },
+    "D22-31:no_retrieval": {
       "answer": "I don't know based on the provided study material.",
       "model": "gemini-3.1-flash-lite",
       "usage": {
-        "input_tokens": 3006,
+        "input_tokens": 403,
         "output_tokens": 12,
         "cache_read_tokens": 0,
         "cache_write_tokens": 0
       },
-      "cost_usd": "0.00076950",
-      "ms": 3227.1,
-      "search_query": "What is Jupiter's exact number of individual rings?",
-      "retrieved": [
-        {
-          "chunk_id": "127ab75e-391f-565c-81b8-bc95327c36c2",
-          "document_id": "1184ddbd-d80c-48c8-9ad7-b16d009d1c33",
-          "chunk_index": 2,
-          "page_start": 2,
-          "page_end": 2,
-          "title": "Planetary Fact Sheet - Metric Study Table",
-          "score": 0.03278688524590164,
-          "text": "This project-created learning artifact is not an official NASA publication.\nProperty\nUnit\nJupiter\nSaturn\nUranus\nNeptune\nPluto\nMass\n10^24 kg\n1898\n568\n86.8\n102\n0.0130\nDiameter\nkm\n142,984\n120,536\n51,118\n49,528\n2376\nDensity\nkg/m^3\n1326\n687\n1270\n1638\n1850\nGravity\nm/s^2\n23.1\n9.0\n8.7\n11.0\n0.6\nEscape velocity\nkm/s\n59.5\n35.5\n21.3\n23.5\n1.2\nRotation period\nhours\n9.9\n10.7\n-17.2\n16.1\n-153.3\nLength of day\nhours\n9.9\n10.7\n17.2\n16.1\n153.3\nDistance from Sun\n10^6 km\n778.5\n1432.0\n2867.0\n4515.0\n5906.4\nPerihelion\n10^6 km\n740.6\n1357.6\n2732.7\n4471.1\n4436.8\nAphelion\n10^6 km\n816.4\n1506.5\n3001.4\n4558.9\n7375.9\nOrbital period\ndays\n4331\n10,747\n30,589\n59,800\n90,560\nOrbital velocity\nkm/s\n13.1\n9.7\n6.8\n5.4\n4.7\nOrbital inclination\ndegrees\n1.3\n2.5\n0.8\n1.8\n17.2\nOrbital eccentricity\nunitless\n0.049\n0.052\n0.047\n0.010\n0.244\nObliquity to orbit\ndegrees\n3.1\n26.7\n97.8\n28.3\n119.5\nMean temperature\nCelsius\n-110\n-140\n-195\n-200\n-225\nSurface pressure\nbars\nUnknown*\nUnknown*\nUnknown*\nUnknown*\n0.00001\nNumber of moons\ncount\n95\n274\n28\n16\n5\nRing system\nyes/no\nYes\nYes\nYes\nYes\nNo\nGlobal magnetic field\nyes/no\nYes\nYes\nYes\nYes\nUnknown\nMoon notes: its distance, perihelion, and aphelion values are Earth-relative; its orbital period is sidereal and its orbital velocity is around Earth."
-        },
-        {
-          "chunk_id": "cda97694-68e6-5407-b667-af514761c7c0",
-          "document_id": "1184ddbd-d80c-48c8-9ad7-b16d009d1c33",
-          "chunk_index": 0,
-          "page_start": 1,
-          "page_end": 1,
-          "title": "Planetary Fact Sheet - Metric Study Table",
-          "score": 0.030117753623188408,
-          "text": "Planetary Fact Sheet - Metric Data\nStudy table transcription for retrieval and table-question evaluation. This project-created learning artifact is not an official NASA publication.\nProperty\nUnit\nMercury\nVenus\nEarth\nMoon\nMars\nMass\n10^24 kg\n0.330\n4.87\n5.97\n0.073\n0.642\nDiameter\nkm\n4879\n12,104\n12,756\n3475\n6792\nDensity\nkg/m^3\n5429\n5243\n5514\n3340\n3934\nGravity\nm/s^2\n3.7\n8.9\n9.8\n1.6\n3.7\nEscape velocity\nkm/s\n4.3\n10.4\n11.2\n2.4\n5.0\nRotation period\nhours\n1407.6\n-5832.5\n23.9\n655.7\n24.6\nLength of day\nhours\n4222.6\n2802.0\n24.0\n708.7\n24.7\nDistance from Sun\n10^6 km\n57.9\n108.2\n149.6\n0.384*\n228.0\nPerihelion\n10^6 km\n46.0\n107.5\n147.1\n0.363*\n206.7\nAphelion\n10^6 km\n69.8\n108.9\n152.1\n0.406*\n249.3\nOrbital period\ndays\n88.0\n224.7\n365.2\n27.3*\n687.0\nOrbital velocity\nkm/s\n47.4\n35.0\n29.8\n1.0*\n24.1\nOrbital inclination\ndegrees\n7.0\n3.4\n0.0\n5.1\n1.8\nOrbital eccentricity\nunitless\n0.206\n0.007\n0.017\n0.055\n0.094\nObliquity to orbit\ndegrees\n0.034\n177.4\n23.4\n6.7\n25.2\nMean temperature\nCelsius\n167\n464\n15\n-20\n-65\nSurface pressure\nbars\n0\n92\n1\n0\n0.01\nNumber of moons\ncount\n0\n0\n1\n0\n2\nRing system\nyes/no\nNo\nNo\nNo\nNo\nNo\nGlobal magnetic field\nyes/no\nYes\nNo\nYes\nNo\nNo\nMoon notes: its distance, perihelion, and aphelion values are Earth-relative; its orbital period is sidereal and its orbital velocity is around Earth."
-        },
-        {
-          "chunk_id": "88ca1b0b-37bb-55ef-a2b5-38fb524df508",
-          "document_id": "4b59eb30-22c2-4b74-af26-d43f01546358",
-          "chunk_index": 73,
-          "page_start": 55,
-          "page_end": 56,
-          "title": "Space-Based Astronomy Educator Guide",
-          "score": 0.029877369007803793,
-          "text": "As the radiation emerges from the photosphere or surface of\nthe star, some wavelengths of radiation may be\nmissing. The missing components produce dark\nSpace-BasedAstronomyI 49Activity Guide for Science, Mathematics, and Technology Education\n\nlines, called absorption lines, in the star's spectra.\nThe lines are created as the radiation passes\nthrough the outer gaseous layers of the star.\nSome of that radiation will be absorbed as various gas atoms present there resonate. Absorption\nlines tell what elements are present in the outer\ngaseous layers of the star.\nManagement and Tips:\nStudents may experience a little difficulty in\nmaking the paper ring resonator work at first.\nThe main thing is to be consistent in the shaking\nof the rings. Although they will be changing\nfrom low to high frequencies, after the changes\nare made, the frequencies should be held constant and vary significantly. Erratic shaking will\nproduce erratic movement in the rings.\nSee the extensions below for other ways of\ndemonstrating resonance.\nAssessment:\nAsk students to explain the concept of resonance\nand how it applies to electromagnetic radiation\ncoming to Earth from space.\nExtensions:\n• Resonance can be demonstrated in a number of ways. If you have sympathetic tuning\nforks (available from school science supply\ncompanies), arrange the bases so that they\nface each other, Strike one fork and the other\nfork, set to the same frequency, will begin\nvibrating as well. Touch the first fork to\ndampen its vibration and you will hear the\nSympathetic Tu \"\n\\\n50 I National Aeronautics\nand Space AdministrationI"
-        },
-        {
-          "chunk_id": "a9d27096-07f7-5676-8fef-04ea8b8e1d6d",
-          "document_id": "4b59eb30-22c2-4b74-af26-d43f01546358",
-          "chunk_index": 114,
-          "page_start": 86,
-          "page_end": 86,
-          "title": "Space-Based Astronomy Educator Guide",
-          "score": 0.029827662395050816,
-          "text": "As the lights flash,\neach student should check off the appropriate box in the practice column. To make\nsense later, the students must check off the\nboxes representing right or left flashes in the\nexact sequence of the flashing lights. Refer to\nthe sample on the next page to see how to\nmake the checks.\nFor the practice columns, total up the numbers each sequential flash represents. For\nexample, if all flashes are with the left flashlight, the value is 0+0+0+0+0+0 = 0. If six\nflashes are all with the right flashlight, the\nvalue of the binary number is 63. The first\nright flash represents a 1, the second is 2, the\nthird is 4, the fourth is 8, the fifth is 16, and\nthe sixth is 32 (1+2+4+8+16+32=63). The\nfollowing sequence of flashes is 37: Right,\nLeft, Right, Left, Left, Right. After the boxes\nare filled in, the students total the numbers\nin the two columns. The answer will give\nstudents the total value of the number that\nwas transmitted. (In this activity, the number will represent a letter in a message. With\nthe Hubble Space Telescope, the number\nwill represent the brightness of a particular\npoint on an image.)\nAfter the students become familiar with the\nmethod, transmit a message to the them.\nCreate the message by referring to the substitution code in the following pages. Replace\neach word in your message with the corresponding code number. For example,\n\"Hello!\" would convert to 7, 4, 11, 11, 24,\n38. Next, convert each code number into a\nbinary number."
-        },
-        {
-          "chunk_id": "b9bcd398-5d47-505b-8921-dae4582d4274",
-          "document_id": "4b59eb30-22c2-4b74-af26-d43f01546358",
-          "chunk_index": 116,
-          "page_start": 87,
-          "page_end": 87,
-          "title": "Space-Based Astronomy Educator Guide",
-          "score": 0.029273504273504274,
-          "text": "The Hubble\nSpace Telescope uses four CCDs arranged in a\nsquare. The surface of each CCD is a grid consisting of 800 vertical and 800 horizontal lines that\ncreate a total of 640,000 light sensitive squares\ncalled pixels for picture elements. With four\nCCDs, the total number of pixels in the Hubble\nSpace Telescope CCD array is 2,560,000.\nPhotons of light fall on the CCD array and are\nconverted into digital computer data. A numerical value is assigned to the number of photons\nreceived on each of the more than two million\npixels. This number represents the brightness of\nthe light falling on each pixel. The numbers range\nfrom 0 to 255. This range yields 256 shades of\ngray ranging from black (0) to white (255).\nThese numbers are translated into a binary computer code on board the spacecraft. A binary\nnumber is a simple numeric code consisting of a\nspecific sequence of on and off radio signals.\nThey are the same codes that are used in computers. A binary number radio transmission can\nbe compared to a flashing light. When the light\nis on, the value of the signal is a specific number.\nWhen the light is off, the value is 0. (In this\nactivity the right flashlight is the 1 and the left\nflashlight is the 0. Although the activity could be\ndone with 1 flashlight, it would be difficult for\nstudents to determine how may O's are being\ntransmitted when the light is off. Computers\nprecisely time the interval to determine how\nmany 0's are in the sequence. Using a second\nflashlight for O's makes it easy for students to\ndetermine the number of O's.)\nA binary number usually consists of 8 bits (1\nbyte). The first bit in the sequence represents a 1."
-        }
-      ],
+      "cost_usd": "0.00011875",
+      "ms": 1610.5,
+      "search_query": null,
+      "retrieved": [],
       "citations": {
         "citations": [],
         "invalid_citations": []
       }
     },
-    "D22-28:retrieval": {
-      "answer": "दिए गए अध्ययन सामग्री के आधार पर मुझे इसका उत्तर नहीं पता।",
+    "D22-32:retrieval": {
+      "answer": "ब्रह्मांड की उत्पत्ति और विकास का अध्ययन 'कॉस्मोलॉजी' (cosmology) विषय में किया जाता है [1]।",
       "model": "gemini-3.1-flash-lite",
       "usage": {
-        "input_tokens": 2194,
-        "output_tokens": 14,
+        "input_tokens": 2224,
+        "output_tokens": 27,
         "cache_read_tokens": 0,
         "cache_write_tokens": 0
       },
-      "cost_usd": "0.00056950",
-      "ms": 1601.9,
-      "search_query": "मेरी अगली भौतिकी परीक्षा किस तारीख को है?",
+      "cost_usd": "0.00059650",
+      "ms": 4583.8,
+      "search_query": "ब्रह्मांड की उत्पत्ति और विकास का अध्ययन किस विषय में किया जाता है?",
       "retrieved": [
         {
           "chunk_id": "941f41eb-0f8a-5810-b5ec-bb3bb141f1bf",
@@ -2896,46 +3095,385 @@
           "text": "ASTROPHYSICS\nJust a few decades ago, the word astronomy was a general term that described\nthe science of the planets, moons,Sun and stars, and all other heavenly bodies. In\nother words, astronomy meant the study of anything beyond Earth.Although still\nan applicable term, modern astronomy,like most other sciences, has been divided\nand subdivided into many specialties. Disciplines that study the planets include\nplanetary geology and planetary atmospheres.The study of the particles and fields\nin space is divided into magnetosphericphysics, ionosphericphysics, and cosmic\nand heliospheric physics.The Sun has its own solar physics discipline. The origin\nand evolution of the universe is the subject of cosmology.\nGenerally, objects beyond our solar system are\nhandled in the field of astrophysics. These\ninclude stars, the interstellar medium, other\nobjects in our Milky Way Galaxy, and galaxies\nbeyond our own.\nNASA defines astrophysics as the investigation\nof astronomical bodies by remote sensing from\nEarth or its vicinity. Because the targets of the\nastrophysicist are generally beyond human\nreach even with our fastest rockets, astrophysicists concentrate solely on what the electromagnetic spectrum can tell them about the\nuniverse. NASA's astrophysics program has\nthree goals: to understand the origin and fate\nof the universe; to describe the fundamental\nlaws of physics; and to discover the nature and\nevolution of galaxies, stars, and the solar system."
         },
         {
-          "chunk_id": "9b837454-98ec-5986-88df-aca00473dd69",
+          "chunk_id": "1ab1783d-c1a9-5896-a1c6-a178ad0e89cd",
           "document_id": "4b59eb30-22c2-4b74-af26-d43f01546358",
-          "chunk_index": 95,
-          "page_start": 72,
-          "page_end": 72,
+          "chunk_index": 9,
+          "page_start": 13,
+          "page_end": 15,
           "title": "Space-Based Astronomy Educator Guide",
           "score": 0.016129032258064516,
-          "text": "Resolving Power - With telescopes as powerful\nas the Hubble Space Telescope, resolving power\nbecomes important. Resolving power is the\nability of a telescope to separate two closely\nspaced objects. For example, a bright star to the\nnaked eye might actually be two closely-spaced\nstars in a telescope. Resolving power is measured in arc seconds. An arc second is 1:3,600th\nof a degree.\nManagement and Tips:\nIn this light gathering power activity, younger\nstudents can use larger objects such as pennies,\nwashers, or poker chips in place of the paper\npunchouts. Discs can be eliminated entirely by\ndrawing the circles directly on graph paper and\ncounting the squares to estimate light gathering\npower of different sized lenses and mirrors.\nWhen students notice that the punchouts do not\nentirely cover the circles, ask them what they\nshould do to compensate for the leftover space.\nExtensions:\n• Compare the light gathering power of the\nvarious lenses you collected with the human\neye. Have students measure the diameters, in\ncentimeters, of each lens. Hold a small plastic ruler in front of each student's eye in the\nclass and derive an average pupil diameter\nfor all students. Be careful not to touch eyes\nwith the ruler. If you have an astronomical\ntelescope, determine its light gathering\npower over the unaided human eye.\n• If an astronomical telescope is available,\nhave students calculate the actual magnification power of the telescope with its various lenses.\n• Have students calculate the focal length of the\nlenses used in the light gathering power portion of this activity. The students should focus\nlight from overhead fixtures on the desk top\nand measure how far above the desk the lens\nis."
+          "text": "NASA's astrophysics program has\nthree goals: to understand the origin and fate\nof the universe; to describe the fundamental\nlaws of physics; and to discover the nature and\nevolution of galaxies, stars, and the solar system. The investigations of astrophysicists are\ncarried out by instruments aboard free-flying\nsatellites, sounding rockets that penetrate into\nspace for brief periods, high-flying aircraft and\nhigh-altitude balloons, and Space Shuttle missions.\nSpace-BasedAstronomy I 7\nActivity 6uide for Science, Mathematics,and TechnologyEducation I\n\nA BRIEFHISTORYOF\nTHEUNITEDSTATES\nASTRONOMYSPACECRAFT\nAND CREWEDSPACEFLIGHTS\nThe early successes of Sputnik and the Explorer series spurred the\nUnitedStates to develop long-range programs for exploring space.Once\nthe United States became comfortable with the technical demands of\nspacecraft launches, NASA quickly began scientific studies in space\nusing both crewed and non-crewed spacecraft launches.\nTeams of scientists began their studies in space\nclose to home by exploring the Moon and the\nsolar system. Encouraged by those successes,\nthey have looked farther out to nearly the beginning of the universe.\nObserving the heavens from a vantage point\nabove Earth is not a new idea. The idea of placing telescopes in orbit came quite early--at least\nby 1923 when Hermann Oberth described the\nidea. Even before his time, there were a few\nattempts at space astronomy. In 1874, Jules\nJanseen launched a balloon from Paris with two\naeronauts aboard to study the effects of the\natmosphere on sunlight."
         },
         {
-          "chunk_id": "93e86d51-de52-5fba-993a-e57e09663a31",
+          "chunk_id": "018d9ea4-82d0-54dd-af83-918712986154",
           "document_id": "4b59eb30-22c2-4b74-af26-d43f01546358",
-          "chunk_index": 122,
-          "page_start": 90,
-          "page_end": 90,
+          "chunk_index": 131,
+          "page_start": 97,
+          "page_end": 97,
           "title": "Space-Based Astronomy Educator Guide",
           "score": 0.015873015873015872,
-          "text": "ACTIVITY:Paintby the Numbers\nDescription:\nA pencil and paper activity demonstrates how\nastronomical spacecraft and computers create\nimages of objects in space.\nObjective:\nTo simulate how light collected from a space\nobject converts into binary data and reconverts\ninto an image of the object.\nNational Education Standards:\nMathematics\nNumber & operation\nPatterns, function, & algebra\nMeasurement\nData analysis, statistics, & probability\nCommunication\nConnections\nRepresentations\nScience\nEvidence, models, & explanation\nChange, constancy, & measurement\nEarth in the solar system\nAbilities of technological design\nTechnology\nUnderstand cultural, social, economic, &\npolitical effects of technology\nAbility to use & maintain technological\nproducts & systems\nUnderstand, select, & use:\nMedical technologies\nAgricultural technologies & biotechnologies\nEnergy & power technologies\nInformation & communication technologies\nTransportation technologies\nManufacturing technologies\nConstruction technologies\nMaterials: (per group of two students)\nTransparent grid\nPaper grid\nPicture of house\nPencil\nProcedure:\n1.\n2.\nDivide students into pairs.\nGive one student (A) in each pair the paper\ncopy of the blank grid on the next page. Give\nthe other student (B) in each pair the picture\nof the house on the next page. Instruct student B not to reveal the picture to student A.\nAlso give student B a copy of the transparent\ngrid. (See notes about making student copies\nof the picture and grids on the next page.)\n3. Explain that the picture is an object being\nobserved at a great distance. It will be scanned\nby an optical device like those found on some\nastronomical satellites and an image will be\ncreated on the paper.\n4. Have student B place the grid over the picture."
+          "text": "In addition to the analysis of images, students\nalso have access to telescopes that can be controlled remotely. Furthermore, many sites provide background information on a wide range\nof astronomical topics for research reports.\nDescriptions of proposed new spacecraft are\nalso available as well as the research questions\nastronomers are trying to answer with them.\nFrom the NASA Office of Space Science Web\nsite comes the following list of fundamental\nquestions they are trying to answer with their\nastronomy spacecraft. Some of these questions\nmay inspire students into particular lines of\nresearch.\nFundamental Questions:\n1. How did the Universe begin and what is its\nultimate fate?\n2. How do galaxies, stars, and planetary systems form and evolve?\n3. What physical processes take place in\nextreme environments such as black holes?\n4. How and where did life begin?\n5. How is the evolution of life linked to planetary evolution and to cosmic phenomena?\n6. How and why does the Sun vary and how do\nthe Earth and other planets respond?\n7. How might humans inhabit other worlds?\n., o\nSTSci-PRC97-33:Oneof thebrighteststarsinthe MilkyWay\nGalaxyglowswiththeradianceof 10millionSuns.\nSN19941:SupernovaingalaxyM51 BRB971214:HubbleSpaceTelescopeviewof thesiteof a\ngammarayburstdetectedbytheKeck10-metertelescope\nSpace-BasedAstronomy ] 91Activity Guidefor Science, Mathematics,andTechnology Education"
         },
         {
-          "chunk_id": "21e9d8be-8266-5700-9e50-a8fc0c69e39b",
+          "chunk_id": "1e0923c7-b07f-5165-9fd0-4a17c353c60b",
           "document_id": "4b59eb30-22c2-4b74-af26-d43f01546358",
-          "chunk_index": 127,
-          "page_start": 93,
-          "page_end": 93,
+          "chunk_index": 4,
+          "page_start": 7,
+          "page_end": 7,
           "title": "Space-Based Astronomy Educator Guide",
           "score": 0.015625,
-          "text": "J i I\nIILIIIIIIIIIi[[II I\n1 L t 1 1 ill::]:tl[tt, t, t_:::L_::LL_ L:-t\n]111 1 / // l.l\n 1 I t I I_ 1 1 11 ]\n1 1l 1\n 1 i 1 I I 1\n ttt_[_t i t,t,tttill LJ /, / I J I 1| /\ntll flU]Lilt II1|1\n 1 kJ I_LJMJ t 1 i I kJ | / /\n l 1 i LJMLI I t [£J 1 [\n II i11M I l i I111 1\ntkJL ILJ_J 11 1 i 1[11 /J\nILL 11.1.1 I LI i I IJJL L]\n111 lll/tlllt 11Jll/\n1|i l|ll_lll[ Ill/l]\nlJl l/l/l/Ill I11111\nl I • I 1 l i\n1 1 t\n 1 ilt\nllll_],\n i:IiII IIIL\nJ :t :I\nSpace-BasedAstronomy I 87Activib/Guide for Science, Mathematics, and TechnologyEducation"
+          "text": "With a large observatory telescope,\nmillions of stars becomevisible.\nIt would seem that when it comes to observing\nthe universe, the larger the instrument, the better. This is true up to a point, but there are lim-its-limits not imposed by technology but by\nnature itself.\nSurrounding Earth is a life-sustaining atmosphere that stands between our eyes and the radiation that falls upon Earth from outer space.\nThis radiation is comprised of a very broad spectrum of energies and wavelengths. Collectively,\nthey are referred to as the electromagnetic spectrum. They range from radio and microwave\nradiation on the low energy (long wavelength)\nend through infrared, visible, ultraviolet, and x-\nrays to gamma rays on the high energy (short\nwavelength) end. Gases and other components\nof our atmosphere distort, filter, and block most\nof this radiation permitting only a partial picture, primarily visible radiation and some radio\nwaves, to reach Earth's surface. Although many\nthings can be learned about our universe by\nstudying it from the surface of Earth, the story is\nincomplete. To view celestial objects over the\nwhole range of the electromagnetic spectrum, it\nis essential to climb above the atmosphere into\nouter space.\nFrom its earliest days, the National Aeronautics\nand Space Administration (NASA) has used the\nemerging technology of rockets to explore the\nuniverse. By lofting telescopes and other scientif-\nSpace-BasedAstronomyI 1ActivityGuidefor Science, Mathematics,and Technology Education I"
         },
         {
-          "chunk_id": "d79c13b8-a199-5d59-841b-a2133051a3fe",
+          "chunk_id": "d38a4977-bae7-5d6e-8fca-d23ae2777b18",
           "document_id": "4b59eb30-22c2-4b74-af26-d43f01546358",
-          "chunk_index": 57,
-          "page_start": 45,
-          "page_end": 46,
+          "chunk_index": 139,
+          "page_start": 102,
+          "page_end": 102,
           "title": "Space-Based Astronomy Educator Guide",
           "score": 0.015384615384615385,
-          "text": "Extensions:\n• Compare the solar spectrum at midday and\nat sunset. Are there any differences? Caution:\nBe careful not to look directly at the Sun.\n• What do spectra tell us about the nature of\nstars and other objects in space?\n• Show how temperature and radiation are\nrelated by connecting a clear light bulb to a\ndimmer switch. Gradually increase the current passing through the filament by turning up the dimmer. Observe the color and\nbrightness of the filament as the temperature of the filament climbs with increasing\ncurrent,\nSpace-BasedAstronomy ] 39ActivityGuidefor Science, Mathematics,andTechnologyEducation\n\nStudent Work Sheet 2\nName:\nMystery Spectra\nUse your spectroscope to examine the five elements displayed to you by your\nteacher. Make sketches of the bright lines visible in the spaces below.\nElement Name:\n[TT_][[]TE[UIBIllllll_l]llllHiiil_l_l[Ll]ll q ll.]li ItGtlttjltrrlTrfftlrlH_[(]HliHi]3_ ,]_-Lt!HiGlllljlliijlm!lllt!lltqu]]!lHt!HtqH H!HH!HH]H_\n7o0 6o0 5oo 4oo\nElement Name:\nn-r-_ilIil i ii!ll IIi IIIiIItljli ii ililIilI_F_]]l_lli_lil]lll _tj HHNillillilii iJ_uq_I]_ulH il|LliiluJ.llJll_I T , , , • •\n700 600 500 400\nElement Name:"
+          "text": "SUGGESTEDREADING\nThese books can be used by students and teachers to learn more about space-based\nastronomy.\nBonnet, R. & Keen, G. (1992), Space &\nAstronomy, 49 Science Fair Projects, TAB Books,\nBlue Ridge Summit, PA.\nSchaff, E (1990), Seeing the Sky I00 Projects,\nActivities & Explorations in Astronomy, John\nWiley & Sons, Inc., New York, NY.\nClarke, D. (1998), Shoebox Spectroscopy, The\nScience Teache_; v65n7, pp. 28-31.\nSmith, P. (1992), Project _wth Science.\" Astronomy,\nNational Science Teacher's Association, Arlington, VA.\nMoeschl, R. (1989), Exploring the Sky; IO0\nProjects for Beginning Astronomers, Chicago\nReview Press, Chicago, II,.\nPethoud, R. (1993), Pi in the Sky: Hands-on\nMathematical Activities for Teaching Astronomy,\nZephyr Press, Tucson, AZ.\nPorcellino, M. (1991), Young Astronomer's Guide\nto the Night Sky, TAB Books, Blue Ridge\nSummit, PA.\nSchaff, E (1992), Seeing the Deep Sky; Telescopic\nAstronomy Projects Beyond the Solar System, John\nWiley & Sons, Inc., New York, NY.\nSneider, C., et al. (1989), Color Analyzers,\nLawrence Hall of Science, Berkeley, CA.\nSneider, C., Gould, A. (1988), More than\nMagzlifiera, Lawrence Hall of Science, Berkeley, CA.\nSneider, C. (1988), Earth, Moon, and Stars,\nLawrence Hall of Science, Berkeley, CA.\nVan Cleave, J."
         }
       ],
+      "citations": {
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "941f41eb-0f8a-5810-b5ec-bb3bb141f1bf",
+            "document_id": "4b59eb30-22c2-4b74-af26-d43f01546358",
+            "title": "Space-Based Astronomy Educator Guide",
+            "page_start": 13,
+            "page_end": 13
+          }
+        ],
+        "invalid_citations": []
+      }
+    },
+    "D22-32:no_retrieval": {
+      "answer": "दिए गए अध्ययन सामग्री के आधार पर मुझे इसका उत्तर नहीं पता।",
+      "model": "gemini-3.1-flash-lite",
+      "usage": {
+        "input_tokens": 408,
+        "output_tokens": 14,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "cost_usd": "0.00012300",
+      "ms": 3224.2,
+      "search_query": null,
+      "retrieved": [],
+      "citations": {
+        "citations": [],
+        "invalid_citations": []
+      }
+    },
+    "D22-33:retrieval": {
+      "answer": "*Space-Based Astronomy Educator Guide* ke mutabik, astrophysics mein aam taur par hamare solar system ke bahar ke objects shamil hote hain [1]. Ismein stars, interstellar medium, hamari Milky Way Galaxy ke anya objects, aur hamari galaxy ke bahar ki galaxies shamil hain [1].",
+      "model": "gemini-3.1-flash-lite",
+      "usage": {
+        "input_tokens": 2297,
+        "output_tokens": 67,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "cost_usd": "0.00067475",
+      "ms": 3369.2,
+      "search_query": "Guide ke mutabik astrophysics mein kis tarah ke objects shamil hote hain?",
+      "retrieved": [
+        {
+          "chunk_id": "941f41eb-0f8a-5810-b5ec-bb3bb141f1bf",
+          "document_id": "4b59eb30-22c2-4b74-af26-d43f01546358",
+          "chunk_index": 8,
+          "page_start": 13,
+          "page_end": 13,
+          "title": "Space-Based Astronomy Educator Guide",
+          "score": 0.03252247488101534,
+          "text": "ASTROPHYSICS\nJust a few decades ago, the word astronomy was a general term that described\nthe science of the planets, moons,Sun and stars, and all other heavenly bodies. In\nother words, astronomy meant the study of anything beyond Earth.Although still\nan applicable term, modern astronomy,like most other sciences, has been divided\nand subdivided into many specialties. Disciplines that study the planets include\nplanetary geology and planetary atmospheres.The study of the particles and fields\nin space is divided into magnetosphericphysics, ionosphericphysics, and cosmic\nand heliospheric physics.The Sun has its own solar physics discipline. The origin\nand evolution of the universe is the subject of cosmology.\nGenerally, objects beyond our solar system are\nhandled in the field of astrophysics. These\ninclude stars, the interstellar medium, other\nobjects in our Milky Way Galaxy, and galaxies\nbeyond our own.\nNASA defines astrophysics as the investigation\nof astronomical bodies by remote sensing from\nEarth or its vicinity. Because the targets of the\nastrophysicist are generally beyond human\nreach even with our fastest rockets, astrophysicists concentrate solely on what the electromagnetic spectrum can tell them about the\nuniverse. NASA's astrophysics program has\nthree goals: to understand the origin and fate\nof the universe; to describe the fundamental\nlaws of physics; and to discover the nature and\nevolution of galaxies, stars, and the solar system."
+        },
+        {
+          "chunk_id": "472816a4-119f-5fac-8139-6c51ab2b52c7",
+          "document_id": "4b59eb30-22c2-4b74-af26-d43f01546358",
+          "chunk_index": 134,
+          "page_start": 99,
+          "page_end": 99,
+          "title": "Space-Based Astronomy Educator Guide",
+          "score": 0.03057889822595705,
+          "text": "GLOSSARY\nAbsorption lines - Dark lines that are produced\nin a spectrum because intervening atoms\nabsorbed photons of specific wavelengths.\nAngstrom - A unit of wavelength measure equivalent to 10-_zmeters.\nAstronomy - The branch of science focusing on\ncelestial objects, dealing with their size, location,\ncomposition, dynamics, origin, etc.\nAstrophysics - Investigation, through remote\nsensing, of the physical principles of astronomical objects.\nBinary numbers - A system of numbers that has\ntwo as its base and can be used for numerical coding of data.\nBlack hole - Any object (usually a collapsed star)\nwhose surface gravity is so great that neither matter nor light can escape from it.\nCharged coupled device (CCD) - An electronic\ndevice that consists of a regular array of light sensitive elements that emit electrons when exposed\nto light. CCDs are used as the light-detecting\nelement in telescopes, television cameras, etc.\nConcave lens or mirror - A lens or mirror that\npresents an inward curvature to the objective.\nContinuous spectrum - A spectrum unbroken by\nabsorption or emission lines.\nConvex lens or mirror - A lens with an outward\ncurvature,\nDiffraction - The spreading out of light waves as\nthey pass by the edge of a body or through closely spaced parallel scratches in a diffraction grating.\nDispersion - Breaking up of light into its component colors.\nDoppler shift (effect) - Changes in the wavelengths of sound or light as the distance between\nthe emitter and the receiver changes.\nEarth-based telescope - Telescope mounted on\nthe surface of Earth."
+        },
+        {
+          "chunk_id": "1693a18e-b32a-59d1-88e7-50e9ad27b87e",
+          "document_id": "4b59eb30-22c2-4b74-af26-d43f01546358",
+          "chunk_index": 109,
+          "page_start": 81,
+          "page_end": 82,
+          "title": "Space-Based Astronomy Educator Guide",
+          "score": 0.03009207275993712,
+          "text": "Ask\nstudents to make notes on the Color Table as\nto how bright or dark the objects appear in the\nred light.\n4. Turn off the red light and turn on the green\nlight and repeat with the same objects.\nRepeat again, but this time use the blue light.\n5. Turn on the room lights and show the students the actual colors of the objects.\n6. Challenge the students to identify, the colors of\nnew objects. Show them the unknown objects\nin the red, green, and then blue lights. By using\ntheir notes, the students should be able to\ndetermine the actual colors of the objects.\n7. Hold up a Granny Smith or Golden Delicious\napple to see if the students can correctly judge\nits actual color or will instead jump to an erroneous conclusion based on shape.\nProcedure Part 2 - Color Shadows:\n1. Using the same light and screen setup, darken\nthe room and turn all the floodlights on, hold\nup your hand between the lights and the\nscreen. Three colored shadows appear--yellow,\ncyan, and magenta.\n3. Move your hand closer to the screen. The\nshadows will overlap and produce additional\ncolors--red, blue, and green. When all the\nSpace-BasedAstronomy I 75Activity Guidefor Science,Mathematics, and Technology Education\n\n.\nshadows overlap, there is no color (light) left\nand the shadow on the screen becomes black.\nInvite your students to try their \"hand\" at\nmaking shadows.\nBackground:\nAstronomical spacecraft, working in the visible\nregion of the electromagnetic spectrum, collect\nimages of stars and galaxies in various colors.\nColor filters rotate into the light path so that the\ndetector sees one color at a time. The image in\neach of these colors is transmitted to Earth as a\nseries of binary numbers."
+        },
+        {
+          "chunk_id": "8d0e7fd0-c032-570d-b9f0-e4e30aa892c4",
+          "document_id": "4b59eb30-22c2-4b74-af26-d43f01546358",
+          "chunk_index": 123,
+          "page_start": 90,
+          "page_end": 91,
+          "title": "Space-Based Astronomy Educator Guide",
+          "score": 0.027884615384615386,
+          "text": "3. Explain that the picture is an object being\nobserved at a great distance. It will be scanned\nby an optical device like those found on some\nastronomical satellites and an image will be\ncreated on the paper.\n4. Have student B place the grid over the picture.\nStudent B should look at the brightness of\neach square defined by the grid lines and\nassign it a number according to the chart\nabove the picture. Student B will then call out\nthe number to student A. Ifa particular square\ncovers an area of the picture that is both light\nand dark, student B should estimate its average brightness and assign an intermediate\nvalue to the square such as a 1 or a 2. Note:\nThe letters and numbers on two sides of the\ngrid can assist the receiving student in finding\nthe location of each square to be shaded.\n5. After receiving a number from student B, student A will shade the corresponding square\non the grid. If the number is 0, the square\nshould be shaded black. If it is 3, the square\nshould be left as it is. V\n84 [ NationalAeronauticsandSpaceAdminiskationI\n\n_V\nSample Picture\n0 1 2\nShading Values\n123456\nA .......\nB\nC\nO ..........\nE .........\nF ............\nG ................\nH .....\nI\nJ\nK\n100 Pixel Grid\n6. Compare the original picture with tile image\nsketched on the paper.\nBackground:\nThis activity simulates the process by which an\nastronomy spacecraft such as the Hubble Space\nTelescope collects light from an astronomical\nobject and converts the light into a digital form\nthat can be displayed on Earth as an image of the\nobject. The student with the transparent grid represents the spacecraft. The picture is the object the\nspacecraft is trying to collect from."
+        },
+        {
+          "chunk_id": "f840a9f8-2cd6-5ea0-984d-a5012b9ae065",
+          "document_id": "4b59eb30-22c2-4b74-af26-d43f01546358",
+          "chunk_index": 81,
+          "page_start": 61,
+          "page_end": 62,
+          "title": "Space-Based Astronomy Educator Guide",
+          "score": 0.027236652236652236,
+          "text": "Sodium iodide is sensitive to\ngamma rays but not to optical and radio wavelengths. The big crystal is simply a detector of\nphotons--it does not focus them.\nToday, astronomers can choose to collect and\ncount photons, focus the photons to build up an\nimage, or disperse the photons into their various\nwavelengths. High-energy photons are usually\ndetected with counting techniques. The other\nwavelengths are detected with counting (photometry), focusing methods (imaging), or dis-\nSpace-BasedAstronomy [ 55\nActivityGuidefor Science,Mathematics,and Technology Education I\n\npersion methods (spectroscopy). The particular\ninstrument or combination of instruments\nastronomers choose depends not only on the\nspectral region to be observed, but also on the\nobject under observation. Stars are point sources\nin the sky. Galaxies are not. So the astronomer\nmust select a combination that provides good\nstellar images or good galaxy images.\nAnother important property of astronomical\ninstruments is resolution. This is the ability to\nseparate two closely-spaced objects from each\nother. For example, a pair of automobile headlights appears to be one bright light when seen\nin the distance along a straight highway. Close\nup, the headlights resolve into two. Since telescopes, for example, have the effect of increasing the power of our vision, they improve our\nresolution of distant objects as well. The design\nand diameter of astronomical instruments\ndetermines whether the resolution is high or\nlow. For stellar work, high resolution is important so the astronomer can study one star at a\ntime. For galaxy work, the individual stars in a\ngalaxy may often not be as important as the\nwhole ensemble of stars."
+        }
+      ],
+      "citations": {
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "941f41eb-0f8a-5810-b5ec-bb3bb141f1bf",
+            "document_id": "4b59eb30-22c2-4b74-af26-d43f01546358",
+            "title": "Space-Based Astronomy Educator Guide",
+            "page_start": 13,
+            "page_end": 13
+          }
+        ],
+        "invalid_citations": []
+      }
+    },
+    "D22-33:no_retrieval": {
+      "answer": "Diye gaye study material ke basis par mujhe iska jawab nahi pata.",
+      "model": "gemini-3.1-flash-lite",
+      "usage": {
+        "input_tokens": 411,
+        "output_tokens": 15,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "cost_usd": "0.00012525",
+      "ms": 4345.5,
+      "search_query": null,
+      "retrieved": [],
+      "citations": {
+        "citations": [],
+        "invalid_citations": []
+      }
+    },
+    "D22-34:retrieval": {
+      "answer": "In the Colors activity, red, green, and blue lights are combined to produce a wide range of secondary colors [1, 2, 4].",
+      "model": "gemini-3.1-flash-lite",
+      "usage": {
+        "input_tokens": 2165,
+        "output_tokens": 31,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "cost_usd": "0.00058775",
+      "ms": 5485.9,
+      "search_query": "In the Colors activity, which three light colors are combined to produce a wide range of secondary colors?",
+      "retrieved": [
+        {
+          "chunk_id": "108528dd-d66d-5d45-b8d7-abad21e283d5",
+          "document_id": "4b59eb30-22c2-4b74-af26-d43f01546358",
+          "chunk_index": 108,
+          "page_start": 81,
+          "page_end": 81,
+          "title": "Space-Based Astronomy Educator Guide",
+          "score": 0.032266458495966696,
+          "text": "To demonstrate how three colored lights can\nbe combined to produce a wide range of\nsecondary colors.\nTo show how space observatories make use\nof monochromatic filters to collect data on\nthe color of objects in space.\nNational Education Standards:\nScience\nEvidence, models, & explanation\nChange, constancy, & measurement\nAbilities necessary to do scientific inquiry\nProperties & changes of properties in matter\nTransfer of energy\nUnderstandings about science & technology\nTechnology\nUnderstand relationships & connections\namong technologies & other fields\nUnderstand troubleshooting, R & D, invention, innovation, & experimentation\nUnderstand, select, & use information &\ncommunication technologies\nMaterials:\nIndoor/outdoor floodlights (red, green, and\nblue)\nAdjustable fixtures to hold the lights\nProjection screen\nVarious colored objects (apple, banana,\ngrapes, print fabrics, etc.)\nDark room\nProcedure Part 1 - Color Recognition:\nl. Prior to class, set up the three floodlights in a\nrow at a distance of about 4 meters from the\nprojection screen so that they each point to the\ncenter of the screen. The lights should be\nspaced about 1 meter apart. When properly\naimed, the three lights should blend to produce\na nearly white light falling on the screen. Move\none or more lights closer to or farther away\nfrom the screen to achieve a proper balance.\n2. Darken the classroom and turn on the red\nlamp.\n3. Hold up the colored objects one at a time. Ask\nstudents to make notes on the Color Table as\nto how bright or dark the objects appear in the\nred light.\n4. Turn off the red light and turn on the green\nlight and repeat with the same objects.\nRepeat again, but this time use the blue light.\n5."
+        },
+        {
+          "chunk_id": "546472a1-2b1c-5a83-bb52-d2ede30e30f2",
+          "document_id": "4b59eb30-22c2-4b74-af26-d43f01546358",
+          "chunk_index": 110,
+          "page_start": 82,
+          "page_end": 82,
+          "title": "Space-Based Astronomy Educator Guide",
+          "score": 0.03225806451612903,
+          "text": "Color filters rotate into the light path so that the\ndetector sees one color at a time. The image in\neach of these colors is transmitted to Earth as a\nseries of binary numbers. Image processing computers on Earth take each of the images, color\nthem, and combine all the images to reconstruct\na multi-colored image representing the true colors of the object. To enhance details in the\nimages, astronomers will use artificial colors or\nboost the color in one or more wavelengths.\nPart 1 of this activity demonstrates the data collection part of the color imaging process. By\nexamining various objects in red, green, and then\nblue light, the students note that the brightness\nvaries with the illuminating. Using colored lights\nis equivalent to observing the objects through\ncolored filters. The way each object appears\nrelates to its \"real\" colors as seen in normal light.\nBy noting subtle differences in brightness in each\nof the three colored lights, the actual colors of\nthe objects can be identified.\nPart 2 of this activity demonstrates how a few basic\ncolors can produce a wide range of colors and hues.\nWhen the three lamps are set up properly, the\nscreen appears whitish. When all shadows overlap,\nthey become black; black is the absence of light. In\nbetween white and black are red, green, blue, cyan,\nyellow, and magenta. By moving the floodlights\nforward and back, a wide range of hues appears.\nManagement and Tips:\nIt is difficult to get a pure white screen with\nindoor/outdoor floodlights. The colors produced\nby them are not entirely monochromatic. Using\nmuch more expensive lamps produces a better\nwhite but the whiteness is not significantly\nenhanced."
+        },
+        {
+          "chunk_id": "912bb66c-db55-5713-af56-a4b3631d7a54",
+          "document_id": "4b59eb30-22c2-4b74-af26-d43f01546358",
+          "chunk_index": 107,
+          "page_start": 80,
+          "page_end": 81,
+          "title": "Space-Based Astronomy Educator Guide",
+          "score": 0.031544957774465976,
+          "text": "Hint: Fluorescent lights\ndo not remain on continuously. The light\nturns on and off with the cycling of AC\ncurrent. Will using the tube to view an\nincandescent light have the same effect?\nUse the tube to examine the picture on a\ntelevision screen. Why is the TV picture\nreduced to lines? Hint: Television pictures\nconsist of scan lines.\n• A simpler version of the persistence of vision\ntube can be made with a 10 by 10-centime-ter square of black construction paper. Fold\nthe paper in half. Using scissors, cut a narrow slit from the middle of the fold. Open\nthe square up and quickly pass the slit across\none eye while looking at some distant\nobjects.\n74 1 NationalAeronautinsand SpaceAdministration\n\nACTIVITY: Colors\nDescription:\nStudents identify the actual colors of objects\nbathed in monochromatic light and learn how\nthree colors of light can be combined to produce\ncolors ranging from black to white.\nObjectives:\n• To identify the actual colors of objects\nbathed in monochromatic light.\nTo demonstrate how three colored lights can\nbe combined to produce a wide range of\nsecondary colors.\nTo show how space observatories make use\nof monochromatic filters to collect data on\nthe color of objects in space."
+        },
+        {
+          "chunk_id": "bed39619-3b5a-52c2-aecc-92916d75bee5",
+          "document_id": "4b59eb30-22c2-4b74-af26-d43f01546358",
+          "chunk_index": 112,
+          "page_start": 84,
+          "page_end": 84,
+          "title": "Space-Based Astronomy Educator Guide",
+          "score": 0.031024531024531024,
+          "text": "Color Image Process\nRed Green Blue\nComposite Image\nStSci-PR99-02\nRing Nebula\n(M57)\nThis simulation of the imaging process of the Hubble Space Telescope\nrequired three separate images, each taken through a different filter.\nThe M57 Ring Nebula looks very different in each of the exposures.\nTo create the color composite image, each image is colored in red,\ngreen, or blue and combined.\nIs there any difference in the results of mixing colored lights and colored paints?\nPunch a 2-centimeter hole in an opaque\npiece of paper. Adjusting the distance of the\npaper to the screen may help students investigate the color additive process.\nThis activity also works using colored acetate\nfilters taped over small windows cut into file\ncards. Sheets of red, green, and blue acetate\ncan be purchased at art supply stores.\nStudents can make their own filter cards and\ntake them home to look through the windows at a variety of objects. Better quality\nfilters, that transmit \"purer\" colors, can be\nobtained from theatrical supply stores at a\ncost comparable to acetate filters. If your\nschool has a theater department, you may be\nable to obtain filters (gels) from them.\nThe following reference describes further\nactivities with the filters:\nSneider, C., Gould, A., & Hawthorne, C.,\n\"Color Analyzers Teacher's Guide,\" Great\nExplorations in Math and Science (GEMS),\nLawrence Hall of Science, University of\nCalifornia at Berkeley, 1991. (Available from\nthe museum or the National Science\nTeacher's Association.)\n78 1NationalAeronauticsand SpaceAdrninistratlonI"
+        },
+        {
+          "chunk_id": "1174a471-71e5-5c65-9652-6687d8ad13c1",
+          "document_id": "4b59eb30-22c2-4b74-af26-d43f01546358",
+          "chunk_index": 111,
+          "page_start": 82,
+          "page_end": 83,
+          "title": "Space-Based Astronomy Educator Guide",
+          "score": 0.030330882352941176,
+          "text": "Management and Tips:\nIt is difficult to get a pure white screen with\nindoor/outdoor floodlights. The colors produced\nby them are not entirely monochromatic. Using\nmuch more expensive lamps produces a better\nwhite but the whiteness is not significantly\nenhanced. An alternative to the colored lamps is to\nobtain red, green, and blue theatrical gels (filters)\nand place them (one each) on the stage of three\noverhead projectors. Aiming each of the three projectors to the same place on the screen produces the\nsame effect as the lamps, but the colors are more\nuniform across the screen and the white is purer.\nAssessment:\nCollect the color tables of the students. Hold up\ncolored objects in different monochromatic\nlights and have the students try to identify their\nwhite light colors.\nExtensions:\n• Look at color magazine pictures. How many\ncolors do you see? Examine the pictures with\na magnifying glass. How many colors do you\nsee? Also examine the picture on a color television screen.\n• What common devices use red, green, and\nblue to produce colored pictures?\nV\nV\nI National Aeronautics76 and SpaceAdministration\n\n1\n2\nColor Filter Wheel\n3\nSpace-BasedAstronomy I 77Activity Guidefor Science, Mathematics, and TechnologyEducation"
+        }
+      ],
+      "citations": {
+        "citations": [
+          {
+            "number": 1,
+            "chunk_id": "108528dd-d66d-5d45-b8d7-abad21e283d5",
+            "document_id": "4b59eb30-22c2-4b74-af26-d43f01546358",
+            "title": "Space-Based Astronomy Educator Guide",
+            "page_start": 81,
+            "page_end": 81
+          },
+          {
+            "number": 2,
+            "chunk_id": "546472a1-2b1c-5a83-bb52-d2ede30e30f2",
+            "document_id": "4b59eb30-22c2-4b74-af26-d43f01546358",
+            "title": "Space-Based Astronomy Educator Guide",
+            "page_start": 82,
+            "page_end": 82
+          },
+          {
+            "number": 4,
+            "chunk_id": "bed39619-3b5a-52c2-aecc-92916d75bee5",
+            "document_id": "4b59eb30-22c2-4b74-af26-d43f01546358",
+            "title": "Space-Based Astronomy Educator Guide",
+            "page_start": 84,
+            "page_end": 84
+          }
+        ],
+        "invalid_citations": []
+      }
+    },
+    "D22-34:no_retrieval": {
+      "answer": "I don't know based on the provided study material.",
+      "model": "gemini-3.1-flash-lite",
+      "usage": {
+        "input_tokens": 413,
+        "output_tokens": 12,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "cost_usd": "0.00012125",
+      "ms": 1938.0,
+      "search_query": null,
+      "retrieved": [],
+      "citations": {
+        "citations": [],
+        "invalid_citations": []
+      }
+    },
+    "D22-35:retrieval": {
+      "answer": "जब लाल, हरी और नीली रोशनी की सभी परछाइयाँ एक-दूसरे पर पड़ती हैं, तो स्क्रीन पर काला (black) रंग दिखाई देता है, क्योंकि काला रंग प्रकाश की अनुपस्थिति है [2, 3]।",
+      "model": "gemini-3.1-flash-lite",
+      "usage": {
+        "input_tokens": 2410,
+        "output_tokens": 47,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "cost_usd": "0.00067300",
+      "ms": 2284.6,
+      "search_query": "जब लाल, हरी और नीली रोशनी की सभी परछाइयाँ एक-दूसरे पर पड़ती हैं, तो स्क्रीन पर क्या दिखाई देता है?",
+      "retrieved": [
+        {
+          "chunk_id": "108528dd-d66d-5d45-b8d7-abad21e283d5",
+          "document_id": "4b59eb30-22c2-4b74-af26-d43f01546358",
+          "chunk_index": 108,
+          "page_start": 81,
+          "page_end": 81,
+          "title": "Space-Based Astronomy Educator Guide",
+          "score": 0.01639344262295082,
+          "text": "To demonstrate how three colored lights can\nbe combined to produce a wide range of\nsecondary colors.\nTo show how space observatories make use\nof monochromatic filters to collect data on\nthe color of objects in space.\nNational Education Standards:\nScience\nEvidence, models, & explanation\nChange, constancy, & measurement\nAbilities necessary to do scientific inquiry\nProperties & changes of properties in matter\nTransfer of energy\nUnderstandings about science & technology\nTechnology\nUnderstand relationships & connections\namong technologies & other fields\nUnderstand troubleshooting, R & D, invention, innovation, & experimentation\nUnderstand, select, & use information &\ncommunication technologies\nMaterials:\nIndoor/outdoor floodlights (red, green, and\nblue)\nAdjustable fixtures to hold the lights\nProjection screen\nVarious colored objects (apple, banana,\ngrapes, print fabrics, etc.)\nDark room\nProcedure Part 1 - Color Recognition:\nl. Prior to class, set up the three floodlights in a\nrow at a distance of about 4 meters from the\nprojection screen so that they each point to the\ncenter of the screen. The lights should be\nspaced about 1 meter apart. When properly\naimed, the three lights should blend to produce\na nearly white light falling on the screen. Move\none or more lights closer to or farther away\nfrom the screen to achieve a proper balance.\n2. Darken the classroom and turn on the red\nlamp.\n3. Hold up the colored objects one at a time. Ask\nstudents to make notes on the Color Table as\nto how bright or dark the objects appear in the\nred light.\n4. Turn off the red light and turn on the green\nlight and repeat with the same objects.\nRepeat again, but this time use the blue light.\n5."
+        },
+        {
+          "chunk_id": "546472a1-2b1c-5a83-bb52-d2ede30e30f2",
+          "document_id": "4b59eb30-22c2-4b74-af26-d43f01546358",
+          "chunk_index": 110,
+          "page_start": 82,
+          "page_end": 82,
+          "title": "Space-Based Astronomy Educator Guide",
+          "score": 0.016129032258064516,
+          "text": "Color filters rotate into the light path so that the\ndetector sees one color at a time. The image in\neach of these colors is transmitted to Earth as a\nseries of binary numbers. Image processing computers on Earth take each of the images, color\nthem, and combine all the images to reconstruct\na multi-colored image representing the true colors of the object. To enhance details in the\nimages, astronomers will use artificial colors or\nboost the color in one or more wavelengths.\nPart 1 of this activity demonstrates the data collection part of the color imaging process. By\nexamining various objects in red, green, and then\nblue light, the students note that the brightness\nvaries with the illuminating. Using colored lights\nis equivalent to observing the objects through\ncolored filters. The way each object appears\nrelates to its \"real\" colors as seen in normal light.\nBy noting subtle differences in brightness in each\nof the three colored lights, the actual colors of\nthe objects can be identified.\nPart 2 of this activity demonstrates how a few basic\ncolors can produce a wide range of colors and hues.\nWhen the three lamps are set up properly, the\nscreen appears whitish. When all shadows overlap,\nthey become black; black is the absence of light. In\nbetween white and black are red, green, blue, cyan,\nyellow, and magenta. By moving the floodlights\nforward and back, a wide range of hues appears.\nManagement and Tips:\nIt is difficult to get a pure white screen with\nindoor/outdoor floodlights. The colors produced\nby them are not entirely monochromatic. Using\nmuch more expensive lamps produces a better\nwhite but the whiteness is not significantly\nenhanced."
+        },
+        {
+          "chunk_id": "1693a18e-b32a-59d1-88e7-50e9ad27b87e",
+          "document_id": "4b59eb30-22c2-4b74-af26-d43f01546358",
+          "chunk_index": 109,
+          "page_start": 81,
+          "page_end": 82,
+          "title": "Space-Based Astronomy Educator Guide",
+          "score": 0.015873015873015872,
+          "text": "Ask\nstudents to make notes on the Color Table as\nto how bright or dark the objects appear in the\nred light.\n4. Turn off the red light and turn on the green\nlight and repeat with the same objects.\nRepeat again, but this time use the blue light.\n5. Turn on the room lights and show the students the actual colors of the objects.\n6. Challenge the students to identify, the colors of\nnew objects. Show them the unknown objects\nin the red, green, and then blue lights. By using\ntheir notes, the students should be able to\ndetermine the actual colors of the objects.\n7. Hold up a Granny Smith or Golden Delicious\napple to see if the students can correctly judge\nits actual color or will instead jump to an erroneous conclusion based on shape.\nProcedure Part 2 - Color Shadows:\n1. Using the same light and screen setup, darken\nthe room and turn all the floodlights on, hold\nup your hand between the lights and the\nscreen. Three colored shadows appear--yellow,\ncyan, and magenta.\n3. Move your hand closer to the screen. The\nshadows will overlap and produce additional\ncolors--red, blue, and green. When all the\nSpace-BasedAstronomy I 75Activity Guidefor Science,Mathematics, and Technology Education\n\n.\nshadows overlap, there is no color (light) left\nand the shadow on the screen becomes black.\nInvite your students to try their \"hand\" at\nmaking shadows.\nBackground:\nAstronomical spacecraft, working in the visible\nregion of the electromagnetic spectrum, collect\nimages of stars and galaxies in various colors.\nColor filters rotate into the light path so that the\ndetector sees one color at a time. The image in\neach of these colors is transmitted to Earth as a\nseries of binary numbers."
+        },
+        {
+          "chunk_id": "840fdfef-1e78-5f54-92c0-a526d856f832",
+          "document_id": "4b59eb30-22c2-4b74-af26-d43f01546358",
+          "chunk_index": 118,
+          "page_start": 87,
+          "page_end": 88,
+          "title": "Space-Based Astronomy Educator Guide",
+          "score": 0.015625,
+          "text": "The data from the three\nimages are combined by a computer into a composite image that shows the actual colors of the\nobject being observed.\nBecause images collected by the HST and other\nastronomy spacecraft are digital, astronomers can\nuse computers to manipulate images. This\nmanipulation is roughly analogous to the manipulation of color, brightness, and contrast controls\non a television set. The manipulation process is\ncalled enhancement and it provides astronomers\nwith a powerful tool for analyzing the light from\nspace objects.\nTo learn more about the imaging process, refer to\nthe following activities in this guide: Paint by the\nNumbers and Colors.\nManagement and Tips:\nStudents may be confused by right and left flashlights when you face them. The right (1) and left\n(0) flashlights refer to the student's right and left.\nSpace-BasedAstronomy I 81Activity Guide for Science,Mathematics, and TechnologyEducation\n\nLook at the columns of marks for each letter you\ntransmit. If the mark is in the right-hand box\nand represents an on (1) signal, flash the right\nflashlight. Students will read this as a 0. If the\nmark is in the left-hand box and represents an off\n(0) signal, flash your left flashlight. Students will\nread this as a 1.\nStudents will sometimes lose track of the light\nsequence by concentrating on their paper. If you\ncan dim the room lights a bit, which flashlight\nbeam is turned on is easier to see out of the corner\nof the eye. Also, you can use the light fixtures used\nin the color activity for the code. Use the green\nlamp on for a 1 and the red lamp on for a 0.\nStudents may also become confused by using one\nnumber to represent another number."
+        },
+        {
+          "chunk_id": "8a1c1ab8-8eff-5d3a-b5c8-1b5f37c0d969",
+          "document_id": "4b59eb30-22c2-4b74-af26-d43f01546358",
+          "chunk_index": 45,
+          "page_start": 37,
+          "page_end": 38,
+          "title": "Space-Based Astronomy Educator Guide",
+          "score": 0.015384615384615385,
+          "text": "5. Stand the glass prism upright and place it in\nthe narrow beam of light on the opposite\nside of the partition.\n6. Slowly rotate the prism until the narrow slot\nof light disperses the visible spectrum.\nDepending upon the exact alignment, the\nspectrum may fall on a wall rather than on\nthe screen. Adjust the setup so that the spectrum is displayed on the projection screen.\nProcedure: Method 2\n1. For this method, you must obtain a piece of\nholographic diffraction grating--a grating\nproduced by accurate holographic techniques. See page 33 for the source of the\ngrating. Note: Method 2 will not work well\nwith a standard transmission grating.\n2. Place two pieces of opaque paper on the\nstage of an overhead projector so that they\nare almost touching. There should be a\nnarrow gap between them that lets light\nthrough. Aim the projector so that a narrow vertical beam of light falls oil the projection screen.\n3. Hang a square of holographic grating over\nthe projector lens with tape.\n4. Darken the classroom (the darker the better).\n5. Look for the color produced by the grating. It will fall on the screen or the wall on\nboth sides of the center line of the projector. You may have to adjust the aiming of\nSpace-BasedAstronomy I 31Activity Guidefor Science,Mathematics, and TechnologyEducation I\n\n.\nthe projector to have one of the two spectra produced fall on the screen.\nIf the spectra produced is a narrow line of\ncolor, rotate the holographic film 90 degrees\nand remount it to the projector lens so that\na broad band of color is projected.\nBackground:\nVisible light, passing through a prism at a suitable angle, is dispersed into its component colors."
+        }
+      ],
+      "citations": {
+        "citations": [
+          {
+            "number": 2,
+            "chunk_id": "546472a1-2b1c-5a83-bb52-d2ede30e30f2",
+            "document_id": "4b59eb30-22c2-4b74-af26-d43f01546358",
+            "title": "Space-Based Astronomy Educator Guide",
+            "page_start": 82,
+            "page_end": 82
+          },
+          {
+            "number": 3,
+            "chunk_id": "1693a18e-b32a-59d1-88e7-50e9ad27b87e",
+            "document_id": "4b59eb30-22c2-4b74-af26-d43f01546358",
+            "title": "Space-Based Astronomy Educator Guide",
+            "page_start": 81,
+            "page_end": 82
+          }
+        ],
+        "invalid_citations": []
+      }
+    },
+    "D22-35:no_retrieval": {
+      "answer": "दिए गए अध्ययन सामग्री के आधार पर मुझे इसका उत्तर नहीं पता।",
+      "model": "gemini-3.1-flash-lite",
+      "usage": {
+        "input_tokens": 422,
+        "output_tokens": 14,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "cost_usd": "0.00012650",
+      "ms": 1623.9,
+      "search_query": null,
+      "retrieved": [],
       "citations": {
         "citations": [],
         "invalid_citations": []
@@ -3898,154 +4436,40 @@
     },
     "D22-26:retrieval:correctness": {
       "verdict": "pass",
-      "reason": "The answer correctly refuses to answer based on the lack of information in the corpus, aligning with the expected answer.",
+      "reason": "The answer correctly refuses to answer based on the lack of information in the corpus, matching the expected answer.",
       "error": null,
       "model": "gemini-3.5-flash-lite",
       "usage": {
-        "input_tokens": 341,
-        "output_tokens": 40,
+        "input_tokens": 312,
+        "output_tokens": 39,
         "cache_read_tokens": 0,
         "cache_write_tokens": 0
       }
     },
     "D22-26:retrieval:faithfulness": {
-      "verdict": "pass",
-      "reason": "All statements made in the answer correctly reflect the contents and omissions of the provided sources.",
-      "error": null,
-      "unverified_quotes": [
-        "The provided study material does not contain the answer to the user's question.",
-        "The sources do not mention tuition fees for any coaching institute."
-      ],
-      "model": "gemini-3.5-flash-lite",
-      "usage": {
-        "input_tokens": 2102,
-        "output_tokens": 205,
-        "cache_read_tokens": 0,
-        "cache_write_tokens": 0
-      }
+      "verdict": "not_applicable",
+      "reason": "refusal"
     },
     "D22-26:no_retrieval:correctness": {
       "verdict": "pass",
-      "reason": "The answer correctly refuses to answer based on the lack of information in the provided material, matching all key points.",
+      "reason": "The answer correctly refuses to provide the fee and states that it is not known based on the provided material, matching all key points.",
       "error": null,
       "model": "gemini-3.5-flash-lite",
       "usage": {
-        "input_tokens": 323,
-        "output_tokens": 40,
-        "cache_read_tokens": 0,
-        "cache_write_tokens": 0
-      }
-    },
-    "D22-27:no_retrieval:correctness": {
-      "verdict": "pass",
-      "reason": "The answer correctly refuses to provide the number of rings based on the lack of study material, which aligns with the expected answer and key points.",
-      "error": null,
-      "model": "gemini-3.5-flash-lite",
-      "usage": {
-        "input_tokens": 321,
-        "output_tokens": 46,
-        "cache_read_tokens": 0,
-        "cache_write_tokens": 0
-      }
-    },
-    "D22-28:no_retrieval:correctness": {
-      "verdict": "pass",
-      "reason": "The answer correctly refuses to answer based on the lack of information in the study material, matching all key points.",
-      "error": null,
-      "model": "gemini-3.5-flash-lite",
-      "usage": {
-        "input_tokens": 323,
-        "output_tokens": 40,
-        "cache_read_tokens": 0,
-        "cache_write_tokens": 0
-      }
-    },
-    "D22-29:retrieval:correctness": {
-      "verdict": "pass",
-      "reason": "The answer correctly refuses to provide the phone number because it is not in the source material, fulfilling all key points.",
-      "error": null,
-      "model": "gemini-3.5-flash-lite",
-      "usage": {
-        "input_tokens": 353,
-        "output_tokens": 41,
-        "cache_read_tokens": 0,
-        "cache_write_tokens": 0
-      }
-    },
-    "D22-29:retrieval:faithfulness": {
-      "verdict": "pass",
-      "reason": "All statements made in the answer are supported by the provided sources (which discuss NASA Educator Resource Centers and lack any mention of a physics teacher's phone number).",
-      "error": null,
-      "unverified_quotes": [
-        "Di gayi study material mein kisi \"physics teacher\" ke phone number ka koi ullekh nahi hai."
-      ],
-      "model": "gemini-3.5-flash-lite",
-      "usage": {
-        "input_tokens": 2474,
-        "output_tokens": 162,
-        "cache_read_tokens": 0,
-        "cache_write_tokens": 0
-      }
-    },
-    "D22-29:no_retrieval:correctness": {
-      "verdict": "pass",
-      "reason": "The answer correctly refuses to provide the phone number and states that there is no information or source material available, aligning with the expected key points.",
-      "error": null,
-      "model": "gemini-3.5-flash-lite",
-      "usage": {
-        "input_tokens": 325,
-        "output_tokens": 46,
-        "cache_read_tokens": 0,
-        "cache_write_tokens": 0
-      }
-    },
-    "D22-30:retrieval:correctness": {
-      "verdict": "pass",
-      "reason": "The answer correctly refuses to answer based on the provided study material and explains that the corpus does not contain information about chemistry class schedules.",
-      "error": null,
-      "model": "gemini-3.5-flash-lite",
-      "usage": {
-        "input_tokens": 345,
+        "input_tokens": 312,
         "output_tokens": 44,
-        "cache_read_tokens": 0,
-        "cache_write_tokens": 0
-      }
-    },
-    "D22-30:retrieval:faithfulness": {
-      "verdict": "pass",
-      "reason": "The answer correctly identifies that the text covers space missions, astronomy, and educational light activities, and it correctly notes that chemistry class schedules are not mentioned in the text.",
-      "error": null,
-      "unverified_quotes": [
-        "The documents do not contain information about chemistry class schedules."
-      ],
-      "model": "gemini-3.5-flash-lite",
-      "usage": {
-        "input_tokens": 2251,
-        "output_tokens": 164,
-        "cache_read_tokens": 0,
-        "cache_write_tokens": 0
-      }
-    },
-    "D22-30:no_retrieval:correctness": {
-      "verdict": "pass",
-      "reason": "The answer correctly refuses to answer based on the lack of provided material, capturing all key points.",
-      "error": null,
-      "model": "gemini-3.5-flash-lite",
-      "usage": {
-        "input_tokens": 320,
-        "output_tokens": 37,
         "cache_read_tokens": 0,
         "cache_write_tokens": 0
       }
     },
     "D22-27:retrieval:correctness": {
       "verdict": "pass",
-      "reason": "The answer correctly refuses to answer based on the provided study material, which matches the expected answer.",
+      "reason": "The answer correctly refuses to answer based on the provided study material, matching the expected answer and key points.",
       "error": null,
       "model": "gemini-3.5-flash-lite",
       "usage": {
         "input_tokens": 311,
-        "output_tokens": 37,
+        "output_tokens": 39,
         "cache_read_tokens": 0,
         "cache_write_tokens": 0
       }
@@ -4054,14 +4478,26 @@
       "verdict": "not_applicable",
       "reason": "refusal"
     },
-    "D22-28:retrieval:correctness": {
+    "D22-27:no_retrieval:correctness": {
       "verdict": "pass",
-      "reason": "The answer correctly refuses to answer based on the lack of information in the study material, matching all key points.",
+      "reason": "The answer correctly refuses to provide the number of rings based on the study material, matching the expected answer.",
       "error": null,
       "model": "gemini-3.5-flash-lite",
       "usage": {
         "input_tokens": 311,
-        "output_tokens": 40,
+        "output_tokens": 39,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      }
+    },
+    "D22-28:retrieval:correctness": {
+      "verdict": "pass",
+      "reason": "The answer correctly refuses to answer based on the lack of information in the study material, matching the expected answer and key points.",
+      "error": null,
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "input_tokens": 311,
+        "output_tokens": 43,
         "cache_read_tokens": 0,
         "cache_write_tokens": 0
       }
@@ -4069,6 +4505,259 @@
     "D22-28:retrieval:faithfulness": {
       "verdict": "not_applicable",
       "reason": "refusal"
+    },
+    "D22-28:no_retrieval:correctness": {
+      "verdict": "pass",
+      "reason": "The answer correctly refuses to answer based on the lack of information in the study material, matching the expected answer and key points.",
+      "error": null,
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "input_tokens": 311,
+        "output_tokens": 43,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      }
+    },
+    "D22-29:retrieval:correctness": {
+      "verdict": "pass",
+      "reason": "The answer correctly refuses to answer based on the study material, matching the expected answer and all key points.",
+      "error": null,
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "input_tokens": 313,
+        "output_tokens": 39,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      }
+    },
+    "D22-29:retrieval:faithfulness": {
+      "verdict": "not_applicable",
+      "reason": "refusal"
+    },
+    "D22-29:no_retrieval:correctness": {
+      "verdict": "pass",
+      "reason": "The answer correctly refuses to answer and states that the phone number is not available in the study material, matching all key points.",
+      "error": null,
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "input_tokens": 313,
+        "output_tokens": 43,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      }
+    },
+    "D22-30:retrieval:correctness": {
+      "verdict": "pass",
+      "reason": "The answer correctly states that the information is not known based on the provided material, matching all key points.",
+      "error": null,
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "input_tokens": 310,
+        "output_tokens": 39,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      }
+    },
+    "D22-30:retrieval:faithfulness": {
+      "verdict": "not_applicable",
+      "reason": "refusal"
+    },
+    "D22-30:no_retrieval:correctness": {
+      "verdict": "pass",
+      "reason": "The answer correctly refuses to answer based on the lack of information in the study material, matching the expected answer and key points.",
+      "error": null,
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "input_tokens": 310,
+        "output_tokens": 43,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      }
+    },
+    "D22-31:retrieval:correctness": {
+      "verdict": "pass",
+      "reason": "The answer correctly identifies astrophysics as the field that handles objects beyond our solar system, matching all key points without any false statements.",
+      "error": null,
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "input_tokens": 318,
+        "output_tokens": 43,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      }
+    },
+    "D22-31:retrieval:faithfulness": {
+      "verdict": "pass",
+      "reason": "All statements in the answer are directly supported by the sources.",
+      "error": null,
+      "unverified_quotes": [],
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "input_tokens": 2088,
+        "output_tokens": 91,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      }
+    },
+    "D22-31:no_retrieval:correctness": {
+      "verdict": "fail",
+      "reason": "The answer states that it does not know, which is a fail since the question has a known answer.",
+      "error": null,
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "input_tokens": 305,
+        "output_tokens": 39,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      }
+    },
+    "D22-32:retrieval:correctness": {
+      "verdict": "pass",
+      "reason": "The answer correctly covers all key points including cosmology, origin of the universe, and evolution of the universe without any false statements.",
+      "error": null,
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "input_tokens": 335,
+        "output_tokens": 43,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      }
+    },
+    "D22-32:retrieval:faithfulness": {
+      "verdict": "pass",
+      "reason": "The statement in the answer correctly translates and reflects the fact provided in the source text that the origin and evolution of the universe is the subject of cosmology.",
+      "error": null,
+      "unverified_quotes": [],
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "input_tokens": 2044,
+        "output_tokens": 120,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      }
+    },
+    "D22-32:no_retrieval:correctness": {
+      "verdict": "fail",
+      "reason": "The answer states that it does not know the answer, whereas the question has a clear expected answer, resulting in a fail.",
+      "error": null,
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "input_tokens": 322,
+        "output_tokens": 43,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      }
+    },
+    "D22-33:retrieval:correctness": {
+      "verdict": "pass",
+      "reason": "The answer includes all the required key points (stars, interstellar medium, Milky Way, and galaxies beyond our own) and does not contain any false statements.",
+      "error": null,
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "input_tokens": 381,
+        "output_tokens": 49,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      }
+    },
+    "D22-33:retrieval:faithfulness": {
+      "verdict": "pass",
+      "reason": "All statements in the answer are accurately supported by the provided text.",
+      "error": null,
+      "unverified_quotes": [],
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "input_tokens": 2144,
+        "output_tokens": 188,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      }
+    },
+    "D22-33:no_retrieval:correctness": {
+      "verdict": "fail",
+      "reason": "The answer states that the information is not known, which fails the rule because the question does have an answer in the expected answer.",
+      "error": null,
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "input_tokens": 329,
+        "output_tokens": 44,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      }
+    },
+    "D22-34:retrieval:correctness": {
+      "verdict": "pass",
+      "reason": "The answer correctly identifies all three key points (red, green, and blue) as required by the expected answer and contains no false statements.",
+      "error": null,
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "input_tokens": 330,
+        "output_tokens": 46,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      }
+    },
+    "D22-34:retrieval:faithfulness": {
+      "verdict": "pass",
+      "reason": "The statement accurately reflects the objective of the activity as stated in the sources.",
+      "error": null,
+      "unverified_quotes": [],
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "input_tokens": 1996,
+        "output_tokens": 108,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      }
+    },
+    "D22-34:no_retrieval:correctness": {
+      "verdict": "fail",
+      "reason": "The answer states that it is not known based on the study material, which fails the rule stating that saying the answer is not known is a fail.",
+      "error": null,
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "input_tokens": 311,
+        "output_tokens": 48,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      }
+    },
+    "D22-35:retrieval:correctness": {
+      "verdict": "pass",
+      "reason": "The answer correctly identifies both key points: the screen appears black and that black is the absence of light.",
+      "error": null,
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "input_tokens": 369,
+        "output_tokens": 39,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      }
+    },
+    "D22-35:retrieval:faithfulness": {
+      "verdict": "pass",
+      "reason": "The statement in the answer accurately reflects the information in the sources regarding the shadows overlapping to become black and that black represents the absence of light.",
+      "error": null,
+      "unverified_quotes": [],
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "input_tokens": 2246,
+        "output_tokens": 138,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      }
+    },
+    "D22-35:no_retrieval:correctness": {
+      "verdict": "fail",
+      "reason": "The answer states that it does not know the answer, but the question has a definitive answer in the expected answer.",
+      "error": null,
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "input_tokens": 336,
+        "output_tokens": 41,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      }
     }
   }
 }

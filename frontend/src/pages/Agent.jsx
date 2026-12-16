@@ -5,6 +5,7 @@ import ApprovalCard from '../components/agent/ApprovalCard.jsx'
 import { ErrorBox, PageHeader, Spinner } from '../components/common.jsx'
 import Markdown from '../components/Markdown.jsx'
 import Button from '../components/ui/Button.jsx'
+import TextArea from '../components/ui/TextArea.jsx'
 
 const SAMPLES = [
   'What time is it in India right now?',
@@ -117,7 +118,7 @@ export default function Agent() {
       <form className="card" onSubmit={start}>
         <label>
           What should the agent do?
-          <textarea
+          <TextArea
             rows={3}
             value={question}
             onChange={(e) => setQuestion(e.target.value)}

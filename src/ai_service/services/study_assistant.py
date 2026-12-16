@@ -90,6 +90,88 @@ async def _no_sources(language: str | None) -> AsyncGenerator[StreamEvent]:
     yield Finish(STOP, None)
 
 
+def _refusal_prefix_state(text: str) -> tuple[bool, bool]:
+    """Return (is_refusal, could_still_be_refusal) for the start of an answer."""
+    prefix = text.lstrip().casefold()
+    markers = (
+        "i don't know",
+        "i do not know",
+        "i cannot answer",
+        "i can't answer",
+        "diye gaye study material",
+        "di gayi study material",
+        "दिए गए अध्ययन सामग्री",
+        "मुझे इसका उत्तर नहीं पता",
+    )
+    matched = any(prefix.startswith(marker) for marker in markers)
+    possible = any(marker.startswith(prefix) for marker in markers)
+    return matched, possible
+
+
+def canonical_refusal_answer(text: str, language: str | None) -> str | None:
+    """Return the short localized refusal when the answer explicitly opens with one."""
+    is_refusal, _ = _refusal_prefix_state(text)
+    if not is_refusal:
+        return None
+    refusals = {
+        "hindi": "दिए गए अध्ययन सामग्री के आधार पर मुझे इसका उत्तर नहीं पता।",
+        "hinglish": "Diye gaye study material ke basis par mujhe iska jawab nahi pata.",
+    }
+    return refusals.get(language or "", "I don't know based on the provided study material.")
+
+
+async def _canonicalize_refusal(
+    first: StreamEvent, events: AsyncGenerator[StreamEvent], language: str | None
+) -> AsyncGenerator[StreamEvent]:
+    """Replace a response that starts with an explicit refusal with the localized short form.
+
+    Buffer only the short opening prefix needed to identify a refusal. Ordinary answers keep
+    streaming as soon as their first words no longer match one of the refusal openings.
+    """
+    canonical = canonical_refusal_answer("I don't know", language)
+    assert canonical is not None
+    pending: list[TextDelta] = []
+    prefix = ""
+    mode = "undecided"
+
+    async def combined() -> AsyncGenerator[StreamEvent]:
+        yield first
+        async for event in events:
+            yield event
+
+    async for event in combined():
+        if mode == "refusal":
+            if isinstance(event, Finish):
+                yield event
+            continue
+        if mode == "normal":
+            yield event
+            continue
+        if not isinstance(event, TextDelta):
+            if isinstance(event, Finish):
+                for item in pending:
+                    yield item
+                pending.clear()
+                mode = "normal"
+            yield event
+            continue
+
+        pending.append(event)
+        prefix += event.text
+        is_refusal, possible = _refusal_prefix_state(prefix)
+        if is_refusal:
+            refusal = canonical_refusal_answer(prefix, language)
+            assert refusal is not None
+            yield TextDelta(refusal)
+            pending.clear()
+            mode = "refusal"
+        elif not possible:
+            for item in pending:
+                yield item
+            pending.clear()
+            mode = "normal"
+
+
 async def answer_study_question(
     *,
     body: StudyQuestionRequest,
@@ -199,6 +281,14 @@ async def answer_study_question(
     except BaseException:
         await events.aclose()
         raise
+
+    normalized_events = _canonicalize_refusal(first, events, body.response_language)
+    try:
+        first = await anext(normalized_events)
+    except (LLMError, StopAsyncIteration) as exc:
+        await normalized_events.aclose()
+        raise LLMUnavailableError() from exc
+    events = normalized_events
 
     if await request.is_disconnected():
         await events.aclose()

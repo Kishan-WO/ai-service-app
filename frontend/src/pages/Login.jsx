@@ -4,6 +4,7 @@ import { useAuth } from '../auth/AuthContext.jsx'
 import { ErrorBox } from '../components/common.jsx'
 import Icon from '../components/Icon.jsx'
 import Button from '../components/ui/Button.jsx'
+import Input from '../components/ui/Input.jsx'
 
 export default function Login() {
   const { me, signIn, signUp } = useAuth()
@@ -50,11 +51,11 @@ export default function Login() {
         </div>
         <label>
           Email
-          <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoFocus />
+          <Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoFocus />
         </label>
         <label>
           Password
-          <input
+          <Input
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
@@ -65,7 +66,7 @@ export default function Login() {
         {mode === 'register' && (
           <label>
             Organisation name
-            <input value={tenantName} onChange={(e) => setTenantName(e.target.value)} required maxLength={255} />
+            <Input value={tenantName} onChange={(e) => setTenantName(e.target.value)} required maxLength={255} />
             <span className="hint">A new account creates its own organisation. Documents and chats are private to it.</span>
           </label>
         )}

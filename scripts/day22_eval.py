@@ -3,6 +3,7 @@
     python scripts/day22_eval.py                 preview the run; no model calls
     python scripts/day22_eval.py --send           answer and judge all 30 questions
     python scripts/day22_eval.py --send --split dev
+    python scripts/day22_eval.py --send --refresh-holdout
 
 Answers and verdicts are saved under .eval-cache/day22 after each call so an interrupted run can
 resume. The final report is written to evals/day22/evaluation-report.json.
@@ -34,7 +35,12 @@ from ai_service.services.llm_types import LLMRequest
 from ai_service.services.retrieval import find_chunks
 from ai_service.services.search_plan import plan_search
 from ai_service.services.search_service import embed_query
-from ai_service.services.study_assistant import _messages, _no_sources, _system_message
+from ai_service.services.study_assistant import (
+    _messages,
+    _no_sources,
+    _system_message,
+    canonical_refusal_answer,
+)
 from ai_service.services.vector_store import PgVectorStore
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -170,11 +176,13 @@ async def generate_retrieval_answer(
     response = await client.generate(
         LLMRequest(messages, cache_system=True, context=call_context)
     )
+    refusal = canonical_refusal_answer(response.text, item["language"])
     return response_row(
         response=response,
         started=started,
         sources=results,
         query=plan.question,
+        answer=refusal,
     )
 
 
@@ -400,8 +408,13 @@ def report(items: list[dict[str, Any]], state: dict[str, Any], settings: Setting
         for item, row in valid:
             if not item["answerable"] or setup != "retrieval":
                 continue
+            expected_title = (
+                "Planetary Fact Sheet - Metric Study Table"
+                if item["source"] == "planetary-fact-sheet-study-table.pdf"
+                else "Space-Based Astronomy Educator Guide"
+            )
             hits.append(any(
-                result.get("title") == "Planetary Fact Sheet - Metric Study Table"
+                result.get("title") == expected_title
                 and result.get("page_start") is not None
                 and result.get("page_end") is not None
                 and result.get("page_start") <= item["source_page"] <= result.get("page_end")
@@ -423,6 +436,15 @@ def report(items: list[dict[str, Any]], state: dict[str, Any], settings: Setting
             "answer_model_usd_mean": (sum(costs) / len(costs)) if costs else None,
             "answer_p95_ms": sorted(times)[math.ceil(0.95 * len(times)) - 1] if times else None,
             "by_language": {},
+            "exact_refusals": {
+                "questions": sum(not item["answerable"] for item in items),
+                "pass": sum(
+                    row.get("answer", "").strip() == item["expected_answer"]
+                    for item in items
+                    if not item["answerable"]
+                    for row in [answers.get(f"{item['id']}:{setup}", {})]
+                ),
+            },
         }
         for language in ("english", "hindi", "hinglish"):
             chosen = [item for item in items if item["language"] == language]
@@ -450,15 +472,62 @@ def report(items: list[dict[str, Any]], state: dict[str, Any], settings: Setting
             f"{entry['correctness_pass']}/{entry['correctness_judged']:<10} "
             f"{faith_text:<13} {hit:>5}  {usd:>8}  {p95_ms:>6}"
         )
+    retrieval_rows = [
+        (item, answers.get(f"{item['id']}:retrieval", {})) for item in items
+    ]
+    retrieval_rows = [
+        (item, row) for item, row in retrieval_rows if row and row.get("status") != "error"
+    ]
+    invalid_citations = sum(
+        len(row.get("citations", {}).get("invalid_citations", []))
+        for _, row in retrieval_rows
+    )
+    total_citations = sum(
+        len(row.get("citations", {}).get("citations", []))
+        for _, row in retrieval_rows
+    )
+    slowest = sorted(
+        (
+            {
+                "id": item["id"],
+                "latency_ms": row["ms"],
+                "answer": row["answer"],
+                "correctness": verdicts.get(
+                    f"{item['id']}:retrieval:correctness", {}
+                ).get("verdict"),
+                "faithfulness": verdicts.get(
+                    f"{item['id']}:retrieval:faithfulness", {}
+                ).get("verdict", "not_applicable"),
+            }
+            for item, row in retrieval_rows
+            if row.get("ms") is not None
+        ),
+        key=lambda row: row["latency_ms"],
+        reverse=True,
+    )[:5]
     report_data = {
         "dataset": str(GOLDEN.relative_to(ROOT)),
         "questions": len(items),
+        "dataset_composition": {
+            "answerable": sum(item["answerable"] for item in items),
+            "unanswerable": sum(not item["answerable"] for item in items),
+            "by_language": {
+                language: sum(item["language"] == language for item in items)
+                for language in ("english", "hindi", "hinglish")
+            },
+        },
         "judge_model": JUDGE_MODEL,
         "answer_model": settings.LLM_MODEL,
         "limit": LIMIT,
         "tenant": "day22-test-tenant",
         "retrieval_mode": settings.SEARCH_MODE,
         "summary": summary,
+        "citation_validation": {
+            "retrieval_answers": len(retrieval_rows),
+            "citation_count": total_citations,
+            "invalid_citation_count": invalid_citations,
+        },
+        "slowest_answers_review": slowest,
         "answers": answers,
         "verdicts": verdicts,
     }
@@ -470,6 +539,17 @@ async def main(args: argparse.Namespace) -> None:
     items = load_items(args.split)
     if args.limit:
         items = items[:args.limit]
+    if args.refresh_holdout and STATE.exists():
+        state = json.loads(STATE.read_text(encoding="utf-8"))
+        holdout_ids = {
+            item["id"] for item in load_items("holdout") if item in items
+        }
+        for case_id in holdout_ids:
+            for setup in ("retrieval", "no_retrieval"):
+                state["answers"].pop(f"{case_id}:{setup}", None)
+                state["verdicts"].pop(f"{case_id}:{setup}:correctness", None)
+                state["verdicts"].pop(f"{case_id}:{setup}:faithfulness", None)
+        write_json(STATE, state)
     print(
         f"split={args.split} questions={len(items)} "
         f"answer_setups={2 * len(items)} max_correctness_judges={2 * len(items)} "
@@ -483,4 +563,9 @@ if __name__ == "__main__":
     parser.add_argument("--send", action="store_true", help="send model and judge requests")
     parser.add_argument("--split", choices=("all", "dev", "holdout"), default="all")
     parser.add_argument("--limit", type=int, help="first N questions in the chosen split")
+    parser.add_argument(
+        "--refresh-holdout",
+        action="store_true",
+        help="rerun held-out questions rather than using cached answers and judgements",
+    )
     asyncio.run(main(parser.parse_args()))
